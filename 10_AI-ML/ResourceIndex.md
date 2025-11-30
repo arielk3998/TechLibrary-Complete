@@ -1,6 +1,6 @@
 # 10_AI-ML Resource Index
 
-Generated: 2025-11-29T22:15:00
+Generated: 2025-11-30T00:00:00
 
 ## AI_Assistance
 - [Anthropic Prompt Engineering](10_AI-ML/AI_Assistance/PromptPatterns/anthropic-prompt-engineering.html) — ai-assistance, ai-ml, anthropic, data-ai, llm, prompt, prompt-engineering
@@ -44,6 +44,7 @@ Generated: 2025-11-29T22:15:00
 ## RAG
 - [RAG Architecture Blueprint](10_AI-ML/RAG/rag-architecture-blueprint.md) — rag, architecture, azure
 - [RAG Evaluation Playbook](10_AI-ML/RAG/rag-evaluation-playbook.md) — rag, evaluation, qa
+- [RAG Quality Signal Playbook](10_AI-ML/Guides/rag-quality-signal-playbook.md) — rag, observability, metrics
 
 ## Guides
 - [Prompt Library Curation SOP](10_AI-ML/Guides/prompt-library-curation-sop.md) — ai-ml, governance, prompts, sop
@@ -54,9 +55,14 @@ Generated: 2025-11-29T22:15:00
 - [Model Release Control Plane](10_AI-ML/Guides/model-release-control-plane.md) — ai-ml, mlops, release, compliance
 - [Context Window Budgeting Guide](10_AI-ML/Guides/context-window-budgeting-guide.md) — ai-ml, cost, prompting, performance
 - [AI Safety Incident Playbook](10_AI-ML/Guides/ai-safety-incident-playbook.md) — ai-ml, incident-response, responsible-ai
+- [Model Risk Register Template](10_AI-ML/Guides/model-risk-register-template.md) — ai-ml, risk, governance, template
+- [RAG Quality Signal Playbook](10_AI-ML/Guides/rag-quality-signal-playbook.md) — rag, metrics, remediation
 
 ## VectorSearch
 - [Annoy Library (Spotify)](10_AI-ML/VectorSearch/Annoy Library GitHub.html) — ai, ai-ml, annoy, data-ai, vector-search
 - [FAISS Wiki Index](10_AI-ML/VectorSearch/FAISS Wiki Index.html) — ai, ai-ml, data-ai, faiss, vector-search
 - [pgvector Operations Runbook](10_AI-ML/VectorSearch/pgvector-ops-runbook.md) — vector-search, postgres, operations
+
+## Agents
+- [Agent Handoff Readiness Checklist](10_AI-ML/Agents/agent-handoff-readiness-checklist.md) — ai-ml, agents, release, checklist
 

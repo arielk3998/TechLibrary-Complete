@@ -37,7 +37,7 @@ $domainMetadata = @{
     mobile             = @{ paths = @("14_Mobile"); manifestCategories = @("Mobile"); resourceTarget = 12 }
     networking         = @{ paths = @("12_Networking"); manifestCategories = @("Networking"); resourceTarget = 15 }
     concurrency        = @{ paths = @("06_SystemDesign/Concurrency", "21_SRE-DevOps/Concurrency"); manifestCategories = @("Concurrency"); resourceTarget = 10 }
-    "file-formats"    = @{ paths = @("18_Graphics", "20_Data/Formats"); manifestCategories = @("Media"); resourceTarget = 12 }
+    "file-formats"    = @{ paths = @("18_Graphics/FileFormats", "20_Data/Formats"); manifestCategories = @("FileFormats", "Media"); resourceTarget = 12 }
     "build-systems"   = @{ paths = @("05_Tools/Build", "05_Tools/BuildSystems", "03_Tools/Build"); manifestCategories = @("Build"); resourceTarget = 12 }
     "error-db"        = @{ paths = @("22_SoftwareEngineering/ErrorCatalog"); manifestCategories = @("ErrorDB"); resourceTarget = 8 }
     "patterns-library"= @{ paths = @("22_SoftwareEngineering/Patterns"); manifestCategories = @("Patterns"); resourceTarget = 10 }

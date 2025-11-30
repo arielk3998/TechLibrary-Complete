@@ -14,6 +14,7 @@ These notes document how we apply automation and AI assistance within the AI & M
 - When using model-written SQL/regex, stage it in read-only mode and capture explain plans first.
 - Apply the slices in `Guides/llm-evaluation-slice-matrix.md` for every release candidate and store transcripts with slice metadata.
 - For RAG pipelines, replay failed prompts through `Guides/rag-telemetry-operations.md` to confirm instrumentation before declaring a fix.
+- Track golden metrics (citation accuracy, grounded-answer rate, latency, token cost) via `Guides/rag-quality-signal-playbook.md` and log remediation steps when thresholds breach.
 
 ## Data handling
 - Do not paste customer-identifiable secrets into third-party models. Use synthetic/sanitized samples.
@@ -24,3 +25,5 @@ These notes document how we apply automation and AI assistance within the AI & M
 - If an AI workflow emits policy-violating content, capture the prompt/response pair, file an incident in the Security queue, and rotate API keys associated with that workflow.
 - Use `Guides/ai-safety-incident-playbook.md` for timelines, communication cadence, and remediation steps.
 - After containment, review `Guides/model-release-control-plane.md` to see which checkpoint failed and adjust the release template accordingly.
+- Whenever a model or agent changes status, update the register defined in `Guides/model-risk-register-template.md` and confirm an owner is on-call for the next 90 days.
+- Before handing agents to production teams, run `Agents/agent-handoff-readiness-checklist.md` and attach the signed checklist to the incident/launch record.

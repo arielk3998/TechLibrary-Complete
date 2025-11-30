@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.2.0",
-    "generated": "2025-11-29T21:25:09.6335754-07:00",
+    "generated": "2025-11-30T16:15:59.5820037-07:00",
     "description": "Phase-aligned coverage telemetry for TechLibrary",
     "deliverable_keys": {
       "readme": "README.md present and current",
@@ -88,7 +88,7 @@
       ],
       "resource_target": 15,
       "resource_count": 15,
-      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+      "last_scanned": "2025-11-30T16:15:59.5820037-07:00"
     },
     {
       "id": "algorithms",
@@ -113,7 +113,7 @@
       ],
       "resource_target": 15,
       "resource_count": 15,
-      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+      "last_scanned": "2025-11-30T16:15:59.5820037-07:00"
     },
     {
       "id": "architecture",
@@ -139,7 +139,7 @@
       ],
       "resource_target": 12,
       "resource_count": 12,
-      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+      "last_scanned": "2025-11-30T16:15:59.5820037-07:00"
     },
     {
       "id": "coding-standards",
@@ -164,7 +164,7 @@
       ],
       "resource_target": 10,
       "resource_count": 13,
-      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+      "last_scanned": "2025-11-30T16:15:59.5820037-07:00"
     },
     {
       "id": "testing",
@@ -189,7 +189,7 @@
       ],
       "resource_target": 12,
       "resource_count": 12,
-      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+      "last_scanned": "2025-11-30T16:15:59.5820037-07:00"
     },
     {
       "id": "devops",
@@ -215,22 +215,22 @@
       ],
       "resource_target": 15,
       "resource_count": 18,
-      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+      "last_scanned": "2025-11-30T16:15:59.5820037-07:00"
     },
     {
       "id": "documentation",
       "name": "Documentation & Code Review",
       "phase": "phase-5",
       "deliverables": {
-        "readme": false,
-        "golden_rules": false,
-        "archive_index": false,
-        "resource_index": false,
-        "resource_quota": false,
-        "ai_notes": false
+        "readme": true,
+        "golden_rules": true,
+        "archive_index": true,
+        "resource_index": true,
+        "resource_quota": true,
+        "ai_notes": true
       },
-      "resources_seeded": false,
-      "completion_percent": 0.0,
+      "resources_seeded": true,
+      "completion_percent": 100.0,
       "notes": "Templates/checklists not started",
       "paths": [
         "06_SystemDesign/Documentation",
@@ -240,8 +240,8 @@
         "Documentation"
       ],
       "resource_target": 8,
-      "resource_count": 0,
-      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+      "resource_count": 10,
+      "last_scanned": "2025-11-30T16:15:59.5820037-07:00"
     },
     {
       "id": "data",
@@ -269,7 +269,7 @@
       ],
       "resource_target": 15,
       "resource_count": 16,
-      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+      "last_scanned": "2025-11-30T16:15:59.5820037-07:00"
     },
     {
       "id": "security",
@@ -295,7 +295,7 @@
       ],
       "resource_target": 15,
       "resource_count": 16,
-      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+      "last_scanned": "2025-11-30T16:15:59.5820037-07:00"
     },
     {
       "id": "ai-ml",
@@ -311,16 +311,16 @@
       },
       "resources_seeded": true,
       "completion_percent": 100.0,
-      "notes": "Governance guides added for prompts, evaluation slices, telemetry, release control, and incidents",
+      "notes": "Governance guides now include risk register template, RAG quality signals, and agent readiness checklist",
       "paths": [
         "10_AI-ML"
       ],
       "manifest_categories": [
         "AI"
       ],
-      "resource_target": 24,
-      "resource_count": 24,
-      "last_scanned": "2025-11-29T22:15:08-07:00"
+      "resource_target": 15,
+      "resource_count": 25,
+      "last_scanned": "2025-11-30T16:15:59.5820037-07:00"
     },
     {
       "id": "desktop",
@@ -345,23 +345,23 @@
       ],
       "resource_target": 12,
       "resource_count": 12,
-      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+      "last_scanned": "2025-11-30T16:15:59.5820037-07:00"
     },
     {
       "id": "mathematics",
       "name": "Mathematics & Statistics",
       "phase": "phase-4",
       "deliverables": {
-        "readme": false,
-        "golden_rules": false,
-        "archive_index": false,
+        "readme": true,
+        "golden_rules": true,
+        "archive_index": true,
         "resource_index": true,
-        "resource_quota": false,
-        "ai_notes": false
+        "resource_quota": true,
+        "ai_notes": true
       },
-      "resources_seeded": false,
-      "completion_percent": 17.0,
-      "notes": "Core textbooks not downloaded",
+      "resources_seeded": true,
+      "completion_percent": 100.0,
+      "notes": "README, guardrails, AI notes, and 14 manifest-linked references + governance guides",
       "paths": [
         "23_Mathematics"
       ],
@@ -369,8 +369,8 @@
         "Mathematics"
       ],
       "resource_target": 12,
-      "resource_count": 0,
-      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+      "resource_count": 14,
+      "last_scanned": "2025-11-30T16:15:59.5820037-07:00"
     },
     {
       "id": "mobile",
@@ -395,7 +395,7 @@
       ],
       "resource_target": 12,
       "resource_count": 13,
-      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+      "last_scanned": "2025-11-30T16:15:59.5820037-07:00"
     },
     {
       "id": "networking",
@@ -420,7 +420,7 @@
       ],
       "resource_target": 15,
       "resource_count": 17,
-      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+      "last_scanned": "2025-11-30T16:15:59.5820037-07:00"
     },
     {
       "id": "concurrency",
@@ -446,33 +446,34 @@
       ],
       "resource_target": 10,
       "resource_count": 10,
-      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+      "last_scanned": "2025-11-30T16:15:59.5820037-07:00"
     },
     {
       "id": "file-formats",
       "name": "File Formats & Media",
       "phase": "phase-3",
       "deliverables": {
-        "readme": false,
-        "golden_rules": false,
-        "archive_index": false,
+        "readme": true,
+        "golden_rules": true,
+        "archive_index": true,
         "resource_index": true,
-        "resource_quota": false,
-        "ai_notes": false
+        "resource_quota": true,
+        "ai_notes": true
       },
-      "resources_seeded": false,
-      "completion_percent": 17.0,
+      "resources_seeded": true,
+      "completion_percent": 100.0,
       "notes": "Domain scaffolded with 12 internal guides plus manifest coverage",
       "paths": [
-        "18_Graphics",
+        "18_Graphics/FileFormats",
         "20_Data/Formats"
       ],
       "manifest_categories": [
+        "FileFormats",
         "Media"
       ],
       "resource_target": 12,
-      "resource_count": 0,
-      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+      "resource_count": 12,
+      "last_scanned": "2025-11-30T16:15:59.5820037-07:00"
     },
     {
       "id": "build-systems",
@@ -499,22 +500,22 @@
       ],
       "resource_target": 12,
       "resource_count": 12,
-      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+      "last_scanned": "2025-11-30T16:15:59.5820037-07:00"
     },
     {
       "id": "error-db",
       "name": "Error Solution DB",
       "phase": "phase-5",
       "deliverables": {
-        "readme": false,
-        "golden_rules": false,
-        "archive_index": false,
-        "resource_index": false,
-        "resource_quota": false,
-        "ai_notes": false
+        "readme": true,
+        "golden_rules": true,
+        "archive_index": true,
+        "resource_index": true,
+        "resource_quota": true,
+        "ai_notes": true
       },
-      "resources_seeded": false,
-      "completion_percent": 0.0,
+      "resources_seeded": true,
+      "completion_percent": 100.0,
       "notes": "No catalog yet",
       "paths": [
         "22_SoftwareEngineering/ErrorCatalog"
@@ -523,23 +524,23 @@
         "ErrorDB"
       ],
       "resource_target": 8,
-      "resource_count": 0,
-      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+      "resource_count": 8,
+      "last_scanned": "2025-11-30T16:15:59.5820037-07:00"
     },
     {
       "id": "patterns-library",
       "name": "Patterns Library",
       "phase": "phase-5",
       "deliverables": {
-        "readme": false,
-        "golden_rules": false,
-        "archive_index": false,
-        "resource_index": false,
-        "resource_quota": false,
-        "ai_notes": false
+        "readme": true,
+        "golden_rules": true,
+        "archive_index": true,
+        "resource_index": true,
+        "resource_quota": true,
+        "ai_notes": true
       },
-      "resources_seeded": false,
-      "completion_percent": 0.0,
+      "resources_seeded": true,
+      "completion_percent": 100.0,
       "notes": "Regex/SQL/API patterns pending",
       "paths": [
         "22_SoftwareEngineering/Patterns"
@@ -548,23 +549,23 @@
         "Patterns"
       ],
       "resource_target": 10,
-      "resource_count": 0,
-      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+      "resource_count": 10,
+      "last_scanned": "2025-11-30T16:15:59.5820037-07:00"
     },
     {
       "id": "project-templates",
       "name": "Project Templates",
       "phase": "phase-5",
       "deliverables": {
-        "readme": false,
-        "golden_rules": false,
-        "archive_index": false,
-        "resource_index": false,
-        "resource_quota": false,
-        "ai_notes": false
+        "readme": true,
+        "golden_rules": true,
+        "archive_index": true,
+        "resource_index": true,
+        "resource_quota": true,
+        "ai_notes": true
       },
-      "resources_seeded": false,
-      "completion_percent": 0.0,
+      "resources_seeded": true,
+      "completion_percent": 100.0,
       "notes": "Folders exist; templates absent",
       "paths": [
         "20_ProjectTemplates"
@@ -573,23 +574,23 @@
         "Templates"
       ],
       "resource_target": 8,
-      "resource_count": 0,
-      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+      "resource_count": 12,
+      "last_scanned": "2025-11-30T16:15:59.5820037-07:00"
     },
     {
       "id": "workflow",
       "name": "Workflow & Process",
       "phase": "phase-5",
       "deliverables": {
-        "readme": false,
-        "golden_rules": false,
-        "archive_index": false,
-        "resource_index": false,
-        "resource_quota": false,
-        "ai_notes": false
+        "readme": true,
+        "golden_rules": true,
+        "archive_index": true,
+        "resource_index": true,
+        "resource_quota": true,
+        "ai_notes": true
       },
-      "resources_seeded": false,
-      "completion_percent": 0.0,
+      "resources_seeded": true,
+      "completion_percent": 100.0,
       "notes": "Needs requirements, estimation, incident response templates",
       "paths": [
         "21_SRE-DevOps",
@@ -599,23 +600,23 @@
         "Workflow"
       ],
       "resource_target": 10,
-      "resource_count": 0,
-      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+      "resource_count": 12,
+      "last_scanned": "2025-11-30T16:15:59.5820037-07:00"
     },
     {
       "id": "environment-setup",
       "name": "Environment Setup",
       "phase": "phase-5",
       "deliverables": {
-        "readme": false,
-        "golden_rules": false,
-        "archive_index": false,
-        "resource_index": false,
-        "resource_quota": false,
-        "ai_notes": false
+        "readme": true,
+        "golden_rules": true,
+        "archive_index": true,
+        "resource_index": true,
+        "resource_quota": true,
+        "ai_notes": true
       },
-      "resources_seeded": false,
-      "completion_percent": 0.0,
+      "resources_seeded": true,
+      "completion_percent": 100.0,
       "notes": "OS-specific setup scripts missing",
       "paths": [
         "automation/Environment",
@@ -625,23 +626,23 @@
         "Environment"
       ],
       "resource_target": 8,
-      "resource_count": 0,
-      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+      "resource_count": 8,
+      "last_scanned": "2025-11-30T16:15:59.5820037-07:00"
     },
     {
       "id": "ai-assistance",
       "name": "AI Assistance",
       "phase": "phase-5",
       "deliverables": {
-        "readme": false,
-        "golden_rules": false,
-        "archive_index": false,
-        "resource_index": false,
-        "resource_quota": false,
-        "ai_notes": false
+        "readme": true,
+        "golden_rules": true,
+        "archive_index": true,
+        "resource_index": true,
+        "resource_quota": true,
+        "ai_notes": true
       },
-      "resources_seeded": false,
-      "completion_percent": 0.0,
+      "resources_seeded": true,
+      "completion_percent": 100.0,
       "notes": "Need prompt patterns, validation guides, context management",
       "paths": [
         "23_AI_Assistance",
@@ -651,8 +652,8 @@
         "AI Assistance"
       ],
       "resource_target": 10,
-      "resource_count": 0,
-      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+      "resource_count": 13,
+      "last_scanned": "2025-11-30T16:15:59.5820037-07:00"
     }
   ]
 }

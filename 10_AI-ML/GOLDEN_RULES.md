@@ -10,3 +10,4 @@
 8. **Bias/safety testing is non-optional.** Track fairness metrics per release and escalate regressions just like security issues.
 9. **Prove coverage before shipping.** Run the slices in `Guides/llm-evaluation-slice-matrix.md` for each release candidate and block promotion on any failure.
 10. **Instrument RAG + incident workflows.** Keep telemetry from `Guides/rag-telemetry-operations.md` and follow `Guides/ai-safety-incident-playbook.md` whenever policy violations surface.
+11. **Catalog every model + agent.** Register owners, evaluations, and next-review dates using `Guides/model-risk-register-template.md`, and refuse production access until `Agents/agent-handoff-readiness-checklist.md` is signed.
