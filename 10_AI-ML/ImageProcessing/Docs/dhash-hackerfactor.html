@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <title>Kind of Like That  - The Hacker Factor Blog</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="ROBOTS" content="NOARCHIVE" />
+  <link rel="stylesheet" type="text/css" href="/blog/index.php?/serendipity.css" />
+  <link rel="alternate"  type="application/rss+xml" title="The Hacker Factor Blog RSS feed" href="/blog/index.php?/feeds/index.rss2" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+
+<body>
+
+
+<div id="serendipity_banner" style='text-align:center;vertical-align:middle'>
+<span style='display:inline-block'>
+<img src="/images/hf-lock-banner.png" alt='Hacker Factor Logo'>
+</span>
+<span style='display:inline-block;width:1em;'>&nbsp;</span>
+<span style='display:inline-block'>
+    <a class="homelink1" href="/blog/">The Hacker Factor Blog</a>
+<br>
+    <b class="homelink2">You should see the other guy</b>
+</span>
+<span class='homelinks'>
+<a class="homelink3" href="/">Home</a><br>
+<a class="homelink3" href="/blog/">Blog</a><br>
+<a class="homelink3" href="https://www.zazzle.com/hackerfactor/?rf=238307745558769988">Swag</a>
+</span>
+</div>
+
+<div id="mainpane">
+<div id="serendipityRightSideBar" style='float:right;width:9em'>    <div class="serendipitySideBarItem container_serendipity_html_nugget_plugin">
+        <h3 class="serendipitySideBarTitle serendipity_html_nugget_plugin">About</h3>        <div class="serendipitySideBarContent"><a href="/about.php">Dr. Neal Krawetz</a> writes The Hacker Factor Blog. Follow him on <a rel='me' target='_new' href="https://noc.social/@hackerfactor">Mastodon</a>.</div>
+    </div>
+    <div class="serendipitySideBarItem container_serendipity_html_nugget_plugin">
+        <h3 class="serendipitySideBarTitle serendipity_html_nugget_plugin">Tools</h3>        <div class="serendipitySideBarContent">&#8226; <a href="https://fotoforensics.com/">FotoForensics</a>: Test your own photos.<br />
+&#8226; <a href="https://hintfo.com/">Hintfo</a>: View metadata.<br />
+&#8226; <a href="/GenderGuesser.php">Gender Guesser</a>: Use your words.</div>
+    </div>
+    <div class="serendipitySideBarItem container_serendipity_html_nugget_plugin">
+        <h3 class="serendipitySideBarTitle serendipity_html_nugget_plugin">Links</h3>        <div class="serendipitySideBarContent"><b>Security</b><br />
+<a href="http://isc.sans.org/">Internet Storm Center</a><br />
+<a href="http://krebsonsecurity.com/">Krebs on Security</a><br />
+<a href="http://www.schneier.com/">Bruce Schneier</a><br />
+<br />
+<b>Images</b><br />
+<a href="http://stopstealingphotos.com/">Photo Stealers</a><br />
+<a href="http://awkwardfamilyphotos.com/">Awkward Family Photos</a><br />
+<a href="https://unsplash.com/">Unsplash</a><br />
+<br />
+<b>Debunking News</b><br />
+<a href="http://www.imediaethics.org/">iMediaEthics</a><br />
+<a href="http://www.poynter.org/">Poynter</a><br />
+<br />
+<b>Debunking Politics</b><br />
+<a href="http://www.factcheck.org/">FactCheck</a><br />
+<a href="http://www.politifact.com/">PolitiFact</a><br />
+<br />
+<b>Debunking Other</b><br />
+<a href="http://www.snopes.com/">Snopes</a><br />
+<a href="http://mathwithbaddrawings.com/">Math with Bad Drawings</a></div>
+    </div>
+    <div class="serendipitySideBarItem container_serendipity_calendar_plugin">
+        <h3 class="serendipitySideBarTitle serendipity_calendar_plugin">Calendar</h3>        <div class="serendipitySideBarContent"><table class="serendipity_calendar">
+  <tr>
+      <td class="serendipity_calendarHeader" id="prev"><a href="https://hackerfactor.com/blog/index.php?/archives/2025/10.html" title="View posts for previous month">&laquo;</a></td>
+      <td colspan='5' class="serendipity_calendarHeader">November '25</td>
+      <td class="serendipity_calendarHeader" id="next"><a href="https://hackerfactor.com/blog/index.php?/archives/2025/12.html" title="View posts for previous month">&raquo;</a></td>
+  </tr>
+
+  <tr>
+    <th class="serendipity_weekDayName" abbr="Sunday" scope="col" title="Sunday">S</th>
+    <th class="serendipity_weekDayName" abbr="Monday" scope="col" title="Monday">M</th>
+    <th class="serendipity_weekDayName" abbr="Tuesday" scope="col" title="Tuesday">T</th>
+    <th class="serendipity_weekDayName" abbr="Wednesday" scope="col" title="Wednesday">W</th>
+    <th class="serendipity_weekDayName" abbr="Thursday" scope="col" title="Thursday">T</th>
+    <th class="serendipity_weekDayName" abbr="Friday" scope="col" title="Friday">F</th>
+    <th class="serendipity_weekDayName" abbr="Saturday" scope="col" title="Saturday">S</th>
+  </tr>
+
+          <tr class="serendipity_calendar">
+                    <td class="serendipity_calendarDay FirstRow FirstInRow">&#160;</td>
+                    <td class="serendipity_calendarDay FirstRow">&#160;</td>
+                    <td class="serendipity_calendarDay FirstRow">&#160;</td>
+                    <td class="serendipity_calendarDay FirstRow">&#160;</td>
+                    <td class="serendipity_calendarDay FirstRow">&#160;</td>
+                    <td class="serendipity_calendarDay FirstRow">&#160;</td>
+                    <td class="serendipity_calendarDay FirstRow LastInRow">1</td>
+              </tr>
+          <tr class="serendipity_calendar">
+                    <td class="serendipity_calendarDay FirstInRow">2</td>
+                    <td class="serendipity_calendarDay ">3</td>
+                    <td class="serendipity_calendarDay ">4</td>
+                    <td class="serendipity_calendarDay ">5</td>
+                    <td class="serendipity_calendarDay ">6</td>
+                    <td class="serendipity_calendarDay ">7</td>
+                    <td class="serendipity_calendarDay LastInRow">8</td>
+              </tr>
+          <tr class="serendipity_calendar">
+                    <td class="serendipity_calendarDay FirstInRow">9</td>
+                    <td class="serendipity_calendarDay ">10</td>
+                    <td class="serendipity_calendarDay Active Link"><a href="https://hackerfactor.com/blog/index.php?/archives/2025/11/11.html">11</a></td>
+                    <td class="serendipity_calendarDay ">12</td>
+                    <td class="serendipity_calendarDay ">13</td>
+                    <td class="serendipity_calendarDay ">14</td>
+                    <td class="serendipity_calendarDay LastInRow">15</td>
+              </tr>
+          <tr class="serendipity_calendar">
+                    <td class="serendipity_calendarDay FirstInRow">16</td>
+                    <td class="serendipity_calendarDay ">17</td>
+                    <td class="serendipity_calendarDay ">18</td>
+                    <td class="serendipity_calendarDay ">19</td>
+                    <td class="serendipity_calendarDay ">20</td>
+                    <td class="serendipity_calendarDay ">21</td>
+                    <td class="serendipity_calendarDay LastInRow">22</td>
+              </tr>
+          <tr class="serendipity_calendar">
+                    <td class="serendipity_calendarDay FirstInRow">23</td>
+                    <td class="serendipity_calendarDay ">24</td>
+                    <td class="serendipity_calendarDay ">25</td>
+                    <td class="serendipity_calendarDay Today">26</td>
+                    <td class="serendipity_calendarDay ">27</td>
+                    <td class="serendipity_calendarDay ">28</td>
+                    <td class="serendipity_calendarDay LastInRow">29</td>
+              </tr>
+          <tr class="serendipity_calendar">
+                    <td class="serendipity_calendarDay FirstInRow LastRow">30</td>
+                    <td class="serendipity_calendarDay LastRow">&#160;</td>
+                    <td class="serendipity_calendarDay LastRow">&#160;</td>
+                    <td class="serendipity_calendarDay LastRow">&#160;</td>
+                    <td class="serendipity_calendarDay LastRow">&#160;</td>
+                    <td class="serendipity_calendarDay LastRow">&#160;</td>
+                    <td class="serendipity_calendarDay LastInRow LastRow">&#160;</td>
+              </tr>
+    </table>
+</div>
+    </div>
+    <div class="serendipitySideBarItem container_serendipity_archives_plugin">
+        <h3 class="serendipitySideBarTitle serendipity_archives_plugin">Archives</h3>        <div class="serendipitySideBarContent"><ul class="plainList">
+<li><a href="/blog/index.php?/archives/2025/11.html" title="November 2025">November 2025</a></li>
+<li><a href="/blog/index.php?/archives/2025/10.html" title="October 2025">October 2025</a></li>
+<li><a href="/blog/index.php?/archives/2025/09.html" title="September 2025">September 2025</a></li>
+<li><a href="/blog/index.php?frontpage">Recent...</a></li>
+<li><a href="https://hackerfactor.com/blog/index.php?/archive">Older...</a></li>
+</ul>
+</div>
+    </div>
+    <div class="serendipitySideBarItem container_serendipity_syndication_plugin">
+        <h3 class="serendipitySideBarTitle serendipity_syndication_plugin">Feeds</h3>        <div class="serendipitySideBarContent"><ul class="plainList">        <li>
+            <a class="serendipity_xml_icon" href="/blog/index.php?/feeds/index.rss1"><img src="/blog/templates/nealk/img/xml.gif" alt="XML" style="border: 0px" /></a>
+            <a href="/blog/index.php?/feeds/index.rss1">RSS 1.0 feed</a>
+        </li>
+        <li>
+            <a class="serendipity_xml_icon" href="/blog/index.php?/feeds/index.rss2"><img src="/blog/templates/nealk/img/xml.gif" alt="XML" style="border: 0px" /></a>
+            <a href="/blog/index.php?/feeds/index.rss2">RSS 2.0 feed</a>
+        </li>
+</ul></div>
+    </div>
+    <div class="serendipitySideBarItem container_serendipity_categories_plugin">
+        <h3 class="serendipitySideBarTitle serendipity_categories_plugin">Categories</h3>        <div class="serendipitySideBarContent"><ul id="serendipity_categories_list" style="list-style: none; margin: 0px; padding: 0px"><li class="category_depth0 category_7" style="display: block;"><a href="/blog/index.php?/categories/7-Conferences" title="Been there, done that, took notes" style="padding-left: 0px">Conferences</a></li>
+<li class="category_depth0 category_16" style="display: block;"><a href="/blog/index.php?/categories/16-Copyright" title="Copyrights, Patents, and Concerns" style="padding-left: 0px">Copyright</a></li>
+<li class="category_depth0 category_8" style="display: block;"><a href="/blog/index.php?/categories/8-Financial" title="Money Matters" style="padding-left: 0px">Financial</a></li>
+<li class="category_depth0 category_14" style="display: block;"><a href="/blog/index.php?/categories/14-Forensics" title="Computer and Digital Forensics" style="padding-left: 0px">Forensics</a></li>
+<li class="category_depth1 category_23" style="display: block;"><a href="/blog/index.php?/categories/23-Authentication" title="" style="padding-left: 6px">Authentication</a></li>
+<li class="category_depth1 category_17" style="display: block;"><a href="/blog/index.php?/categories/17-FotoForensics" title="http://fotoforensics.com/" style="padding-left: 6px">FotoForensics</a></li>
+<li class="category_depth1 category_1" style="display: block;"><a href="/blog/index.php?/categories/1-Image-Analysis" title="A Picture's Worth" style="padding-left: 6px">Image Analysis</a></li>
+<li class="category_depth0 category_22" style="display: block;"><a href="/blog/index.php?/categories/22-IoT" title="Internet of Things" style="padding-left: 0px">IoT</a></li>
+<li class="category_depth0 category_6" style="display: block;"><a href="/blog/index.php?/categories/6-Mass-Media" title="Volume Does Not Imply Brightness" style="padding-left: 0px">Mass Media</a></li>
+<li class="category_depth0 category_24" style="display: block;"><a href="/blog/index.php?/categories/24-Music" title="" style="padding-left: 0px">Music</a></li>
+<li class="category_depth0 category_3" style="display: block;"><a href="/blog/index.php?/categories/3-Network" title="A Series of Tubes" style="padding-left: 0px">Network</a></li>
+<li class="category_depth1 category_21" style="display: block;"><a href="/blog/index.php?/categories/21-Honeypot" title="This is my other computer" style="padding-left: 6px">Honeypot</a></li>
+<li class="category_depth1 category_19" style="display: block;"><a href="/blog/index.php?/categories/19-Tor" title="The Onion Router" style="padding-left: 6px">Tor</a></li>
+<li class="category_depth0 category_18" style="display: block;"><a href="/blog/index.php?/categories/18-Phones" title="Telemarketers, Cold Calls, and Scams" style="padding-left: 0px">Phones</a></li>
+<li class="category_depth0 category_13" style="display: block;"><a href="/blog/index.php?/categories/13-Politics" title="Fear, Uncertaity, Doubt, and that bad aftertaste" style="padding-left: 0px">Politics</a></li>
+<li class="category_depth0 category_9" style="display: block;"><a href="/blog/index.php?/categories/9-Privacy" title="You Have The Right" style="padding-left: 0px">Privacy</a></li>
+<li class="category_depth0 category_5" style="display: block;"><a href="/blog/index.php?/categories/5-Programming" title="Code Monkey's Unite!" style="padding-left: 0px">Programming</a></li>
+<li class="category_depth1 category_20" style="display: block;"><a href="/blog/index.php?/categories/20-AI" title="AI and Machine Learning" style="padding-left: 6px">AI</a></li>
+<li class="category_depth0 category_4" style="display: block;"><a href="/blog/index.php?/categories/4-Security" title="Attack and Defend" style="padding-left: 0px">Security</a></li>
+<li class="category_depth0 category_2" style="display: block;"><a href="/blog/index.php?/categories/2-Terrorists" title="Terrorism Research" style="padding-left: 0px">Terrorists</a></li>
+<li class="category_depth0 category_15" style="display: block;"><a href="/blog/index.php?/categories/15-Travel" title="Enjoy life! Eat out more often!" style="padding-left: 0px">Travel</a></li>
+<li class="category_depth0 category_12" style="display: block;"><a href="/blog/index.php?/categories/12-Unfiction" title="I can't make this up..." style="padding-left: 0px">Unfiction</a></li>
+<li class="category_depth0 category_11" style="display: block;"><a href="/blog/index.php?/categories/11-Other" title="Catch-all category" style="padding-left: 0px">[Other]</a></li>
+</ul><div class="category_link_all"><br /><a href="/blog/index.php?frontpage" title="All categories">All categories</a></div></div>
+    </div>
+</div>
+<div id="content" style='float:none;overflow:hidden'><!-- CONTENT START -->
+
+	<div class="serendipity_content_message"></div>
+
+<!-- ENTRIES START -->
+    
+
+        <div class="serendipity_Entry_Date">
+
+
+			<h1 class="serendipity_title"><a href="/blog/index.php?/archives/529-Kind-of-Like-That.html">Kind of Like That</a></h1>
+	<h2 class="serendipity_date">
+	<iframe seamless='seamless' frameBorder='0' class='rating' src='/blog/karma.php?id=529&css'></iframe>
+		Monday, 21 January 2013
+		</h2>
+
+	<div class="serendipity_entry serendipity_entry_author_Dr.-Neal-Krawetz ">
+	    <!--
+	    <span class="serendipity_entryIcon">
+	    			    			    			    			    	    </span>
+-->
+	    
+	    <div class="serendipity_entry_body">
+		Over at <a href="https://fotoforensics.com/">FotoForensics</a>, we're about to enable another porn filter. Basically, there are a small number of prohibited images that have been repeatedly uploaded. The current filters automatically handle the case where the picture has already been seen. When this happens, users are shown a prompt that basically says "This is a family friendly site. The picture you have uploaded will result in a three-month ban. Are you sure you want to continue? Yes/No" Selecting "No" puts them back on the upload page. About 20% of the users select "Yes" and are immediately banned. (I can't make this up...)<br />
+<br />
+The problem is that images may vary a little. Since the hash used for indexing images on FotoForensics differs, the auto-ban filter never triggers. So I need a way to tell if the incoming image looks like a known-prohibited image.<br />
+<br />
+My current solution is to generate a hash of each known prohibited content and then test every new picture against the hashes. If it matches, then the user will be prompted to confirm that the new picture isn't prohibited content before continuing.<br />
+<br />
+While leaving the choice to the user may seem too trustworthy, the same type of prompting has significantly reduced the amount of porn from 4chan. Uploads from 4chan used to be 75% porn. With prompting, it has dropped to 15%. Prompting users really does work.<br />
+<br />
+<H3>A Different Approach</H3>
+About 8 months ago I wrote a blog entry on <a href="/blog/index.php?/archives/432-Looks-Like-It.html">algorithms for comparing pictures</a>. Basically, if you have a large database of pictures and want to find similar images, then you need an algorithm that generates a weighted comparison. In that blog entry, I described how two of the algorithms work:<br />
+<ul><li><b>aHash</b> (also called Average Hash or Mean Hash). This approach crushes the image into a grayscale 8x8 image and sets the 64 bits in the hash based on whether the pixel's value is greater than the average color for the image.<br />
+<br />
+<li><b>pHash</b> (also called "Perceptive Hash"). This algorithm is similar to aHash but use a discrete cosine transform (DCT) and compares based on frequencies rather than color values.</ul>
+As a <a href="/blog/index.php?/archives/432-Looks-Like-It.html#c1923">comment</a> to the blog entry, <a href="http://folk.uio.no/davidjo/">David Oftedal</a> suggested a third option that he called a "difference hash". It took me 6 months to get back to evaluating hash functions and dHash is a definite winner.<br />
+<br />
+<H3>dHash</H3>
+Like aHash and pHash, dHash is pretty simple to implement and is far more accurate than it has any right to be. As an implementation, dHash is nearly identical to aHash but it performs much better. While aHash focuses on average values and pHash evaluates frequency patterns, dHash tracks gradients. Here's how the algorithm works, using the same Alyson Hannigan image as last time:<br />
+<img src="https://lh5.googleusercontent.com/-0iu4m4njVmQ/S3YH3wwXuPI/AAAAAAAABeU/i8jX5uKGCFo/s800/Alyson_Hannigan_200512.jpg">
+<br />
+<ol><li><b>Reduce size</b>. The fastest way to remove high frequencies and detail is to shrink the image. In this case, shrink it to 9x8 so that there are 72 total pixels. (I'll get to the "why" for the odd 9x8 size in a moment.) By ignoring the size and aspect ratio, this hash will match any similar picture regardless of how it is stretched.<br />
+<li><b>Reduce color</b>. Convert the image to a grayscale picture. This changes the hash from 72 pixels to a total of 72 colors. (For optimal performance, either reduce color before scaling or perform the scaling and color reduction at the same time.)<br />
+<li><b>Compute the difference</b>. The dHash algorithm works on the difference between adjacent pixels. This identifies the relative gradient direction. In this case, the 9 pixels per row yields 8 differences between adjacent pixels. Eight rows of eight differences becomes 64 bits.<br />
+<li><b>Assign bits</b>. Each bit is simply set based on whether the left pixel is brighter than the right pixel. The order does not matter, just as long as you are consistent. (I use a "1" to indicate that P[x] &lt; P[x+1] and set the bits from left to right, top to bottom using big-endian.)<br />
+<img src="https://lh4.googleusercontent.com/-ttBz7uhGAsw/UP32s-PXgHI/AAAAAAAACmk/ykW-mkr-AEM/s800/Alyson_Hannigan_200512-dhash.png"> = <img src="https://lh4.googleusercontent.com/-ttBz7uhGAsw/UP32s-PXgHI/AAAAAAAACmk/ykW-mkr-AEM/s800/Alyson_Hannigan_200512-dhash.png" width="64" height="64"> = 3a6c6565498da525</ol>
+As with aHash, the resulting hash won't change if the image is scaled or the aspect ratio changes. Increasing or decreasing the brightness or contrast, or even altering the colors won't dramatically change the hash value. Even complex adjustments like gamma corrections and color profiles won't impact the result. And best of all: this is FAST! Seriously -- the slowest part of the algorithm is the size reduction step.<br />
+<br />
+The hash values represent the relative change in brightness intensity. To compare two hashes, just count the number of bits that are different. (This is the <a href="https://en.wikipedia.org/wiki/Hamming_distance">Hamming distance</a>.) A value of 0 indicates the same hash and likely a similar picture. A value greater than 10 is likely a different image, and a value between 1 and 10 is potentially a variation.<br />
+<br />
+<H3>Speed and Accuracy</H3>
+From FotoForensics, we now have a testbed of over 150,000 images. I have a couple of test images that occur a known number of times. For example, one picture (needle) appears exactly once in the 150,000 image repository (haystack). Another picture occurs twice. A third test picture currently occurs 32 times.<br />
+<br />
+I've used aHash, pHash, and dHash to search for the various needles in the haystack. For comparisons, I did not pre-cache any of the repository hash values. I also consider a cutoff value of 10 to denote a match or a miss. (If the haystack image differs from the needle image by more than 10 bits, then it is assumed to not match.) Here's the results so far:<br />
+<br />
+<ul><li><b>No hash</b>. This is a baseline for comparison. It loads each image into memory, and then unloads the image. This tells me how much time is spent just on the file access and loading. (And all images are located on an NFS-mounted directory -- so this includes network transfer times.) The total time is 16 minutes.  Without any image comparisons, there is a minimum of 16 minutes needed just to load each image.<br />
+<br />
+<li><b>No hash, Scale</b>. Every one of these hash algorithms begins by scaling the image smaller. Small pictures scale very quickly, but large pictures can take 10 seconds or more. Just loading and scaling the 150,000 images takes 3.75 hours. (I really need to look into possible methods for optimizing my bilinear scaling algorithm.)<br />
+<br />
+<li><b>aHash</b>. This algorithm takes about 3.75 hours to run. In other words, it takes more time to load and scale the image than to run the algorithm. Unfortunately, aHash generates a huge number of false positives. It matched all of the expected images, but also matched about 10x more false-positives. For example, the test picture that should have matched 32 times actually matched over 400 images. Worse: some of the misses had a difference of less than 2 bits. In general, aHash is fast but not very accurate.<br />
+<br />
+<li><b>pHash</b>. This algorithm definitely performed the best with regards to accuracy. No false positives, no false negatives, and every match has a score of 2 or less. I'm sure that a bigger data set (or alternate needle image) will generate false matches, but the number of misses will likely be substantially less than aHash.<br />
+<br />
+The problem with pHash is the performance. It took over 7 hours to complete. This is because the DCT computation uses lots of operations including cosine and sine. If I pre-compute the DCT constants, then this will drop 1-2 hours from the overall runtime. But applying the DCT coefficients still takes time. pHash is accurate, but not very fast.<br />
+<br />
+<li><b>dHash</b>. Absolutely amazing... Very few false positives. For example, the image with two known matches ended up matching 6 pictures total (4 false positives). The scores were: 10, 0, 8, 10, 0, and 10. The two zeros were the correct matches; all of the false-positive matches had higher scores. As speed goes, dHash is as fast as aHash. Well, technically it is faster since it doesn't need to compute the mean color value. The dHash algorithm has all the speed of aHash with very few false-positives.</ul>
+<H3>Algorithm Variations</H3>
+I have tried a few variations of the dHash algorithm. For example, David's initial proposal used an 8x8 image and wrapped the last comparison (computing the pixel difference between P[0] and P[7] for the 8th comparison). This actually performs a little worse than my 9x8 variation (more false-positives), but only by a little.<br />
+<br />
+Storing values by row or column really doesn't make a difference. Computing both row and column hashes significantly reduces the number of false-positives and is comparable to pHash (almost as accurate). So it maintains speed and gains accuracy as the cost of requiring 128 bits for the hash.<br />
+<br />
+I've also combined pHash with dHash. Basically, I use the really fast dHash as a fast filter. If dHash matches, then I compute the more expensive pHash value. This gives me all the speed of dHash with all the accuracy of pHash.<br />
+<br />
+Finally, I realized that using dHash as a fast filter is good, but I don't need 64-bits for this computation. My 16-bit dHash variant uses a 6x4 reduced image. This gives me 20 difference values. Ignoring the four corners yields a 16-bit hash -- and has the benefit of ignoring the impact from Instagram-like vignetting (corner darkening). If I have a million different images, then I should expect about 15 images per 16-bit dHash. pHash can compare 15 images really quickly. At a billion images, I'm looking at about 15,258 image collisions and that still is a relatively small number.<br />
+<br />
+I can even permit my 16-bit dHash to be sloppy; permitting any 1-bit change to match. Any computed 16-bit dHash would yield 17 possible dHash values to match. A million images should yield about 260 collisions, and a billion becomes about 260,000 collisions. At a billion images, it would be worth storing the 16-bit dHash, 64-bit dHash, and 64-bit pHash values. But a million images? I'm still ahead just by pre-computing the 16-bit dHash and 64-bit pHash values.<br />
+<br />
+<H3>Applied Comparisons</H3>
+There are two things we want out of a perceptual hash algorithm: speed and accuracy. By combining dHash with pHash, we get both. But even without pHash, dHash is still a significant improvement over aHash and without any notable speed difference.<br />
+<br />
+Given a solid method for searching for images, we can start exploring other research options. For example, we can begin doing searches for the most commonly uploaded image variants (I'm expecting memes and viral images to top the list) and better segmenting data for test cases. We might even be able to enhance some of our other research projects by targeting specific types of images.<br />
+<br />
+In the meantime, I'm really looking forward to getting the new porn filter online.
+	    </div>
+
+	    
+	    
+	    <div class='serendipity_entryFooter'>
+	    <a id="comments"></a>
+				    
+						   Read more about <a href="https://hackerfactor.com/blog/index.php?/categories/14-Forensics">Forensics</a>, <a href="https://hackerfactor.com/blog/index.php?/categories/17-FotoForensics">FotoForensics</a>, <a href="https://hackerfactor.com/blog/index.php?/categories/1-Image-Analysis">Image Analysis</a>, <a href="https://hackerfactor.com/blog/index.php?/categories/5-Programming">Programming</a>		
+				    			| <a href="/blog/index.php?/archives/529-Kind-of-Like-That.html#comments">Comments (44)</a>
+		    		
+		| <a href="/blog/index.php?/archives/529-Kind-of-Like-That.html">Direct Link</a>
+
+		
+	    </div>
+	</div>
+	
+
+		    
+	    
+	    	
+		    <div class="serendipity_comments serendipity_section_comments">
+		<br />
+		<div class="serendipity_commentsTitle">Comments</div>
+		<br />
+		        <a id="c2091"></a>
+    <div id="serendipity_comment_2091" class="serendipity_comment serendipity_comment_author_jim comment_oddbox" style="padding-left: 0px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c2091">#1</a>
+            <span class="comment_source_author">
+                            jim
+                        </span>
+                            (<a class="comment_source_url" href="http://www.jimschrempp.com" title="http://www.jimschrempp.com">Homepage</a>)
+                        on
+            <span class="comment_source_date">2013-01-22 14:51</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_2091" onclick="document.getElementById('serendipity_replyTo').value='2091'; ">Reply</a>)
+                <div id="serendipity_replyform_2091"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">Interesting post! You could generate a large set of test images by downloading videos and pulling out frames. Knowing which video the frame came from also helps in the test analysis - if two images score a match and they are from the same video then it is likely to be a true positive.</div>
+    </div>
+    <a id="c2093"></a>
+    <div id="serendipity_comment_2093" class="serendipity_comment serendipity_comment_author_Our-Lady-of-Infinite-Loops  comment_evenbox" style="padding-left: 0px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c2093">#2</a>
+            <span class="comment_source_author">
+                            Our Lady of Infinite Loops
+                        </span>
+                        on
+            <span class="comment_source_date">2013-01-24 23:21</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_2093" onclick="document.getElementById('serendipity_replyTo').value='2093'; ">Reply</a>)
+                <div id="serendipity_replyform_2093"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">Does it change the results at all if you swap the order of <br />
+<br />
+1) Reduce size. The fastest way to remove high frequencies and detail is to shrink the image. In this case, shrink it to 9x8 so that there are 72 total pixels...<br />
+2) Reduce color. Convert the image to a grayscale picture. <br />
+<br />
+?  Because it seems to me it'd be quicker to reduce the size of a grayscale, so if dropping to grayscale in the large photo isn't all that expensive timewise and if the accuracy is similar, you might reverse the order of these two.<br />
+<br />
+I'm not an image analysis expert, of course.</div>
+    </div>
+    <a id="c2094"></a>
+    <div id="serendipity_comment_2094" class="serendipity_comment serendipity_comment_author_Dr.-Neal-Krawetz serendipity_comment_author_selfcomment_oddbox" style="padding-left: 20px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c2094">#2.1</a>
+            <span class="comment_source_author">
+                            Dr. Neal Krawetz
+                        </span>
+                            (<a class="comment_source_url" href="https://www.hackerfactor.com/" title="http://www.hackerfactor.com/">Homepage</a>)
+                        on
+            <span class="comment_source_date">2013-01-25 08:08</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_2094" onclick="document.getElementById('serendipity_replyTo').value='2094'; ">Reply</a>)
+                <div id="serendipity_replyform_2094"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">Great question. There may be fractional numerical differences depending on how you do the scaling and gray conversions, but in all practical terms: no -- it doesn't make a difference. Scale-then-gray or gray-then-scale should give you the same gradient directions.<br />
+<br />
+In fact, you can do the scaling and grayscale conversion in the same step if you want. (Great for systems that are memory restrictive.)<br />
+<br />
+As far as speed goes... Interesting question. Gotta go benchmark it!<br />
+<br />
+Update: Just checked. My existing code does grayscale first and scaling second. Swapping the order does run slower because there is 3x scaling for RGB images.  However, the speed difference isn't noticed until you hit really large images.  I'll update the blog entry to reflect the optimal order of events.</div>
+    </div>
+    <a id="c2095"></a>
+    <div id="serendipity_comment_2095" class="serendipity_comment serendipity_comment_author_h1fra  comment_evenbox" style="padding-left: 0px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c2095">#3</a>
+            <span class="comment_source_author">
+                            h1fra
+                        </span>
+                            (<a class="comment_source_url" href="http://h1fra.fr" title="http://h1fra.fr">Homepage</a>)
+                        on
+            <span class="comment_source_date">2013-01-26 19:40</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_2095" onclick="document.getElementById('serendipity_replyTo').value='2095'; ">Reply</a>)
+                <div id="serendipity_replyform_2095"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">Awesome post. Very interesting how this simple hack could be very efficient.<br />
+I wonder if we could see the code anywhere? <img src="/blog/templates/default/img/emoticons/smile.png" alt=":-)" class="emoticon" /></div>
+    </div>
+    <a id="c2152"></a>
+    <div id="serendipity_comment_2152" class="serendipity_comment serendipity_comment_author_olewang comment_oddbox" style="padding-left: 0px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c2152">#4</a>
+            <span class="comment_source_author">
+                            olewang
+                        </span>
+                            (<a class="comment_source_url" href="http://tvesou.com" title="http://tvesou.com">Homepage</a>)
+                        on
+            <span class="comment_source_date">2013-02-28 00:40</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_2152" onclick="document.getElementById('serendipity_replyTo').value='2152'; ">Reply</a>)
+                <div id="serendipity_replyform_2152"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">if dhash is better than average hash,i want to try. Actully i use the ahash, the performance is very good.</div>
+    </div>
+    <a id="c2307"></a>
+    <div id="serendipity_comment_2307" class="serendipity_comment serendipity_comment_author_student  comment_evenbox" style="padding-left: 0px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c2307">#5</a>
+            <span class="comment_source_author">
+                            student
+                        </span>
+                        on
+            <span class="comment_source_date">2013-05-15 07:04</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_2307" onclick="document.getElementById('serendipity_replyTo').value='2307'; ">Reply</a>)
+                <div id="serendipity_replyform_2307"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">Hi,<br />
+I have a question, if the perceptual hashing could also be used for text/plagiarism detection. If yes, I will try it. If no, what could be the algorithm for that?<br />
+<br />
+Looking forward to receive an answer to my question.<br />
+<br />
+<br />
+<br />
+Student</div>
+    </div>
+    <a id="c2371"></a>
+    <div id="serendipity_comment_2371" class="serendipity_comment serendipity_comment_author_mm comment_oddbox" style="padding-left: 0px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c2371">#6</a>
+            <span class="comment_source_author">
+                            mm
+                        </span>
+                        on
+            <span class="comment_source_date">2013-05-31 08:18</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_2371" onclick="document.getElementById('serendipity_replyTo').value='2371'; ">Reply</a>)
+                <div id="serendipity_replyform_2371"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">what about images with watermark,  i think this will really mess up the dhash...</div>
+    </div>
+    <a id="c2417"></a>
+    <div id="serendipity_comment_2417" class="serendipity_comment serendipity_comment_author_marcan  comment_evenbox" style="padding-left: 0px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c2417">#7</a>
+            <span class="comment_source_author">
+                            marcan
+                        </span>
+                            (<a class="comment_source_url" href="http://marcansoft.com" title="http://marcansoft.com">Homepage</a>)
+                        on
+            <span class="comment_source_date">2013-08-09 14:07</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_2417" onclick="document.getElementById('serendipity_replyTo').value='2417'; ">Reply</a>)
+                <div id="serendipity_replyform_2417"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">I'm surprised at the claim that pHash is slow. I reimplemented pHash in about 15 lines of Python + numpy, and it benchmarks at 5534 hashes per second on my box (a Core i7 laptop), without the resize step (which dHash also needs, of course). I've been using it on video, and the video decoding and resize is by far the slowest part of the pipeline.<br />
+<br />
+pHash's DCT is really just an (8x32) <strong> (32x32) </strong> (32x8) matrix multiplication chain, a median step, and 64 comparisons, which is very fast to compute (it could probably be reduced to all 8x8 matrices too without significantly affecting the output).<br />
+<br />
+On your 150k test image set, it should take about 27 seconds, a negligible amount of time compared to the 3.75 hours it took to scale the images. I suspect something is terribly sub-optimal about your implementation if it's 430 times slower than my Python one!<br />
+<br />
+I use pHash to cross-match about 2000 frames of &quot;dirty&quot; video (possibly subtitled, downscaled, with compression artifacts) against 300k-1m frames of clean HD video. I pHash every frame of both halves (which takes about an hour or two in total - mostly the H) and store the hashes - this is a very small and simple bit of code.<br />
+<br />
+Then I compare every one of the 2000 frames against every one of the 300k-1m frames (over a billion comparisons) and look for runs of frames with similar hashes (by counting the number of bits that differ and comparing it with two thresholds). This takes a few minutes with some optimized Python + Cython code.<br />
+<br />
+If you're interested, the video hashing script is here:<br />
+http://www.marcansoft.com/paste/czgaGc7a.txt</div>
+    </div>
+    <a id="c2418"></a>
+    <div id="serendipity_comment_2418" class="serendipity_comment serendipity_comment_author_Dr.-Neal-Krawetz serendipity_comment_author_selfcomment_oddbox" style="padding-left: 20px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c2418">#7.1</a>
+            <span class="comment_source_author">
+                            Dr. Neal Krawetz
+                        </span>
+                            (<a class="comment_source_url" href="https://www.hackerfactor.com/" title="http://www.hackerfactor.com/">Homepage</a>)
+                        on
+            <span class="comment_source_date">2013-08-10 08:54</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_2418" onclick="document.getElementById('serendipity_replyTo').value='2418'; ">Reply</a>)
+                <div id="serendipity_replyform_2418"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">Hi marcan,<br />
+<br />
+I had to triple-check my code. I'm using a very efficient DCT implementation. (All constants precomputed once. Just a set of double loops for multiplication and summation. And I only compute the constants once regardless of the number of pictures being hashed.)<br />
+<br />
+I think the Python code you're using might be taking advantage of MMX, SSE, SSE2, FPGA, or other hardware optimizations. My code doesn't use this (yet). With SIMD operations, the double loops could be reduced to a single loop. And with SSE2 or FPGA, it might even be no loops if the matrix is small enough to completely fit into the SIMD registers. This would easily become a 200%-400% speed improvement for the forward-DCT operation.</div>
+    </div>
+    <a id="c2419"></a>
+    <div id="serendipity_comment_2419" class="serendipity_comment serendipity_comment_author_marcan  comment_evenbox" style="padding-left: 40px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c2419">#7.1.1</a>
+            <span class="comment_source_author">
+                            marcan
+                        </span>
+                            (<a class="comment_source_url" href="http://marcansoft.com" title="http://marcansoft.com">Homepage</a>)
+                        on
+            <span class="comment_source_date">2013-08-12 06:42</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_2419" onclick="document.getElementById('serendipity_replyTo').value='2419'; ">Reply</a>)
+                <div id="serendipity_replyform_2419"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">Even if numpy is using SIMD instructions, that doesn't explain the massive speed difference between your implementation and mine. SIMD might speed things up 200%-400% as you say, but not 43000%. The code uses floats, and you can fit four 32-bit floats in a 128-bit SSE register, at best.<br />
+<br />
+Am I misunderstanding the way you ran your benchmark? I'm considering the time it takes to hash 150k images. Obviously if you are re-hashing the entire haystack for every needle and reporting the total time for all needles then that's a factor that I'm not taking into account (you didn't specify how many needles you were searching for).<br />
+<br />
+I just changed the Python code to implement matrix multiplication naively in python, and also perform the median by sorting and taking the middle element, removing numpy (due to the way Python floats work, this also means it is now using slower double-precision floats instead of single-precision floats; no way around that unless I switch to ints, which I could...). It is, of course, much slower, but still benchmarks at 677.69 hashes per second, or a total time of 221 seconds (3.6 minutes) for the 150k-image test set. Keep in mind that this is pure Python code now running inside the Python VM, with tons of overhead. A pure C implementation without using SIMD would be much faster.</div>
+    </div>
+    <a id="c3277"></a>
+    <div id="serendipity_comment_3277" class="serendipity_comment serendipity_comment_author_Ty comment_oddbox" style="padding-left: 40px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c3277">#7.1.2</a>
+            <span class="comment_source_author">
+                            Ty
+                        </span>
+                        on
+            <span class="comment_source_date">2016-06-25 17:35</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_3277" onclick="document.getElementById('serendipity_replyTo').value='3277'; ">Reply</a>)
+                <div id="serendipity_replyform_3277"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">I think you're using the standard method of computing the DCT instead of the FastDCT method. <br />
+<br />
+The FastDCT computes all of the expensive math upfront and than uses matrix multiplication to compute the DCT, making it extremely quick to run. <br />
+<br />
+My c# FastDCT implementation was able to compute 3000 hashes in 800ms, (so roughly 40 seconds on your image set), where as the standard method was so slow I couldn't even finish it once!<br />
+<br />
+Anyway, thanks again for the great algorithm! It's helped me immensely!</div>
+    </div>
+    <a id="c3400"></a>
+    <div id="serendipity_comment_3400" class="serendipity_comment serendipity_comment_author_ngoc  comment_evenbox" style="padding-left: 60px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c3400">#7.1.2.1</a>
+            <span class="comment_source_author">
+                            ngoc
+                        </span>
+                        on
+            <span class="comment_source_date">2016-10-19 15:54</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_3400" onclick="document.getElementById('serendipity_replyTo').value='3400'; ">Reply</a>)
+                <div id="serendipity_replyform_3400"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">Hi. Is there anyway you can share your implementation with FastDCT here?<br />
+<br />
+I'm also experiencing worse results with dHash implemented in C# and I don't really know why, yet...</div>
+    </div>
+    <a id="c3488"></a>
+    <div id="serendipity_comment_3488" class="serendipity_comment serendipity_comment_author_marcan comment_oddbox" style="padding-left: 80px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c3488">#7.1.2.1.1</a>
+            <span class="comment_source_author">
+                            marcan
+                        </span>
+                            (<a class="comment_source_url" href="https://marcan.st" title="https://marcan.st">Homepage</a>)
+                        on
+            <span class="comment_source_date">2017-01-21 09:21</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_3488" onclick="document.getElementById('serendipity_replyTo').value='3488'; ">Reply</a>)
+                <div id="serendipity_replyform_3488"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">We had an email exchange about this after my comment. The problem was that he was doing the naive 2-D DCT calculation the brute force way, which is O(n⁴), instead of the  row-column decomposition with matrix multiplication, which is O(n³). Obviously that is a massive speed difference between the two.<br />
+<br />
+I posted my Python implementation in my comment above. That's the fast row-column method. You should be able to reimplement it in whatever language you choose.</div>
+    </div>
+    <a id="c2422"></a>
+    <div id="serendipity_comment_2422" class="serendipity_comment serendipity_comment_author_victor  comment_evenbox" style="padding-left: 0px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c2422">#8</a>
+            <span class="comment_source_author">
+                            victor
+                        </span>
+                        on
+            <span class="comment_source_date">2013-08-15 11:41</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_2422" onclick="document.getElementById('serendipity_replyTo').value='2422'; ">Reply</a>)
+                <div id="serendipity_replyform_2422"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">Is there a java based dHash implemention?</div>
+    </div>
+    <a id="c2493"></a>
+    <div id="serendipity_comment_2493" class="serendipity_comment serendipity_comment_author_daoxin comment_oddbox" style="padding-left: 20px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c2493">#8.1</a>
+            <span class="comment_source_author">
+                            daoxin
+                        </span>
+                        on
+            <span class="comment_source_date">2013-11-06 01:59</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_2493" onclick="document.getElementById('serendipity_replyTo').value='2493'; ">Reply</a>)
+                <div id="serendipity_replyform_2493"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">python version:<br />
+http://home.no/rounin/programming.html<br />
+<br />
+php version:<br />
+http://jax-work-archive.blogspot.com/2013/05/php-ahash-phash-dhash.html</div>
+    </div>
+    <a id="c2423"></a>
+    <div id="serendipity_comment_2423" class="serendipity_comment serendipity_comment_author_victor  comment_evenbox" style="padding-left: 0px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c2423">#9</a>
+            <span class="comment_source_author">
+                            victor
+                        </span>
+                        on
+            <span class="comment_source_date">2013-08-15 15:04</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_2423" onclick="document.getElementById('serendipity_replyTo').value='2423'; ">Reply</a>)
+                <div id="serendipity_replyform_2423"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">Does this support scaled or rotated image comparison?</div>
+    </div>
+    <a id="c2424"></a>
+    <div id="serendipity_comment_2424" class="serendipity_comment serendipity_comment_author_Dr.-Neal-Krawetz serendipity_comment_author_selfcomment_oddbox" style="padding-left: 20px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c2424">#9.1</a>
+            <span class="comment_source_author">
+                            Dr. Neal Krawetz
+                        </span>
+                            (<a class="comment_source_url" href="http://www.hackerfactor.co/" title="http://www.hackerfactor.co/">Homepage</a>)
+                        on
+            <span class="comment_source_date">2013-08-15 20:15</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_2424" onclick="document.getElementById('serendipity_replyTo').value='2424'; ">Reply</a>)
+                <div id="serendipity_replyform_2424"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">Hi victor,<br />
+<br />
+Scaled: yes.<br />
+Rotated: no.</div>
+    </div>
+    <a id="c2496"></a>
+    <div id="serendipity_comment_2496" class="serendipity_comment serendipity_comment_author_VaL  comment_evenbox" style="padding-left: 0px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c2496">#10</a>
+            <span class="comment_source_author">
+                            VaL
+                        </span>
+                            (<a class="comment_source_url" href="http://artonym.net" title="http://artonym.net">Homepage</a>)
+                        on
+            <span class="comment_source_date">2013-11-10 06:36</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_2496" onclick="document.getElementById('serendipity_replyTo').value='2496'; ">Reply</a>)
+                <div id="serendipity_replyform_2496"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">Hi,<br />
+For one project I need to prevent adding duplicate images by users. <br />
+This is an implementation of dhash, phash and ahash in PHP:<br />
+https://github.com/valbok/leie/blob/master/classes/image/leieImage.php<br />
+<br />
+also in python (uses openCV for DCT and SURF)<br />
+https://github.com/valbok/img.chk/blob/master/core/image.py<br />
+<br />
+Unfortunately these hashes do not work with cropped images.<br />
+<br />
+But it can be used to determine duplicates like <br />
+https://github.com/valbok/leie/blob/master/tests/image/img/madonna.jpg<br />
+and <br />
+https://github.com/valbok/leie/blob/master/tests/image/img/madonna-a.jpg<br />
+<br />
+And the main feature of these hashes is that hamming distance can be calculated directly in mysql by using BIT_COUNT.<br />
+<br />
+For example:<br />
+SELECT image_id FROM image_hash WHERE BIT_COUNT(YOUR_HASH ^ hash) &lt; 10<br />
+<br />
+Today looking at how to index SIFT and SURF or other descriptors to find cropped images. And it is still a question for me how to make searching in a list of keypoints or features.</div>
+    </div>
+    <a id="c2577"></a>
+    <div id="serendipity_comment_2577" class="serendipity_comment serendipity_comment_author_Will comment_oddbox" style="padding-left: 0px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c2577">#11</a>
+            <span class="comment_source_author">
+                            Will
+                        </span>
+                        on
+            <span class="comment_source_date">2014-01-20 22:35</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_2577" onclick="document.getElementById('serendipity_replyTo').value='2577'; ">Reply</a>)
+                <div id="serendipity_replyform_2577"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">As a variation to dHash you can compare the pixels of the 8x8 image in the order of an 8x8 Bayer matrix instead of adjacent pixels.</div>
+    </div>
+    <a id="c2881"></a>
+    <div id="serendipity_comment_2881" class="serendipity_comment serendipity_comment_author_AlexHackerFactor  comment_evenbox" style="padding-left: 0px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c2881">#12</a>
+            <span class="comment_source_author">
+                            AlexHackerFactor
+                        </span>
+                        on
+            <span class="comment_source_date">2014-11-04 04:16</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_2881" onclick="document.getElementById('serendipity_replyTo').value='2881'; ">Reply</a>)
+                <div id="serendipity_replyform_2881"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">Another variation is to use a space-filling curve and tie its beginning to its end. That allows the hashed image to be 8x8.<br />
+<br />
+Too, this turns out to be pretty good way to handle images that are big patterns - e.g. An image of the ocean and sky. The normal dhash for such images tends to be values like 0xffffFFFFffffFFFF or 0x0000ffffFFFFffff.<br />
+<br />
+There is another way to handle near-zero and near-0xfff... dhash values: If an image hashes to near zero or F's, first rotate the image, then if it still hashes bad, use just the red band, green band, blue band. In my code, I've also done this sort of thing if the (hash ^ (hash &gt;&gt; 32)) &amp; 0xffffFFFF is near a zero hash. But, in around 12,000 images, these sorts of things aren't done but once or twice if the dhash is done in a space-filling curve order.<br />
+<br />
+So far as orientation is concerned, rotating the image so that it's wider than high can be done to fix a lot of images.<br />
+<br />
+Also, when looking images up by hash, a Python app I wrote looks up all orientations of the image and picks the best one - the one closest to the haystack image in question.</div>
+    </div>
+    <a id="c3060"></a>
+    <div id="serendipity_comment_3060" class="serendipity_comment serendipity_comment_author_PhillyCoder comment_oddbox" style="padding-left: 0px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c3060">#13</a>
+            <span class="comment_source_author">
+                            PhillyCoder
+                        </span>
+                        on
+            <span class="comment_source_date">2015-07-10 12:36</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_3060" onclick="document.getElementById('serendipity_replyTo').value='3060'; ">Reply</a>)
+                <div id="serendipity_replyform_3060"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">Hello - great blog series on this topic! I've attempted to express DHash in C# based on the existing AHash implementation found here: https://github.com/jforshee/ImageHashing<br />
+<br />
+However my findings are not great. I'm actually seeing worse tolerance to brightness/contrast/color and size changes in DHash than in AHash. I'm using Photoshop to make small changes. <br />
+<br />
+Similarity results (100% == perfect match):<br />
+<br />
+Brightness increase 5%: AHash (98%), DHash (90%) <br />
+Contrast decrease 10%: AHash(98%), DHash(90%)<br />
+Resized 25% smaller: AHash(100%), DHash(96%)<br />
+Resized 50% larger: AHash(98%), DHash(95%)<br />
+<br />
+Some other important things to note:<br />
+<br />
+The similarity is expressed 0-100% via the following: return ((64 - BitCount(hash1 ^ hash2)) * 100) / 64.0;<br />
+<br />
+Grayscaling is done via:<br />
+<br />
+            uint gray = (pixel &amp; 0x00ff0000) &gt;&gt; 16;<br />
+            gray += (pixel &amp; 0x0000ff00) &gt;&gt; 8;<br />
+            gray += (pixel &amp; 0x000000ff);<br />
+            gray /= 12;<br />
+<br />
+            return (byte)gray;<br />
+<br />
+The DHash implementation is:<br />
+<br />
+ulong hash = 0;<br />
+            for (int i = 0, j = 1; i &lt; 72; i++, j++)<br />
+            {<br />
+                if (j &gt; 1 &amp;&amp; j % 9 == 0) // don't calculate the current end of row to the beginning of the next row<br />
+                    continue;<br />
+<br />
+                if (grayscale[i] &gt; grayscale[i + 1]) // greater than the next pixel? then 1 else 0<br />
+                    hash |= (1UL &amp;lt;&amp;lt; (63 - i));<br />
+            }<br />
+<br />
+I believe you guys are far wiser, so I believe your findings, however I cannot find the problem in my implementation. Does anything jump out at you? Thanks in advance!</div>
+    </div>
+    <a id="c3061"></a>
+    <div id="serendipity_comment_3061" class="serendipity_comment serendipity_comment_author_Dr.-Neal-Krawetz serendipity_comment_author_self comment_evenbox" style="padding-left: 20px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c3061">#13.1</a>
+            <span class="comment_source_author">
+                            Dr. Neal Krawetz
+                        </span>
+                            (<a class="comment_source_url" href="https://www.hackerfactor.com/" title="http://www.hackerfactor.com/">Homepage</a>)
+                        on
+            <span class="comment_source_date">2015-07-10 13:16</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_3061" onclick="document.getElementById('serendipity_replyTo').value='3061'; ">Reply</a>)
+                <div id="serendipity_replyform_3061"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">How are you scaling down the image to 9x8?<br />
+<br />
+A subsample scale algorithm could cause this. But something like bilinear should not react this way.</div>
+    </div>
+    <a id="c3062"></a>
+    <div id="serendipity_comment_3062" class="serendipity_comment serendipity_comment_author_PhillyCoder comment_oddbox" style="padding-left: 40px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c3062">#13.1.1</a>
+            <span class="comment_source_author">
+                            PhillyCoder
+                        </span>
+                        on
+            <span class="comment_source_date">2015-07-11 08:01</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_3062" onclick="document.getElementById('serendipity_replyTo').value='3062'; ">Reply</a>)
+                <div id="serendipity_replyform_3062"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">Thanks for the quick reply! The code I extended from the AHash implementation uses standard .Net imaging routines:<br />
+<br />
+// Squeeze the image into an 9x8 canvas<br />
+            Bitmap squeezed = new Bitmap(9, 8, PixelFormat.Format32bppRgb);<br />
+            Graphics canvas = Graphics.FromImage(squeezed);<br />
+            canvas.CompositingQuality = CompositingQuality.HighQuality;<br />
+            canvas.InterpolationMode = InterpolationMode.HighQualityBilinear;<br />
+            canvas.SmoothingMode = SmoothingMode.HighQuality;<br />
+            canvas.DrawImage(image, 0, 0, 9, 8);<br />
+<br />
+In this case, the &quot;image&quot; variable in the last line is the high-res version, and it's drawn onto the canvas using the properties/qualities as outlined above.  I would think the InterpolationMode being HighQualityBilinear would suffice, perhaps not?</div>
+    </div>
+    <a id="c3063"></a>
+    <div id="serendipity_comment_3063" class="serendipity_comment serendipity_comment_author_PhillyCoder  comment_evenbox" style="padding-left: 60px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c3063">#13.1.1.1</a>
+            <span class="comment_source_author">
+                            PhillyCoder
+                        </span>
+                        on
+            <span class="comment_source_date">2015-07-11 14:11</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_3063" onclick="document.getElementById('serendipity_replyTo').value='3063'; ">Reply</a>)
+                <div id="serendipity_replyform_3063"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">Here are the results from tests I ran using different resizing methods. The first two use the built-in .Net functionality, followed by the commercial AForge library (which did not perform well as you'll see), and finally a a bilinear algorithm I found online. <br />
+<br />
+For my application, I need the images to perform well with slight brightness/contrast differences, I won't run into resizing but ran tests for that anyway. The winner is .Net HighQualityBicubic resampling. The similarity isn't as high as I would like (was hoping for a 99-100% match) but maybe I can live with this. <br />
+<br />
+<strong>.Net Interpolation Mode: HighQualityBilinear</strong><br />
+<br />
+Brightness increase 5%: AHash (98%), DHash (90%) <br />
+Contrast decrease 10%: AHash(98%), DHash(90%)<br />
+Resized 25% smaller: AHash(100%), DHash(96%)<br />
+Resized 50% larger: AHash(98%), DHash(95%)<br />
+<br />
+<strong>.Net Interpolation Mode: HighQualityBicubic</strong><br />
+<br />
+Brightness increase 5%: DHash (96%) <br />
+Contrast decrease 10%: DHash(92%)<br />
+Resized 25% smaller: DHash(98%)<br />
+Resized 50% larger: DHash(95%)<br />
+<br />
+<strong>AForge Lib Bilinear Resizing:</strong><br />
+<br />
+Brightness increase 5%: DHash (89%) <br />
+Contrast decrease 10%: DHash(85%)<br />
+Resized 25% smaller: DHash(93%)<br />
+Resized 50% larger: DHash(96%)<br />
+<br />
+<strong>AForge Lib Bicubic Resizing:</strong><br />
+<br />
+Brightness increase 5%: DHash (92%) <br />
+Contrast decrease 10%: DHash(92%)<br />
+Resized 25% smaller: DHash(92%)<br />
+Resized 50% larger: DHash(89%)<br />
+<br />
+<strong>LinearInterpolationScale C# Resizing:</strong><br />
+<br />
+Brightness increase 5%: DHash (90%) <br />
+Contrast decrease 10%: DHash(87%)<br />
+Resized 25% smaller: DHash(100%)<br />
+Resized 50% larger: DHash(100%)</div>
+    </div>
+    <a id="c3066"></a>
+    <div id="serendipity_comment_3066" class="serendipity_comment serendipity_comment_author_Kevin comment_oddbox" style="padding-left: 20px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c3066">#13.2</a>
+            <span class="comment_source_author">
+                            Kevin
+                        </span>
+                        on
+            <span class="comment_source_date">2015-07-17 14:05</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_3066" onclick="document.getElementById('serendipity_replyTo').value='3066'; ">Reply</a>)
+                <div id="serendipity_replyform_3066"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">The first concern that jumps out at me is the grayscaling. I'm guessing you're going for &quot;RGB average&quot;, which would be:<br />
+<br />
+(R + G + B ) / 3<br />
+<br />
+In your post you state you are dividing by 12, so all your colors have been reduced significantly.<br />
+<br />
+http://www.johndcook.com/blog/2009/08/24/algorithms-convert-color-grayscale/<br />
+<br />
+You might see what happens if you let .NET do the work for you by using:<br />
+Bitmap squeezed = new Bitmap(9, 8, PixelFormat.Format16bppGrayScale);<br />
+<br />
+Kevin</div>
+    </div>
+    <a id="c3071"></a>
+    <div id="serendipity_comment_3071" class="serendipity_comment serendipity_comment_author_PhillyCoder  comment_evenbox" style="padding-left: 40px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c3071">#13.2.1</a>
+            <span class="comment_source_author">
+                            PhillyCoder
+                        </span>
+                        on
+            <span class="comment_source_date">2015-07-21 12:51</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_3071" onclick="document.getElementById('serendipity_replyTo').value='3071'; ">Reply</a>)
+                <div id="serendipity_replyform_3071"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">Thanks, Kevin. I borrowed that conversion code so I inherited the math problem. I fixed that but AHash still returns a better similarity score than DHash.<br />
+<br />
+I tried the approach you mentioned with the 16bpp Bitmap, but unfortunately GDI+ doesn't support Graphics.FromImage() for that pixel format (it's documented). I tried an alternate RGB to Grayscale conversion but again, AHash is giving me better numbers for some reason. That algorithm is here: http://stackoverflow.com/questions/2265910/convert-an-image-to-grayscale<br />
+<br />
+Scratching my head over this, but happy to stick with AHash if it gives me the results I need. Strange though...</div>
+    </div>
+    <a id="c3092"></a>
+    <div id="serendipity_comment_3092" class="serendipity_comment serendipity_comment_author_Rick comment_oddbox" style="padding-left: 0px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c3092">#14</a>
+            <span class="comment_source_author">
+                            Rick
+                        </span>
+                        on
+            <span class="comment_source_date">2015-09-28 21:06</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_3092" onclick="document.getElementById('serendipity_replyTo').value='3092'; ">Reply</a>)
+                <div id="serendipity_replyform_3092"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">Hi.<br />
+<br />
+If we apply this to a large set of pictures is 8 pixels not too small so there will be a lot of collisions and therefore false positives??<br />
+<br />
+Is not the fingerprint more accurate if the hash_size value is larger??<br />
+<br />
+Thank you</div>
+    </div>
+    <a id="c3159"></a>
+    <div id="serendipity_comment_3159" class="serendipity_comment serendipity_comment_author_Breakthrough  comment_evenbox" style="padding-left: 20px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c3159">#14.1</a>
+            <span class="comment_source_author">
+                            Breakthrough
+                        </span>
+                            (<a class="comment_source_url" href="http://www.bcastell.com" title="http://www.bcastell.com">Homepage</a>)
+                        on
+            <span class="comment_source_date">2016-02-06 22:28</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_3159" onclick="document.getElementById('serendipity_replyTo').value='3159'; ">Reply</a>)
+                <div id="serendipity_replyform_3159"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">I'm really surprised nobody else commented on this issue.  I'm sure you could easily create an image to fool the classifier, which raises the question of a false positive occurring with a finite probability for an end user.<br />
+<br />
+It would be worth-while investigating feature/edge detection (e.g. SIFT), as scale invariance - and other factors, like stretching, flipping, rotating - is arguably one of the most challenging problems when it comes to this sort of thing.</div>
+    </div>
+    <a id="c3160"></a>
+    <div id="serendipity_comment_3160" class="serendipity_comment serendipity_comment_author_Dr.-Neal-Krawetz serendipity_comment_author_selfcomment_oddbox" style="padding-left: 40px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c3160">#14.1.1</a>
+            <span class="comment_source_author">
+                            Dr. Neal Krawetz
+                        </span>
+                            (<a class="comment_source_url" href="https://www.hackerfactor.com/" title="http://www.hackerfactor.com/">Homepage</a>)
+                        on
+            <span class="comment_source_date">2016-02-07 07:01</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_3160" onclick="document.getElementById('serendipity_replyTo').value='3160'; ">Reply</a>)
+                <div id="serendipity_replyform_3160"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">Hi Breakthrough,<br />
+<br />
+Defeating detection is easy. Just alter about 20% of the image or change the dimensions by about 10% via cropping or adding.<br />
+<br />
+However, the result is no longer a visually similar picture.<br />
+<br />
+I have a coworker who calls these perceptual hashes &quot;the 20 foot test&quot; (or &quot;6 meter test&quot; for metric measurements). That is, if you print out both pictures and hang them on a wall 20 feet away, would you still think it's the same picture?<br />
+<br />
+Different hash systems serve different purposes. These hashes look for visually similar images. As long as you don't want your picture to be visually similar, you can alter an image so that it won't match the hash.<br />
+<br />
+Regarding SIFT: SIFT is a different type of algorithm and solves a different set of problems. (Unfortunately, SIFT is also patent restricted, and that dramatically limits the usefulness.)</div>
+    </div>
+    <a id="c4670"></a>
+    <div id="serendipity_comment_4670" class="serendipity_comment serendipity_comment_author_noob  comment_evenbox" style="padding-left: 60px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c4670">#14.1.1.1</a>
+            <span class="comment_source_author">
+                            noob
+                        </span>
+                        on
+            <span class="comment_source_date">2021-06-09 03:07</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_4670" onclick="document.getElementById('serendipity_replyTo').value='4670'; ">Reply</a>)
+                <div id="serendipity_replyform_4670"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">Hi -<br />
+<br />
+Thanks for a great article. I wonder if this &quot;20 foot test&quot; still work with adversarial examples (generated to fool DNN classifiers). The adversarial examples really look the same from human perspective, yet it loos like many perceptual hashing methods would fail to detect the similarity.<br />
+Do you know if there is any research in this field? Thanks.</div>
+    </div>
+    <a id="c4752"></a>
+    <div id="serendipity_comment_4752" class="serendipity_comment serendipity_comment_author_JW comment_oddbox" style="padding-left: 80px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c4752">#14.1.1.1.1</a>
+            <span class="comment_source_author">
+                            JW
+                        </span>
+                        on
+            <span class="comment_source_date">2021-08-19 01:47</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_4752" onclick="document.getElementById('serendipity_replyTo').value='4752'; ">Reply</a>)
+                <div id="serendipity_replyform_4752"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">I don't think perceptual hashes would be fooled by adversarial examples. They fool neural networks because those look at pixel detail, and just the right kind of noise can confuse them. But perceptual hashes like these smooth all noise away.<br />
+<br />
+Giving at try on the doggie from https://christophm.github.io/interpretable-ml-book/adversarial.html The ahash and phash are exactly the same, and dhash only has 1 bit difference.</div>
+    </div>
+    <a id="c4754"></a>
+    <div id="serendipity_comment_4754" class="serendipity_comment serendipity_comment_author_Dr.-Neal-Krawetz serendipity_comment_author_self comment_evenbox" style="padding-left: 100px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c4754">#14.1.1.1.1.1</a>
+            <span class="comment_source_author">
+                            Dr. Neal Krawetz
+                        </span>
+                            (<a class="comment_source_url" href="https://hackerfactor.com/" title="https://hackerfactor.com/">Homepage</a>)
+                        on
+            <span class="comment_source_date">2021-08-19 07:14</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_4754" onclick="document.getElementById('serendipity_replyTo').value='4754'; ">Reply</a>)
+                <div id="serendipity_replyform_4754"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">Hi JW,<br />
+<br />
+It depends on the type of perceptual hash.<br />
+<br />
+pHash and aHash are pretty robust, but a big enough picture can have enough small changes that are removed during the downsampling (scaling smaller) that they can look similar. (false-positive because of the 20-foot test)<br />
+<br />
+PhotoDNA just needs a few specific edits performed in a verify specific way for a visually similar picture to have a completely different hash. (If you know what you're doing, you can alter as little as 0.6% of the picture and generate a hash-miss; false-negative.)</div>
+    </div>
+    <a id="c3103"></a>
+    <div id="serendipity_comment_3103" class="serendipity_comment serendipity_comment_author_David-Oftedal comment_oddbox" style="padding-left: 0px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c3103">#15</a>
+            <span class="comment_source_author">
+                            David Oftedal
+                        </span>
+                            (<a class="comment_source_url" href="http://01101001.net/" title="http://01101001.net/">Homepage</a>)
+                        on
+            <span class="comment_source_date">2015-10-31 10:34</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_3103" onclick="document.getElementById('serendipity_replyTo').value='3103'; ">Reply</a>)
+                <div id="serendipity_replyform_3103"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">New locations for my implementations of average hash and dHash:<br />
+<br />
+http://01101001.net/averagehash.php<br />
+http://01101001.net/AverageHash.py<br />
+http://01101001.net/Imghash.zip<br />
+<br />
+http://01101001.net/differencehash.php<br />
+http://01101001.net/DifferenceHash.py</div>
+    </div>
+    <a id="c3239"></a>
+    <div id="serendipity_comment_3239" class="serendipity_comment serendipity_comment_author_Luca-Lovagnini  comment_evenbox" style="padding-left: 0px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c3239">#16</a>
+            <span class="comment_source_author">
+                            Luca Lovagnini
+                        </span>
+                        on
+            <span class="comment_source_date">2016-05-21 00:43</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_3239" onclick="document.getElementById('serendipity_replyTo').value='3239'; ">Reply</a>)
+                <div id="serendipity_replyform_3239"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">Hello! Great article, really! There is any C++ implementation about dHash? I cannot find it anywhere!</div>
+    </div>
+    <a id="c3920"></a>
+    <div id="serendipity_comment_3920" class="serendipity_comment serendipity_comment_author_Stoney-Vintson comment_oddbox" style="padding-left: 20px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c3920">#16.1</a>
+            <span class="comment_source_author">
+                            Stoney Vintson
+                        </span>
+                        on
+            <span class="comment_source_date">2017-12-20 12:53</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_3920" onclick="document.getElementById('serendipity_replyTo').value='3920'; ">Reply</a>)
+                <div id="serendipity_replyform_3920"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">openCV v3 has c++ hash implementations for average, perceptual, radial, Marr Hildreth, color moment. openCV does not have a difference hash, but it may be added.  There are also performance results for invariances on the ukbench data set.<br />
+https://docs.opencv.org/3.3.1/d4/d93/group__img__hash.html</div>
+    </div>
+    <a id="c3528"></a>
+    <div id="serendipity_comment_3528" class="serendipity_comment serendipity_comment_author_christoph  comment_evenbox" style="padding-left: 0px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c3528">#17</a>
+            <span class="comment_source_author">
+                            christoph
+                        </span>
+                        on
+            <span class="comment_source_date">2017-02-23 18:44</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_3528" onclick="document.getElementById('serendipity_replyTo').value='3528'; ">Reply</a>)
+                <div id="serendipity_replyform_3528"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">Instead of 9x8, I resize to 10x7, leading to 63 difference bits. This works slightly better because many images have a ~1.4 aspect ratio, so the feature extraction is distributed a bit more equally. The 64th bit can optionally be used to mark images that had to be rotated to be wider than tall.</div>
+    </div>
+    <a id="c3580"></a>
+    <div id="serendipity_comment_3580" class="serendipity_comment serendipity_comment_author_James-McKenna comment_oddbox" style="padding-left: 0px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c3580">#18</a>
+            <span class="comment_source_author">
+                            James McKenna
+                        </span>
+                        on
+            <span class="comment_source_date">2017-04-10 08:58</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_3580" onclick="document.getElementById('serendipity_replyTo').value='3580'; ">Reply</a>)
+                <div id="serendipity_replyform_3580"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">I use the variation of the algorithm wrapping the last comparison and using an 8x8 matrix.  By doing this, you can also calculate the average hash with almost no added expense.  Using both hashes allows for a bigger hamming distance to be used which results in fewer false negatives.  The added hash comparison also reduces false positives.</div>
+    </div>
+    <a id="c3702"></a>
+    <div id="serendipity_comment_3702" class="serendipity_comment serendipity_comment_author_Tom64b  comment_evenbox" style="padding-left: 0px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c3702">#19</a>
+            <span class="comment_source_author">
+                            Tom64b
+                        </span>
+                            (<a class="comment_source_url" href="https://github.com/Tom64b/" title="http://github.com/Tom64b/">Homepage</a>)
+                        on
+            <span class="comment_source_date">2017-05-12 13:42</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_3702" onclick="document.getElementById('serendipity_replyTo').value='3702'; ">Reply</a>)
+                <div id="serendipity_replyform_3702"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">Thank you Dr. Krawetz for the article! <br />
+<br />
+If any of you need PHP code for dHash- here's my implementation in 50 lines (including comments):<br />
+<br />
+https://github.com/Tom64b/dHash/blob/master/dhash.php</div>
+    </div>
+    <a id="c3834"></a>
+    <div id="serendipity_comment_3834" class="serendipity_comment serendipity_comment_author_danros comment_oddbox" style="padding-left: 0px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c3834">#20</a>
+            <span class="comment_source_author">
+                            danros
+                        </span>
+                        on
+            <span class="comment_source_date">2017-10-11 18:25</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_3834" onclick="document.getElementById('serendipity_replyTo').value='3834'; ">Reply</a>)
+                <div id="serendipity_replyform_3834"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">Is there a Java implementation. If not and will anyone be available to do a code review?</div>
+    </div>
+    <a id="c4044"></a>
+    <div id="serendipity_comment_4044" class="serendipity_comment serendipity_comment_author_Kilian  comment_evenbox" style="padding-left: 20px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c4044">#20.1</a>
+            <span class="comment_source_author">
+                            Kilian
+                        </span>
+                        on
+            <span class="comment_source_date">2018-08-20 03:19</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_4044" onclick="document.getElementById('serendipity_replyTo').value='4044'; ">Reply</a>)
+                <div id="serendipity_replyform_4044"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">Just saw your comment. I implemented it a while back. <br />
+<br />
+https://github.com/KilianB/JImageHash</div>
+    </div>
+    <a id="c4438"></a>
+    <div id="serendipity_comment_4438" class="serendipity_comment serendipity_comment_author_Victor-Maslov comment_oddbox" style="padding-left: 0px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c4438">#21</a>
+            <span class="comment_source_author">
+                            Victor Maslov
+                        </span>
+                        on
+            <span class="comment_source_date">2020-08-02 08:51</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_4438" onclick="document.getElementById('serendipity_replyTo').value='4438'; ">Reply</a>)
+                <div id="serendipity_replyform_4438"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">Hello.<br />
+<br />
+To make the fingerprinting faster in 2017 I had a look at existing dhash implementations in Ruby and made my own one powered by vips instead of imagemagick.<br />
+To increase the quality of the algorithm I've improved it in several aspects and called it the &quot;IDHash&quot;.<br />
+To make the fingerprints comparison faster in 2019 I've implemented the function as a native C extension.<br />
+<br />
+I always had benchmarks so currently I assume my gem to be the best Ruby implementation if anyone is interested: https://github.com/Nakilon/dhash-vips</div>
+    </div>
+    <a id="c4536"></a>
+    <div id="serendipity_comment_4536" class="serendipity_comment serendipity_comment_author_Garrison  comment_evenbox" style="padding-left: 0px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c4536">#22</a>
+            <span class="comment_source_author">
+                            Garrison
+                        </span>
+                        on
+            <span class="comment_source_date">2020-10-13 15:03</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_4536" onclick="document.getElementById('serendipity_replyTo').value='4536'; ">Reply</a>)
+                <div id="serendipity_replyform_4536"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">I've implemented the dhash for a &quot;repost detecting bot&quot;, and something I've noticed is that Tweets in particular trigger it very often. The hash is failing because images that have data that is organized in lines (like a paragraph w/ lines of text) leads to the hash being 0, since there's no dissimilarity between images.<br />
+<br />
+I'm considering adding a secondary hash <br />
+- like phash - to cut down on repeats. I'm wondering if anyone else has run into similar issues, and if so how did you get around it?<br />
+<br />
+Great article by the way!</div>
+    </div>
+    <a id="c4917"></a>
+    <div id="serendipity_comment_4917" class="serendipity_comment serendipity_comment_author_Diane comment_oddbox" style="padding-left: 20px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c4917">#22.1</a>
+            <span class="comment_source_author">
+                            Diane
+                        </span>
+                            (<a class="comment_source_url" href="https://public.lanl.gov/doyen" title="https://public.lanl.gov/doyen">Homepage</a>)
+                        on
+            <span class="comment_source_date">2022-07-07 17:05</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_4917" onclick="document.getElementById('serendipity_replyTo').value='4917'; ">Reply</a>)
+                <div id="serendipity_replyform_4917"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">Use dHash - or the similar but more sensitive VisHash (https://github.com/GoFigure-LANL/VisHash) - as a first-pass. Then for the flagged matches or zero-signature images run another hash that is more sensitive and designed for that type of image (but likely to be more computationally expensive). The paper linked in the GitHub README shows some comparisons of different hashes on different types of images (drawings and diagrams in particular) which have different properties than photos. The AHDH hash may work well for you, but I don't know of a computationally efficient implementation.</div>
+    </div>
+    <a id="c5597"></a>
+    <div id="serendipity_comment_5597" class="serendipity_comment serendipity_comment_author_Anders-Falk  comment_evenbox" style="padding-left: 0px">
+        <div class="serendipity_comment_source">
+            <a class="comment_source_trace" href="#c5597">#23</a>
+            <span class="comment_source_author">
+                            Anders Falk
+                        </span>
+                        on
+            <span class="comment_source_date">2025-10-25 06:50</span>
+
+                                        (<a class="comment_reply" href="#serendipity_CommentForm" id="serendipity_reply_5597" onclick="document.getElementById('serendipity_replyTo').value='5597'; ">Reply</a>)
+                <div id="serendipity_replyform_5597"></div>
+                    </div>
+	<br>
+        <div class="serendipity_commentBody">It is possible to construct a dhash so that it enables matching rotated images.<br />
+<br />
+The crushed down gray scale image used to calculate the dhash needs to be 2n x 2n pixels because you need to be able to split it in quadrants.<br />
+<br />
+Instead of computing the dhash following horizontal lines, you can iterate over the pixels following a space filling curve that finishes with the same pixel it started with.<br />
+<br />
+We need the curve/path through the pixels to be symmetrical under rotation (i.e. it looks the same when rotated 90 degrees).<br />
+<br />
+You can construct such a curve with pen and paper. Start in the upper left quadrant and enter it through the bottom edge. Remember to exit it on the corresponding pixel on the right hand edge. You can then just rotate it and paste it on the upper rigth quadrant. Rotate again and paste on the bottom right quadrant, etc<br />
+<br />
+Compute the dhash by comparing the pixels along the curve.<br />
+<br />
+Example: Image B is image A rotated 90 degrees.  DA is the 64-bit dhash of A and DB is the 64-bit dhash of B.<br />
+<br />
+If you rotate the 64-bit word DA 8 bits to the right, it will be equal to DB. Rotate 8 more bits and it will match the dhash of A rotated 180 degrees. 8 more bits and it will be equal to the dhash of A rotated 270 degrees.<br />
+<br />
+Caveat: <br />
+This will depend on the quality of the down sampling of the pictures but it appears to work well enough in practise.</div>
+    </div>
+
+
+				<a id="feedback"></a>
+
+		
+		
+		<br />
+		<div class="serendipity_section_commentform">
+			<div class="serendipity_commentsTitle">Add Comment</div>
+<script>
+var V='(div id="serendipityCommentFormC" class="serendipityCommentForm") \
+    (div id="serendipity_replyform_0")(/div) \
+    (a id="serendipity_CommentForm")(/a) \
+    (form id="serendipity_comment" action="/blog/index.php?archives/529-Kind-of-Like-That.html#feedback" method="post") \
+    (div)(input type="hidden" name="serendipity[entry_id]" value="529" /)(/div) \
+    (br)(b)Code of conduct(/b) \
+    (ul)(li class="serendipity_commentsLabel")Name calling and anti-social comments will not be posted. \
+    (li class="serendipity_commentsLabel")Comments must be related to the topic. Unrelated comments will not be posted. Make sure you are submitting your comment to the correct blog entry; Yes, people have submitted great comments to the wrong blog entries. \
+    (li class="serendipity_commentsLabel")Comments should be rational and logical, citing findings as appropriate. \
+    (li class="serendipity_commentsLabel")Opinions and speculations are desired and welcome, but if they are represented as fact then they may be moderated or censored. \
+    (li class="serendipity_commentsLabel")The moderator reserves the right to end tangential discussions and censor offensive or inappropriate content.(/ul) \
+    (table border="0" width="100%" cellpadding="3") \
+        (tr) \
+            (td class="serendipity_commentsLabel")(label for="serendipity_commentform_name")Name(/label)(/td) \
+            (td class="serendipity_commentsValue")(input type="text" id="serendipity_commentform_name" name="serendipity[name]" value="" size="30" /)(/td) \
+        (/tr) \
+ \
+        (tr) \
+            (td class="serendipity_commentsLabel")(label for="serendipity_commentform_email")Email(/label)(/td) \
+            (td class="serendipity_commentsValue")(input type="text" id="serendipity_commentform_email" name="serendipity[email]" value="" /)(/td) \
+        (/tr) \
+ \
+        (tr) \
+            (td class="serendipity_commentsLabel")(label for="serendipity_commentform_url")Homepage(/label)(/td) \
+            (td class="serendipity_commentsValue")(input type="text" id="serendipity_commentform_url" name="serendipity[url]" value="" /)(/td) \
+        (/tr) \
+ \
+        (tr) \
+            (td class="serendipity_commentsLabel")(label for="serendipity_replyTo")In reply to(/label)(/td) \
+            (td class="serendipity_commentsValue")';
+V = V.replace(/[(]/g,unescape("%3c"));
+V = V.replace(/[)]/g,unescape("%3e"));
+document.write(V);
+</script>
+<select id="serendipity_replyTo" onchange="" name="serendipity[replyTo]"><option value="0">[ Top level ]</option><option value="2091">#1: jim on 2013-01-22 14:51</option>
+<option value="2093">#2: Our Lady of Infinite Loops on 2013-01-24 23:21</option>
+<option value="2094">&#160;&#160;#2.1: Dr. Neal Krawetz on 2013-01-25 08:08</option>
+<option value="2095">#3: h1fra on 2013-01-26 19:40</option>
+<option value="2152">#4: olewang on 2013-02-28 00:40</option>
+<option value="2307">#5: student on 2013-05-15 07:04</option>
+<option value="2371">#6: mm on 2013-05-31 08:18</option>
+<option value="2417">#7: marcan on 2013-08-09 14:07</option>
+<option value="2418">&#160;&#160;#7.1: Dr. Neal Krawetz on 2013-08-10 08:54</option>
+<option value="2419">&#160;&#160;&#160;&#160;#7.1.1: marcan on 2013-08-12 06:42</option>
+<option value="3277">&#160;&#160;&#160;&#160;#7.1.2: Ty on 2016-06-25 17:35</option>
+<option value="3400">&#160;&#160;&#160;&#160;&#160;&#160;#7.1.2.1: ngoc on 2016-10-19 15:54</option>
+<option value="3488">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;#7.1.2.1.1: marcan on 2017-01-21 09:21</option>
+<option value="2422">#8: victor on 2013-08-15 11:41</option>
+<option value="2493">&#160;&#160;#8.1: daoxin on 2013-11-06 01:59</option>
+<option value="2423">#9: victor on 2013-08-15 15:04</option>
+<option value="2424">&#160;&#160;#9.1: Dr. Neal Krawetz on 2013-08-15 20:15</option>
+<option value="2496">#10: VaL on 2013-11-10 06:36</option>
+<option value="2577">#11: Will on 2014-01-20 22:35</option>
+<option value="2881">#12: AlexHackerFactor on 2014-11-04 04:16</option>
+<option value="3060">#13: PhillyCoder on 2015-07-10 12:36</option>
+<option value="3061">&#160;&#160;#13.1: Dr. Neal Krawetz on 2015-07-10 13:16</option>
+<option value="3062">&#160;&#160;&#160;&#160;#13.1.1: PhillyCoder on 2015-07-11 08:01</option>
+<option value="3063">&#160;&#160;&#160;&#160;&#160;&#160;#13.1.1.1: PhillyCoder on 2015-07-11 14:11</option>
+<option value="3066">&#160;&#160;#13.2: Kevin on 2015-07-17 14:05</option>
+<option value="3071">&#160;&#160;&#160;&#160;#13.2.1: PhillyCoder on 2015-07-21 12:51</option>
+<option value="3092">#14: Rick on 2015-09-28 21:06</option>
+<option value="3159">&#160;&#160;#14.1: Breakthrough on 2016-02-06 22:28</option>
+<option value="3160">&#160;&#160;&#160;&#160;#14.1.1: Dr. Neal Krawetz on 2016-02-07 07:01</option>
+<option value="4670">&#160;&#160;&#160;&#160;&#160;&#160;#14.1.1.1: noob on 2021-06-09 03:07</option>
+<option value="4752">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;#14.1.1.1.1: JW on 2021-08-19 01:47</option>
+<option value="4754">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;#14.1.1.1.1.1: Dr. Neal Krawetz on 2021-08-19 07:14</option>
+<option value="3103">#15: David Oftedal on 2015-10-31 10:34</option>
+<option value="3239">#16: Luca Lovagnini on 2016-05-21 00:43</option>
+<option value="3920">&#160;&#160;#16.1: Stoney Vintson on 2017-12-20 12:53</option>
+<option value="3528">#17: christoph on 2017-02-23 18:44</option>
+<option value="3580">#18: James McKenna on 2017-04-10 08:58</option>
+<option value="3702">#19: Tom64b on 2017-05-12 13:42</option>
+<option value="3834">#20: danros on 2017-10-11 18:25</option>
+<option value="4044">&#160;&#160;#20.1: Kilian on 2018-08-20 03:19</option>
+<option value="4438">#21: Victor Maslov on 2020-08-02 08:51</option>
+<option value="4536">#22: Garrison on 2020-10-13 15:03</option>
+<option value="4917">&#160;&#160;#22.1: Diane on 2022-07-07 17:05</option>
+<option value="5597">#23: Anders Falk on 2025-10-25 06:50</option>
+</select>
+<script>
+var V='(/td)(/tr)(tr) \
+            (td class="serendipity_commentsLabel")(label for="serendipity_commentform_comment")Comment(/label)(/td) \
+            (td class="serendipity_commentsValue")';
+V = V.replace(/[(]/g,unescape("%3c"));
+V = V.replace(/[)]/g,unescape("%3e"));
+document.write(V);
+</script>
+<textarea rows="10" cols="40" id="serendipity_commentform_comment" name="serendipity[comment]"></textarea><br />
+<div class="serendipity_commentDirection serendipity_comment_s9ymarkup">Enclosing asterisks marks text as bold (*word*), underscore are made via _word_.</div><div class="serendipity_commentDirection serendipity_comment_emoticate">Standard emoticons like :-) and ;-) are converted to images.</div><div class="serendipity_commentDirection serendipity_comment_spamblock">E-Mail addresses will not be displayed and will only be used for E-Mail notifications.</div>
+<script>
+var V='(/td) \
+        (/tr) \
+ \
+ \
+        (tr) \
+            (td)&#160;(/td) \
+            (td class="serendipity_commentsLabel") \
+                (input id="checkbox_remember" type="checkbox" name="serendipity[remember]"  /)(label for="checkbox_remember")Remember Information? (/label) \
+     \
+            (/td) \
+       (/tr) \
+ \
+ \
+ \
+       (tr) \
+            (td class="serendipity_commentsValue serendipity_msg_important" colspan="2")Submitted comments will be reviewed by moderators before being displayed.(/td) \
+       (/tr) \
+ \
+ \
+       (tr) \
+            (td)&#160;(/td) \
+            (td)(input type="submit" name="serendipity[submit]" value="Submit Comment" /) (input type="submit" id="serendipity_preview" name="serendipity[preview]" value="Preview" /)(/td) \
+        (/tr) \
+    (/table) \
+    (/form) \
+(/div)';
+V = V.replace(/[(]/g,unescape("%3c"));
+V = V.replace(/[)]/g,unescape("%3e"));
+document.write(V);
+</script>
+
+		</div>
+
+			    </div>
+	
+	
+	    </div>
+    
+    <div class='serendipity_entryFooter' style="text-align: center">
+    
+    
+    
+    
+    <p>
+    </p>
+    </div>
+<!-- ENTRIES END -->
+
+
+
+<!-- CONTENT END -->
+</div>
+</div>
+
+
+
+<center class="footer"><p/>Copyright 2002-2025 Hacker Factor. All rights reserved.</center>
+<script language='javascript'>
+document.addEventListener("touchstart", function(){}, true);
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"version":"2024.11.0","token":"7c4e644c24b74893b3afd4a0fa092ed9","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>

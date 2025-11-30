@@ -1,0 +1,792 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+
+<head>
+  <title>Relaxed-Memory Concurrency</title>
+  <link rel="stylesheet" href="style.css" type="text/css"/> 
+  <meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+  <meta name="description" content="Mathematizing C++ Concurrency"/>
+  <meta http-equiv="Cache-Control" content="no-cache"/>
+<!--     
+  <link rel="shortcut icon" href="http://www.cl.cam.ac.uk/users/pes20/ott/favicon.ico" type="image/x-icon" />
+<link rel="icon"
+  href="http://www.cl.cam.ac.uk/users/pes20/ott/favicon.ico"
+  type="image/x-icon" /> -->
+  </head>
+
+<body>
+
+<h1>Relaxed-Memory Concurrency</h1>
+
+
+<!--
+<table border="0">
+
+<tr valign="top" align="left">
+<td>
+-->
+
+<p>
+Multiprocessors are now pervasive and concurrent programming is
+becoming mainstream, but typical multiprocessors 
+(x86, Sparc, Power, ARM, Itanium) and programming languages (C, C++, Java)
+do not
+provide the <em>sequentially consistent</em> shared memory that has been assumed by most
+work on semantics and verification.  Instead, they have subtle <em>relaxed</em>
+(or <em>weak</em>) memory models, exposing behaviour that arises from hardware and compiler
+optimisations to the programmer.
+Moreover, these memory models have 
+usually described only in ambiguous (and sometimes
+flawed) prose, leading to widespread confusion.
+
+This page collects work by a group of people working to
+develop mathematically rigorous and usable semantics for
+multiprocessor programs.  We are focussing on three processor architectures
+(x86, Power, and ARM), on the recent revisions of the C++ and C
+languages (C++11 and C11), and on reasoning and verification using
+these models.
+</p>
+<ul>
+<li><a href="#allpapers">All Papers, Chronologically</a></li>
+<li><a href="#SOFT">Software and Testing Tools</a></li>
+<li><a href="#PEOPLE">People</a></li>
+</ul>
+
+<ul>
+<li><a href="#x86">x86</a></li>
+<li><a href="#TRF">Reasoning about x86 concurrency: TRF</a></li>
+<li><a href="#PA">Power and ARM</a></li>
+<li><a href="#CPP">C11 and C++11</a></li>
+<li><a href="cppppc">Compiling from C/C++11 Concurrency to Power</a></li>
+<li><a href="#CompCertTSO">Compiler Verification: CompCertTSO, from Concurrent Clight (with TSO semantics) to x86-TSO</a></li>
+<li><a href="#OPT">Correctness of Compiler Optimisations for DRF</a></li>
+<li><a href="#TG-TSO">Program Logics for x86-TSO</a></li>
+<!--<li><a href="#IS">Instruction Semantics</a></li>-->
+</ul>
+
+<ul>
+<li><a href="#PP">Position Papers, Tutorials and Invited Talks</a></li>
+<li><a href="#FUND">Funding</a></li>
+</ul>
+
+
+<h4 id="allpapers">All Papers, Chronologically</h4>
+<ul>
+
+
+<li><a href="../ppc-supplemental/test7.pdf">A Tutorial
+    Introduction to the ARM and POWER Relaxed Memory Models</a>. Luc
+         Maranget, Susmit Sarkar, and Peter Sewell.  Draft.
+</li>
+
+
+<li> <a href="http://www-users.cs.york.ac.uk/~miked//publications/POPL.13.library_abstraction_c_cpp.pdf">Library
+    Abstraction for C/C++ Concurrency (extended version)</a>. Mark
+    Batty, Mike Dodds and Alexey Gotsman. In <a href="http://popl.mpi-sws.org/2013/">POPL 2013</a>.
+</li>
+
+<li><a href="CAV2012paper-final.pdf">
+An Axiomatic Memory Model for POWER Multiprocessors</a>. 
+ Sela Mador-Haim, Luc Maranget, Susmit Sarkar, Kayvan Memarian, Jade Alglave, Scott Owens, Rajeev Alur, Milo M. K. Martin, Peter Sewell, Derek Williams.
+  In <a href="http://cav12.cs.illinois.edu/">CAV 2012</a>.
+<a href="http://www.seas.upenn.edu/~selama/axiompower.html">(more details)</a>
+</li>
+
+
+
+<li><a href="../CompCertTSO/doc/paper-long.pdf">CompCertTSO: A Verified Compiler for Relaxed-Memory Concurrency</a>. Jaroslav Sevcik, Viktor Vafeiadis,
+    Francesco Zappa Nardelli, Suresh Jagannathan, Peter Sewell.
+Draft.
+ <a href="../CompCertTSO">(more details)</a>
+</li>
+
+<li><a href="../cppppc-supplemental/pldi010-sarkar.pdf">Synchronising C/C++ and POWER</a>. Susmit
+ Sarkar, Kayvan Memarian, Scott Owens, Mark Batty, Peter Sewell, Luc
+ Maranget, Jade Alglave, Derek Williams.
+ In <a href="http://pldi12.cs.purdue.edu/">PLDI 2012</a>. 
+<a href="http://www.cl.cam.ac.uk/~pes20/cppppc-supplemental/">(more details)</a>
+</li>
+
+
+
+<li><a href="../cppppc/popl079-batty.pdf">Clarifying and Compiling C/C++ Concurrency: from C++11 to POWER</a>.
+Mark Batty,
+Kayvan Memarian,
+Scott Owens,
+Susmit Sarkar, and
+Peter Sewell.  In <a href="http://www.cse.psu.edu/popl/12/">POPL 2012</a>.
+ <a href="../cppppc">(more details)</a>
+</li>
+
+<li><a href="../CompCertTSO/doc/fenceelim.pdf">Verifying Fence Elimination
+    Optimisations</a>. Viktor Vafeiadis, Francesco Zappa Nardelli.
+ In <a href="http://sas2011.cs.technion.ac.il/">SAS 2011</a>.
+ <a href="../CompCertTSO">(more details)</a>
+</li>
+
+
+<li><a href="../ppc-supplemental/pldi105-sarkar.pdf">Understanding POWER Multiprocessors</a>.  Susmit
+  Sarkar, Peter Sewell, Jade Alglave, Luc Maranget, Derek Williams. In
+  <a href="http://pldi11.cs.utah.edu/">PLDI 2011</a>.
+<a href="../ppc-supplemental/index.html">(more details)</a>
+</li>
+
+
+
+<li> <a href="transsafety.pdf">Safe Optimisations for
+Shared-Memory Concurrent Programs</a>. Jaroslav
+&#352;ev&#269;&iacute;k.   In <a href="http://pldi11.cs.utah.edu/">PLDI 2011</a>.
+</li>
+
+<li>
+<!--<a href="http://www.cl.cam.ac.uk/~so294/documents/ppdp11.pdf">Nitpicking C++ Concurrency</a>.-->
+<a href="ppdp11.pdf">Nitpicking C++ Concurrency</a>.
+Jasmin Christian Blanchette, Tjark Weber, Mark Batty, Scott Owens, Susmit Sarkar.
+In <a href="http://www-ps.informatik.uni-kiel.de/ppdp11/">PPDP 2011</a></li>
+
+
+<li><a href="tacas11.pdf">Litmus: Running Tests Against Hardware</a>.
+Jade Alglave, Luc Maranget, Susmit Sarkar and Peter Sewell.
+Tool Demonstration Paper.
+In <a href="http://research.microsoft.com/en-us/um/people/leino/tacas2011/">TACAS 2011</a>.
+</li>
+
+
+<li><a href="../CompCertTSO/doc/paper.pdf">Relaxed-Memory Concurrency
+    and Verified Compilation</a>. Jaroslav Sevcik, Viktor Vafeiadis,
+    Francesco Zappa Nardelli, Suresh Jagannathan, Peter Sewell.
+In <a href="http://www.cse.psu.edu/popl/11/">POPL 2011</a>
+ <a href="../CompCertTSO">(more details)</a>
+</li>
+
+
+<li><a href="../cpp/popl085ap-sewell.pdf">Mathematizing C++ Concurrency</a>.
+Mark Batty,
+Scott Owens,
+Susmit Sarkar,
+Peter Sewell, and
+Tjark Weber. 
+In <a href="http://www.cse.psu.edu/popl/11/">POPL 2011</a>
+<a href="../cpp">(more details)</a>
+</li>
+
+<li><a href="cacm.pdf">x86-TSO: A Rigorous and Usable Programmer's Model
+  for x86 Multiprocessors</a>.
+Peter Sewell, Susmit Sarkar, Scott Owens, Francesco Zappa Nardelli,
+  Magnus O. Myreen.
+  In <a href="http://cacm.acm.org/magazines/2010/7/95048-x86-tso-a-rigorous-and-usable-programmers-model-for-x86-multiprocessors/abstract">Communications
+  of the ACM (Research Highlights) 2010 No.7</a>.
+</li>
+
+<li>
+<a href="http://www.cs.le.ac.uk/people/tr61/doc/ridge10vstte.pdf">A Rely-Guarantee proof system for x86-TSO assembly code
+programs</a>. Tom Ridge. In <a href="http://www.macs.hw.ac.uk/vstte10/">VSTTE 2010</a>.
+</li>
+
+<li>
+<!--<a href="http://www.cl.cam.ac.uk/~so294/documents/ecoop10.pdf">Reasoning
+  about the Implementation of Concurrency Abstractions on x86-TSO</a>.-->
+<a href="ecoop10.pdf">Reasoning about the Implementation of Concurrency Abstractions on x86-TSO</a>.
+Scott Owens.
+In <a href="http://ecoop2010.uni-mb.si/">ECOOP 2010</a>.
+(<a href="http://www.cl.cam.ac.uk/~so294/ecoop2010/index.html">more
+  details</a>)
+</li>
+
+<li> 
+<a href="cav2010.pdf">Fences in Weak Memory Models</a>.
+Jade Alglave, Luc Maranget, Susmit Sarkar and Peter Sewell
+In <a href="http://www.floc-conference.org/CAV-home.html">CAV 2010</a>.
+</li>
+
+
+<li> 
+<a href="fmsd12-40-2.pdf">Fences in Weak Memory Models (Extended Version)</a>.
+Jade Alglave, Luc Maranget, Susmit Sarkar and Peter Sewell
+In FMSD, Volume 40, Number 2, April 2012.
+</li>
+
+
+<li> 
+<a href="x86tso-paper.tphols.pdf">A Better x86 Memory Model:
+x86-TSO</a>. Scott Owens, Susmit Sarkar, and Peter Sewell.
+In  <a href="http://tphols.in.tum.de/">TPHOLs 2009</a>.  
+<a href="index3.html">(more details)</a>
+</li>
+
+
+<li> <a href="popl09.pdf">The Semantics of x86-CC Multiprocessor
+    Machine Code</a>
+    (in <a href="http://www.cs.ucsd.edu/popl/09/">POPL 2009</a>).
+Susmit Sarkar, Peter Sewell, Francesco Zappa Nardelli, Scott Owens,
+    Tom Ridge, Thomas Braibant, Magnus O. Myreen, and Jade Alglave.
+<a href="index3.html">(more details)</a>
+</li>
+
+<li> <a href="draft-ppc-arm.pdf">The Semantics of Power and ARM Multiprocessor
+    Machine Code</a>. 
+Jade Alglave, Anthony Fox, Samin Ishtiaq, Magnus O. Myreen, Susmit
+    Sarkar, Peter Sewell, and Francesco Zappa Nardelli.
+    In <a href="http://www.cse.unsw.edu.au/~pls/damp09/">DAMP
+    2009</a>.
+<a href="index4.html">(more details)</a>
+</li>
+
+
+</ul>
+
+
+<h3 id="SOFT">Software and Testing Tools</h3>
+<ul>
+<li><a href="http://diy.inria.fr/">diy: a tool suite for generating and
+  running tests in PowerPC and x86 assembly against hardware</a></li>
+<li><a href="../ppcmem/help.html">ppcmem: a tool for exploring the
+    Power model, with a web interface for interactive use</a></li>
+<li><a
+href="http://svr-pes20-cppmem.cl.cam.ac.uk/cppmem/help.html">cppmem: a
+tool for exploring the C/C++11 model, with a web interface for
+interactive use</a></li>
+<li> <a href="../CompCertTSO">the CompCertTSO compiler</a>
+</li>
+</ul>
+
+
+<h2 id="PEOPLE">People</h2>
+
+<table>
+<tr><td>
+<p> University of Cambridge:</p>
+
+<ul>
+<li>  <a href="http://www.cl.cam.ac.uk/~acjf3">Anthony Fox</a></li>
+<li>  <a href="http://www.cl.cam.ac.uk/~mjb220">Mark Batty</a></li>
+<li>  <a href="http://www.cl.cam.ac.uk/users/km569">Kayvan Memarian</a></li>
+<li>  <a href="http://www.cl.cam.ac.uk/~mom22">Magnus Myreen</a></li>
+<li>  <a href="http://www.cl.cam.ac.uk/~ss726">Susmit Sarkar</a></li>
+<li>  <a href="http://www.cl.cam.ac.uk/~pes20">Peter Sewell</a></li>
+</ul>
+
+
+
+
+
+<p> University of Kent:</p>
+<ul>
+<li>  <a href="http://www.cs.kent.ac.uk/people/staff/sao/">Scott
+    Owens</a>
+ <a href="http://www.cl.cam.ac.uk/~so294">(previous Cambridge page)</a>
+</li>
+</ul>
+
+
+
+<p> University of York:</p>
+<ul>
+<li>  <a href="http://www-users.cs.york.ac.uk/~miked/">Mike Dodds</a></li>
+</ul>
+
+<p> University of Leicester:</p>
+<ul>
+<li>  <a href="http://www.cs.le.ac.uk/people/tr61/">Tom Ridge</a></li>
+</ul>
+
+<p>University College London:</p>
+<ul>
+<li>  <!--<a href="http://moscova.inria.fr/~alglave/">Jade Alglave</a>-->
+<!--<a href="http://www.comlab.ox.ac.uk/people/jade.alglave/">Jade Alglave</a>-->
+<a href="http://www0.cs.ucl.ac.uk/staff/j.alglave/">Jade Alglave</a>
+</li>
+</ul>
+
+
+<p>Microsoft and MSR Cambridge:</p>
+<ul>
+<li> <!--<a href="http://homepages.inf.ed.ac.uk/s0566973/">Jaroslav
+    Sevcik</a>-->  <a href="http://www.cl.cam.ac.uk/users/js861">Jaroslav Sevcik</a></li>
+<li>  <a href="http://research.microsoft.com/"></a>Samin Ishtiaq</li>
+</ul>
+
+
+
+</td>
+<td>
+
+<p>INRIA Paris-Rocquencourt:</p>
+<ul>
+<li>  <a href="http://sardes.inrialpes.fr/~braibant/">Thomas
+    Braibant</a> (now INRIA Grenoble)</li>
+<li>  <a href="http://moscova.inria.fr/~maranget">Luc Maranget</a></li>
+<li> <a href=""></a>Pankaj Pawan</li>
+<li>  <a href="http://moscova.inria.fr/~zappa">Francesco Zappa  Nardelli</a></li>
+</ul>
+
+<p>MPI-SWS</p>
+<ul>
+<li>  <a href="http://www.mpi-sws.org/~viktor/">Viktor Vafeiadis</a></li>
+</ul>
+
+<p>Uppsala University:</p>
+<ul>
+<li> <a href="http://user.it.uu.se/~tjawe125/">Tjark Weber</a></li>
+</ul>
+
+
+
+</td>
+<td>
+
+<p>Purdue University</p>
+<ul>
+<li> <a href="http://www.cs.purdue.edu/homes/suresh/">Suresh
+    Jagannathan</a>  </li>
+</ul>
+
+<p> IBM:</p>
+<ul>
+<li>  <a href="../ppc-supplemental/derekwilliams.html">Derek Williams</a></li>
+</ul>
+
+<p> University of Pennsylvania</p>
+<ul>
+<li> <a href="http://www.seas.upenn.edu/~selama/">Sela Mador-Haim</a></li>
+</ul>
+
+
+</td>
+</tr>
+</table>
+
+
+
+<h4 id="x86">x86  (<a href="index3.html">more details</a>)
+</h4>
+<p>
+For x86, we have produced the x86-TSO model.  
+To the best of our knowledge, x86-TSO is sound with respect to actual processor
+behaviour, matches the current vendor intentions, and is a good
+model to program above.
+The model is described in the CACM paper below, written to be accessible for
+a broad audience, and formally defined in the TPHOLs 2009
+paper below.   
+The POPL 2009 paper gives a rather different model, x86-CC, that was based on
+the misleading vendor documentation of the time but that is not sound
+with respect to observable behaviour.
+</p>
+<ul>
+<li><a href="cacm.pdf">x86-TSO: A Rigorous and Usable Programmer's Model
+  for x86 Multiprocessors</a>.
+Peter Sewell, Susmit Sarkar, Scott Owens, Francesco Zappa Nardelli,
+  Magnus O. Myreen.
+  In <a href="http://cacm.acm.org/magazines/2010/7/95048-x86-tso-a-rigorous-and-usable-programmers-model-for-x86-multiprocessors/abstract">Communications
+  of the ACM (Research Highlights) 2010 No.7</a>.
+</li>
+
+<li> 
+<a href="x86tso-paper.tphols.pdf">A Better x86 Memory Model:
+x86-TSO</a>. Scott Owens, Susmit Sarkar, and Peter Sewell.
+In  <a href="http://tphols.in.tum.de/">TPHOLs 2009</a>.  
+</li>
+
+
+<li> <a href="popl09.pdf">The Semantics of x86-CC Multiprocessor
+    Machine Code</a>
+    (in <a href="http://www.cs.ucsd.edu/popl/09/">POPL 2009</a>).
+Susmit Sarkar, Peter Sewell, Francesco Zappa Nardelli, Scott Owens,
+    Tom Ridge, Thomas Braibant, Magnus O. Myreen, and Jade Alglave.
+</li>
+</ul>
+
+
+
+<h3 id="TRF">Reasoning about x86 concurrency: TRF </h3>
+<p>
+The low-level assembly-language implementations of the abstractions that
+support language-level concurrency, such as locks and concurrent
+datastructures, are particularly interesting and challenging to reason
+about because they invariably contain data races.
+The ECOOP 2010 paper below
+develops a novel principle for reasoning about assembly
+programs on our previous x86-TSO memory model, uses it to analyze
+concurrency abstraction implementations of two spinlocks (from
+Linux), a non-blocking write protocol, the double-checked locking idiom;
+and java.util.concurrent's Parker. This <em>triangular race
+  freedom</em> principle strengthens the usual data-race freedom style of reasoning.
+</p>
+<ul>
+<li>
+<!--<a href="http://www.cl.cam.ac.uk/~so294/documents/ecoop10.pdf">Reasoning about the Implementation of Concurrency Abstractions on x86-TSO</a>.-->
+<a href="ecoop10.pdf">Reasoning about the Implementation of Concurrency Abstractions on x86-TSO</a>.
+Scott Owens.
+In <a href="http://ecoop2010.uni-mb.si/">ECOOP 2010</a>.
+(<a href="http://www.cl.cam.ac.uk/~so294/ecoop2010/index.html">more details</a>)
+</li>
+</ul>
+
+
+
+<h3 id="PA">Power and ARM</h3>
+<p>
+Power and ARM have broadly similar relaxed-memory behaviour, as
+described in the tutorial below. 
+We have produced several formal models. The PLDI 2011 paper below
+gives an abstract-machine model for Power that, to the best of our knowledge,
+accurately captures the architectural intent and observable processor
+behaviour for a wide range of subtle examples.  This model was principally
+validated against Power but we believe is broadly applicable also to ARM.
+It was revised and extended to support the Power
+load-reserve/store-conditional operations as described in Sections 2
+and 3 of our PLDI 2012 paper below. 
+The CAV 2012 paper gives an axiomatic model that is provably
+equivalent to the PLDI 2011 operational model.
+The TACAS 2011 tool paper describes our Litmus experimental testing
+tool for testing the behaviour of hardware; the associated diy tool
+suite supports generating and running litmus tests for Power, ARM, and x86.
+The CAV 2010 paper gives an earlier axiomatic model that is sound
+with respect to current POWER processor behaviour, as far as we
+know, but does not match the architectural intent for some examples
+(as described in the PLDI 2011 paper).
+It is based on a general framework developed in <a href="http://www.comlab.ox.ac.uk/people/jade.alglave/">Alglave's thesis</a>.
+The DAMP 2009 paper gives a very preliminary axiomatic model, based
+on a naive reading of the vendor documentation. 
+See also <a href="index4.html">more details</a> of the CAV and DAMP work.
+</p>
+<ul>
+<li><a href="../ppc-supplemental/test7.pdf">A Tutorial
+    Introduction to the ARM and POWER Relaxed Memory Models</a>. Luc
+         Maranget, Susmit Sarkar, and Peter Sewell.  Draft.
+</li>
+<li><a href="../ppc-supplemental/pldi105-sarkar.pdf">Understanding POWER Multiprocessors</a>.  Susmit
+  Sarkar, Peter Sewell, Jade Alglave, Luc Maranget, Derek Williams. In
+  <a href="http://pldi11.cs.utah.edu/">PLDI 2011</a>.
+<a href="../ppc-supplemental/index.html">(more details)</a>
+</li>
+
+<li><a href="../cppppc-supplemental/pldi010-sarkar.pdf">Synchronising C/C++ and POWER</a>.  Susmit
+ Sarkar, Kayvan Memarian, Scott Owens, Mark Batty, Peter Sewell, Luc
+ Maranget, Jade Alglave, Derek Williams.  In <a href="http://pldi12.cs.purdue.edu/">PLDI 2012</a>.
+ <a href="../cppppc">(more details)</a>
+</li>
+
+<li><a href="CAV2012paper-final.pdf">
+An Axiomatic Memory Model for POWER Multiprocessors</a>. 
+ Sela Mador-Haim, Luc Maranget, Susmit Sarkar, Kayvan Memarian, Jade Alglave, Scott Owens, Rajeev Alur, Milo M. K. Martin, Peter Sewell, Derek Williams.
+  In <a href="http://cav12.cs.illinois.edu/">CAV 2012</a>.
+<a href="http://www.seas.upenn.edu/~selama/axiompower.html">(more details)</a>
+</li>
+
+<li><a href="tacas11.pdf">Litmus: Running Tests Against Hardware</a>.
+Jade Alglave, Luc Maranget, Susmit Sarkar and Peter Sewell.
+Tool Demonstration Paper.
+In <a href="http://research.microsoft.com/en-us/um/people/leino/tacas2011/">TACAS 2011</a>.
+(the <a href="http://diy.inria.fr/">diy tool suite</a>)
+</li>
+
+<li> 
+<a href="cav2010.pdf">Fences in Weak Memory Models</a>.
+Jade Alglave, Luc Maranget, Susmit Sarkar and Peter Sewell
+In <a href="http://www.floc-conference.org/CAV-home.html">CAV 2010</a>.
+</li>
+
+<li> <a href="draft-ppc-arm.pdf">The Semantics of Power and ARM Multiprocessor
+    Machine Code</a>. 
+Jade Alglave, Anthony Fox, Samin Ishtiaq, Magnus O. Myreen, Susmit
+    Sarkar, Peter Sewell, and Francesco Zappa Nardelli.
+    In <a href="http://www.cse.unsw.edu.au/~pls/damp09/">DAMP
+    2009</a>.
+</li>
+</ul>
+
+
+
+<h3 id="CPP">C11 and C++11</h3>
+<p>
+C and C++ are defined by
+standards, but those standards have historically not
+covered the behaviour of concurrent programs, motivating an
+ongoing effort to specify concurrent behaviour in the new
+revisions  of C and C++, C11 and C++11 [<a href="http://www.open-std.org/JTC1/SC22/wg14/">WG14</a>, <a href="http://www.open-std.org/jtc1/sc22/wg21/">WG21</a>, 
+<a href="http://www.hpl.hp.com/techreports/2008/HPL-2008-56.html">Boehm
+  and Adve, PLDI 2008</a>]. 
+The key issue here is the multiprocessor relaxed-memory behaviour induced by
+hardware and compiler optimisations.  
+The proposals aim to provide strong guarantees for race-free programs,
+together with new (but subtle) relaxed-memory atomic primitives for
+high-performance concurrent code.  However, the draft
+standards
+  (e.g. the <a href="http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2010/n3092.pdf">Final
+  Committee Draft (N3092)</a>, are prose documents: 
+while the result of careful deliberation, they have almost inevitably
+been unclear on some points, and have been  subject to some subtle semantic flaws. 
+
+The POPL 2011 paper below gives a mathematically rigorous semantics for C++ concurrency.
+To the best of our knowledge, this captures the intent of the revised 
+standards texts, incorporating changes that we suggested; see the <a href="../cpp">further details</a> for the current full version of the model.
+We hope that this will aid discussion of any further changes to the
+standard, provide an unambiguous correctness condition for
+compilers, and give a basis for analysis and verification
+of concurrent C and C++ programs.
+As a starting point for the latter, the paper also proves correctness of a
+compilation scheme from C/C++11 concurrency to x86-TSO.  The PPDP 2011 paper uses the Isabelle Nitpick tool to efficiently explore C/C++11 executions.
+</p>
+<ul> 
+<li><a href="../cpp/popl085ap-sewell.pdf">Mathematizing C++ Concurrency</a>.
+Mark Batty,
+Scott Owens,
+Susmit Sarkar,
+Peter Sewell, and
+Tjark Weber. 
+In <a href="http://www.cse.psu.edu/popl/11/">POPL 2011</a>
+<a href="../cpp">(more details)</a>
+</li>
+
+<li>
+<!--<a href="http://www.cl.cam.ac.uk/~so294/documents/ppdp11.pdf">Nitpicking C++ Concurrency</a>.-->
+<a href="ppdp11.pdf">Nitpicking C++ Concurrency</a>.
+Jasmin Christian Blanchette, Tjark Weber, Mark Batty, Scott Owens, Susmit Sarkar.
+In <a href="http://www-ps.informatik.uni-kiel.de/ppdp11/">PPDP 2011</a></li>
+
+</ul>
+
+
+<h3 id="cppppc">Compiling from C/C++11 Concurrency to Power </h3>
+<p>
+In these POPL 2012 and PLDI 2012 papers we prove correctness of the
+proposed 
+compilation scheme from C/C++11 concurrency primitives to Power
+(again, the situation for ARM is similar).
+The first deals with the various forms of C/C++11 atomic accesses with
+relaxed memory orders. The second extends this to cover other
+synchronisation operations including C/C++11 read-modify-write operations,
+locks, and fences; it includes an operational model for the Power
+load-reserve/store-conditional operations which are used to implement
+the former.
+</p>
+
+<ul> 
+
+<li><a href="../cppppc/popl079-batty.pdf">Clarifying and Compiling C/C++ Concurrency: from C++11 to POWER</a>.
+Mark Batty,
+Kayvan Memarian,
+Scott Owens,
+Susmit Sarkar, and
+Peter Sewell.  In <a href="http://www.cse.psu.edu/popl/12/">POPL 2012</a>.
+<a href="../cppppc">(more details)</a>)
+</li>
+
+<li><a href="../cppppc-supplemental/pldi010-sarkar.pdf">Synchronising C/C++ and POWER</a>.  Susmit
+ Sarkar, Kayvan Memarian, Scott Owens, Mark Batty, Peter Sewell, Luc
+ Maranget, Jade Alglave, Derek Williams.  In <a href="http://pldi12.cs.purdue.edu/">PLDI 2012</a>.
+ <a href="../cppppc-supplemental">(more details)</a>
+</li>
+</ul>
+
+
+
+
+
+<h3 id="CompCertTSO">Compiler Verification: CompCertTSO, from Concurrent Clight (with
+  TSO semantics) to x86-TSO  <a href="../CompCertTSO">(more details)</a></h3>
+<p>
+CompCertTSO is a compiler that generates x86 assembly code from
+ClightTSO, a large subset of the C programming language enhanced with
+concurrency primitives for thread management and synchronisation, and
+with a TSO relaxed memory model. The development is based on the
+CompCert 1.5 compiler from sequential Clight to PowerPC and ARM (developed
+by Leroy et al., INRIA). The CompCertTSO compiler is written mostly
+within the specification language of the Coq proof assistant, and its
+correctness --- the fact that, for well-defined source programs, any
+behaviour of the generated code (with x86-TSO semantics) is permitted by the source-language
+semantics --- has been proved within Coq.  The POPL 2011 paper and draft below
+describe some of this work, and the SAS 2011 paper below describes
+further work on verified fence elimination.  
+</p>
+<ul>
+<li><a href="../CompCertTSO/doc/paper-long.pdf">CompCertTSO: A Verified Compiler for Relaxed-Memory Concurrency</a>. Jaroslav Sevcik, Viktor Vafeiadis,
+    Francesco Zappa Nardelli, Suresh Jagannathan, Peter Sewell.
+Draft. 
+</li>
+
+<li><a href="../CompCertTSO/doc/paper.pdf">Relaxed-Memory Concurrency
+    and Verified Compilation</a>. Jaroslav Sevcik, Viktor Vafeiadis,
+    Francesco Zappa Nardelli, Suresh Jagannathan, Peter Sewell.
+In <a href="http://www.cse.psu.edu/popl/11/">POPL 2011</a>
+</li>
+<li><a href="../CompCertTSO/doc/fenceelim.pdf">Verifying Fence Elimination
+    Optimisations</a>. Viktor Vafeiadis, Francesco Zappa Nardelli.
+ In <a href="http://sas2011.cs.technion.ac.il/">SAS 2011</a>.
+</li>
+</ul>
+
+<h3 id="OPT">Correctness of Compiler Optimisations for DRF</h3>
+<p>
+Current proposals for concurrent shared-memory languages, including
+C++ and C, give well-defined semantics (in fact, sequential consistency) only for programs
+without data races; this is known as the DRF guarantee. 
+The correctness of compiler optimisations under
+the DRF guarantee is not completely clear, and experience with Java shows
+that this area is error-prone.
+The PLDI 2011 paper below gives a rigorous study of optimisations that involve
+both reordering and elimination of memory reads and writes,
+covering many practically important optimisations. 
+It also discusses some surprising limitations of the
+DRF guarantee.  
+<a href="http://homepages.inf.ed.ac.uk/s0566973/jmmtrans.pdf">Earlier
+  work</a> by &#352;ev&#269;&iacute;k and Aspinall, in ECOOP 2008, showed that the
+  Java Memory Model disallows some standard optimisations, including
+  some performed by the Hotspot JVM.
+See
+also <a href="http://www.cl.cam.ac.uk/~js861/">more details</a>.
+</p>
+
+<ul>
+<li> <a href="transsafety.pdf">Safe Optimisations for
+Shared-Memory Concurrent Programs</a>. Jaroslav
+&#352;ev&#269;&iacute;k.  In PLDI 2011.
+</li>
+</ul>
+
+
+<h3 id="RG-TSO">Program Logics for x86-TSO</h3>
+<p>
+The paper below develops a program logic for x86-TSO assembly
+programs, extending rely-guarantee reasoning.  It is formalised in
+HOL4 and illustrated with Simpson's 4-slot algorithm.
+</p>
+<ul>
+<li>
+<a href="http://www.cs.le.ac.uk/people/tr61/doc/ridge10vstte.pdf">A Rely-Guarantee proof system for x86-TSO assembly code
+programs</a>. Tom Ridge. In <a href="http://www.macs.hw.ac.uk/vstte10/">VSTTE 2010</a>.
+</li>
+</ul>
+
+
+
+<h3 id="PP">Position Papers, Tutorials and Invited Talks</h3>
+
+<ul>
+
+
+  <li> 
+Making Sense of Relaxed-Memory Concurrency, Invited Talk, 
+<a href="https://es.fbk.eu/events/ssv2011/">6th International Workshop
+  on
+Systems Software Verification
+(SSV 2011)</a>, Peter Sewell
+</li>
+
+
+<li>Making
+Sense of Shared-Memory Concurrency: from Architecture to Programming
+Language,  Invited Tutorial,
+<a href="http://research.microsoft.com/en-us/um/cambridge/events/memocode2011/">MEMOCODE
+  2011</a>. Peter Sewell
+</li>
+
+
+<li> Shared Memory: An Elusive Abstraction. Summer school lectures,
+  <a href="http://www.it.uu.se/research/upmarc/summerschool11/">UPMARC 
+Summer School on Multicore Computing, 2011</a>. Francesco Zappa Nardelli
+</li>
+
+<li>Making
+Sense of Real-World Concurrency, Invited Talk, ARM Global Engineering
+  Conference, May 2011. Peter Sewell
+</li>
+
+
+<li>Making
+Sense of Multiprocessor Memory, University of Kent School of
+  Computing Seminar, March 2011. Peter Sewell
+</li>
+
+<li> Shared Memory: An Elusive Abstraction. Summer school lectures,
+  <a href="http://ecoop2010.uni-mb.si/summer_school.html">ECOOP
+  2010</a>. Francesco Zappa Nardelli
+</li>
+
+<li> Relaxed Memory Models in 2010. Summer school
+  lectures, <a href="http://www.it.uu.se/research/upmarc/summerschool10">UPMARC
+    Summer School on Multicore Computing</a>. Peter Sewell
+</li>
+
+<li> <a href="ismm1kn2-sewell.pdf">Memory, an Elusive Abstraction</a>.
+Invited talk, <a href="http://www.cs.purdue.edu/ISMM10/">International Symposium on Memory Management
+ (ISMM 2010)</a>. Peter Sewell
+</li>
+
+<li> Low-level Concurrency - For Real. Summer school
+  lectures, <a href="http://web.me.com/vitekj/TIC10/Welcome.html">TIC
+    2010 (Third International School on Trends in
+  Concurrency)</a>. Peter Sewell
+</li>
+
+<li>
+<a href="mtv_2009.pdf">Multiprocessor Architectures Don't Really Exist (But They Should)</a>.
+Invited talk, 
+<a href="http://mtvcon.org/">Microprocessor Test and Verification (MTV
+  2010)</a>. Peter Sewell and Susmit Sarkar.
+</li>
+
+<li>
+<a href="ec2.pdf">Relaxed memory models must be
+  rigorous</a>. Position paper,
+  in <a href="http://www.cs.utah.edu/ec2/">EC^2 2009</a>.
+  Francesco Zappa Nardelli, Peter Sewell, Jaroslav Sevcik, Susmit
+  Sarkar, Scott Owens, Luc Maranget, Mark Batty, and Jade Alglave
+</li>
+
+
+
+
+</ul>
+
+
+
+
+<h2 id="FUND">Funding</h2>
+<p>
+We acknowledge funding from:
+</p>
+<ul>
+
+<li>ANR grant <em><a href="http://moscova.inria.fr/~zappa/projects/wmc/">ANR-11-JS02-011 WMC</a></em></li>
+
+<li><a href="http://gow.epsrc.ac.uk/ViewGrant.aspx?GrantRef=EP/H005633/1">Semantic
+    Foundations for Real-World Systems</a>.  EPSRC Leadership
+    Fellowship (Sewell) EP/H005633/1. 2009-2014.
+</li>
+
+<li><a
+href="http://gow.epsrc.ac.uk/ViewGrant.aspx?GrantRef=EP/H027351/1">Multiprocessors:
+From Microarchitecture to Semantic Theory</a>. EPSRC Postdoctoral
+Research Fellowship (Sarkar) EP/H027351. 2010-2013. 
+</li>
+
+<li><a href="http://gow.epsrc.ac.uk/ViewGrant.aspx?GrantRef=EP/F036345/1">Reasoning with Relaxed Memory Models
+</a>. EPRSC grant EP/F036345. 2008-2012. 
+Sewell, Parkinson, Fraser, Zappa Nardelli, Sarkar
+</li>
+
+
+<li> <a href="http://moscova.inria.fr/~zappa/projects/ea-mm/">INRIA
+Equipes Associ&eacute;es MM</a></li>
+<li> <a href="http://moscova.inria.fr/~zappa/projects/parsec/">ANR
+grant ANR-06-SETI-010-02 <em>ParSec</em></a> </li>
+</ul>
+
+
+
+
+
+
+<hr/>
+
+<p><a href="http://validator.w3.org/check?uri=referer">[validate]</a></p>
+                      
+</body>
+
+</html>

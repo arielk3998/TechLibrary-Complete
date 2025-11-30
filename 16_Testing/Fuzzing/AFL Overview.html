@@ -1,0 +1,1406 @@
+<html>
+<!-- Hand-crafted from finest balsa wood. Tumble dry. -->
+
+<head>
+<meta name="description" content="A revolutionary coverage-driven fuzzer credited with finding countless vulnerabilities in open-source code.">
+<style>
+@font-face {
+  font-family: 'Montserrat';
+  src: local('Montserrat'), url(../Montserrat.woff) format('woff');
+}
+
+@font-face {
+  font-family: 'AdamantBG';
+  src: local('AdamantBG'), url(../AdamantBG.woff) format('woff');
+}
+
+/* A hack to center the body */
+html {
+  display: table;
+  margin: auto;
+}
+
+body {
+  background-color: #f0f0f0;
+  color: black;
+  font-family: 'Sitka Small', 'AdamantBG', 'Georgia', 'Arial', 'Helvetica';
+  line-height: 1.6;
+  font-size: 120%;
+  max-width: 160ex;
+}
+
+h1 {
+  font-family: 'Montserrat', 'Trebuchet MS', 'Tahoma', 'Arial', 'Helvetica';
+  font-size: 6ex;
+  color: #404040;
+  margin: 0.5ex 0.5ex 0.5ex 0.5ex;
+}
+
+h2 {
+  font-family: 'Montserrat', 'Trebuchet MS', 'Tahoma', 'Arial', 'Helvetica';
+  font-size: 3ex;
+  color: #404040;
+  margin: 0.5ex 0.5ex 0.5ex 1ex;
+}
+
+.rdot {
+  color: crimson;
+}
+
+a {
+  color: #30B0D0;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+a:visited {
+  color: mediumvioletred;
+}
+
+a:active {
+  color: red;
+}
+
+p {
+  padding-left: 2ex;
+  padding-right: 2ex;
+}
+
+.foot {
+  color: gray;
+}
+
+ul {
+  list-style-type: '\25A0';
+  color: #808080;
+  margin-left: 1ex;
+}
+
+li p {
+  color: black;
+  margin-bottom: 1.2ex;
+  padding-left: 1.5ex;
+  margin-top: 0ex;
+}
+
+.book {
+  border: 10px solid white;
+  margin: 2ex;
+  display: inline-block;
+  padding: 2ex 4ex 2ex 4ex; 
+  background-color: #c0e0e0;
+  box-shadow: 0 0 2ex #c0c0c0;
+}
+
+table {
+  border: 0;
+  border-collapse: collapse;
+  margin-left: 4ex;
+  margin-top: 3ex;
+  margin-bottom: 3ex;
+}
+
+td {
+  border: 1px solid #a0c0c0;
+  padding: 1.8ex 3ex;
+  width: 35ex;
+  text-align: center;
+}
+
+img {
+  border: 8px solid white;
+  box-shadow: 0 0 2ex #c0c0c0;
+  margin-left: 4ex;
+}
+
+@media screen and (max-device-width: 700px) {
+  p { padding-bottom: 2ex; }
+  h1 { padding-bottom: 1ex; }
+  h2 { margin-left: 1.5ex; }
+  li p { padding-bottom: 2ex; }
+  ul { margin-left: 3ex; }
+  .book { font-size: 150%; }
+}
+
+</style>
+
+<title>american fuzzy lop</title>
+
+<body>
+
+<h1 class="title">american fuzzy lop (<span class=rdot>2.52b</span>)</h1>
+
+<div class="book">
+My latest book, <a href='/prep/' target='_blank'><b>Practical Doomsday</b></a>, is now out. Please check it out!
+</div>
+
+<p>
+<i>American fuzzy lop</i> is a security-oriented
+<a href='https://en.wikipedia.org/wiki/Fuzz_testing'>fuzzer</a> that employs a novel type of compile-time instrumentation
+and genetic algorithms to automatically discover clean, interesting test cases that trigger new internal
+states in the targeted binary. This substantially improves the functional coverage for the fuzzed code.
+The compact <a href='demo/'>synthesized corpora</a> produced by the tool are also useful for seeding other, more labor- or
+resource-intensive testing regimes down the road.
+</p>
+
+<p>
+<img src="afl_screen.png" width=720 height=360>
+</p>
+
+<p>Compared to other instrumented fuzzers, <i>afl-fuzz</i> is designed to be practical: it has modest performance
+overhead, uses a variety of highly effective fuzzing strategies and effort minimization tricks, requires 
+<a href='QuickStartGuide.txt'>essentially
+no configuration</a>, 
+and seamlessly handles complex, real-world use cases - say, common image parsing or file compression libraries.
+</p>
+
+<p>
+<b style='color: crimson'>Note:</b> AFL hasn't been updated for a couple of years; while it should still work fine, a more complex
+fork with a variety of improvements and additional features, known as <a href='https://github.com/AFLplusplus/AFLplusplus'>AFL++</a>,
+is available from other members of the community and is worth checking out.
+</p>
+
+<h2>The "sales pitch"</h2>
+
+<p>
+In a hurry? There are several fairly decent reasons to give <i>afl-fuzz</i> a try:
+</p>
+
+<ul>
+
+<li><p><b>It is pretty sophisticated.</b>
+
+It's an instrumentation-guided genetic fuzzer capable of 
+<a href="https://lcamtuf.blogspot.com/2014/11/pulling-jpegs-out-of-thin-air.html">synthesizing complex file semantics</a>
+in a wide range of non-trivial targets, lessening the need for purpose-built, syntax-aware tools. It also comes with a unique
+<a href="https://lcamtuf.blogspot.com/2014/11/afl-fuzz-crash-exploration-mode.html">crash explorer</a>, a
+<a href='https://groups.google.com/d/msg/afl-users/eWb2PgjLnUo/8AKqadYzSBoJ'>test case minimizer</a>, a
+<a href='https://groups.google.com/forum/#!topic/afl-users/RW4RF6x9aBc'>fault-triggering allocator</a>, and a
+<a href='https://lcamtuf.blogspot.com/2016/02/say-hello-to-afl-analyze.html'>syntax analyzer</a> - making it
+dead simple to evaluate the impact of crashing bugs.
+</p>
+
+<li><p><b>It has street smarts.</b>
+
+It is built around a range of <a href="https://lcamtuf.blogspot.com/2014/08/binary-fuzzing-strategies-what-works.html">carefully researched</a>,
+high-gain test case preprocessing and fuzzing strategies rarely employed with comparable rigor in other fuzzing frameworks. 
+As a result, it finds <a href="#bugs">real bugs</a>.
+</p>
+
+<li><p><b>It is fast.</b>
+
+Thanks to its low-level compile-time or binary-only instrumentation and 
+<a href="https://lcamtuf.blogspot.com/2014/10/fuzzing-binaries-without-execve.html">other optimizations</a>, the tool
+offers near-native or better-than-native fuzzing speeds against common real-world targets. The newly-added 
+<a href="https://lcamtuf.blogspot.com/2015/06/new-in-afl-persistent-mode.html">persistent mode</a> allows for exceptionally
+fast fuzzing of many programs with the help of minimal code modifications, too.
+</p>
+
+<li><p><b>It's rock solid.</b>
+Compared to other instrumentation- or solver-based fuzzers, it has remarkably few gotchas and failure modes. It also comes with
+robust, user-friendly problem detection that guides you through any potential hiccups.
+</p>
+
+<li><p><b>No tinkering required.</b>
+
+In contrast to most other fuzzers, the tool requires essentially no guesswork or fine-tuning. Even if you
+wanted to, you will find virtually no knobs to fiddle with and no "fuzzing ratios" to dial in.
+
+</p>
+
+<li> <p><b>It's chainable to other tools.</b>
+
+The fuzzer generates superior, compact test corpora that can serve as a seed for more specialized,
+slower, or labor-intensive processes and testing frameworks. It is also capable on on-the-fly
+corpus synchronization with any other software.
+</p>
+
+<li> <p><b>It sports a hip, retro-style UI.</b> Just scroll back to the top of the page. Enough said.</p>
+
+</p>
+
+</ul>
+
+<p>
+Want to try it out? Check out the <a href='README.txt'>documentation</a> or grab the <a href='releases/afl-latest.tgz'>source code</a>
+right away; there is also a single-page <a href='QuickStartGuide.txt'>quick start guide</a>. Still unconvinced? Have a look at the
+<a href='technical_details.txt'>technical whitepaper</a> to see what makes AFL
+tick.
+</p>
+
+
+<h2><a name="bugs" style='color: #404040'>The bug-o-rama trophy case</a></h2>
+
+<p>
+Yeah, it finds bugs. I am focusing chiefly on development and have not been running the fuzzer
+at a scale, but here are some of the notable vulnerabilities and other uniquely interesting bugs
+that are attributable to AFL (in large part thanks to the work done by other users):
+</p>
+
+<p>
+<table>
+<tr>
+
+<td>IJG jpeg
+<a href='http://seclists.org/fulldisclosure/2013/Nov/83'><sup>1</sup></a>
+</td>
+</p>
+
+<td>libjpeg-turbo
+<a href='http://seclists.org/fulldisclosure/2013/Nov/83'><sup>1</sup></a>
+<a href='http://seclists.org/fulldisclosure/2013/Nov/83'><sup>2</sup></a>
+</td>
+
+<td>libpng
+<a href='http://tfpwn.com/files/libpng_heap_overflow_1.6.15.txt'><sup>1</sup></a>
+</td>
+
+</tr><tr>
+
+<td>libtiff
+<a href='http://www.asmail.be/msg0054698178.html'><sup>1</sup></a>
+<a href='http://www.conostix.com/pub/adv/CVE-2014-8127-LibTIFF-Out-of-bounds_Reads.txt'><sup>2</sup></a>
+<a href='http://www.conostix.com/pub/adv/CVE-2014-8128-LibTIFF-Out-of-bounds_Writes.txt'><sup>3</sup></a>
+<a href='http://www.conostix.com/pub/adv/CVE-2014-8129-LibTIFF-Out-of-bounds_Reads_and_Writes.txt'><sup>4</sup></a>
+<a href='http://www.openwall.com/lists/oss-security/2015/01/24/16'><sup>5</sup></a>
+</td>
+
+<td>mozjpeg
+<a href='https://github.com/mozilla/mozjpeg/issues/141'><sup>1</sup></a>
+</td>
+
+<td>PHP
+<a href='https://bugs.php.net/bug.php?id=68799'><sup>1</sup></a>
+<a href='https://bugs.php.net/bug.php?id=68545'><sup>2</sup></a>
+<a href='https://bugs.php.net/bug.php?id=69139'><sup>3</sup></a>
+<a href='https://bugs.php.net/bug.php?id=70083'><sup>4</sup></a>
+<a href='https://bugs.php.net/bug.php?id=70385'><sup>5</sup></a>
+<a href='https://www.seebug.org/vuldb/ssvid-92616'><sup>6</sup></a>
+<a href='https://bugs.php.net/bug.php?id=73832'><sup>7</sup></a>
+<a href='https://nvd.nist.gov/vuln/detail/CVE-2017-5340'><sup>8</sup></a>
+</td>
+
+</tr><tr>
+
+<td>Mozilla Firefox
+<a href="https://lcamtuf.blogspot.com/2014/09/cve-2014-1564-uninitialized-memory-when.html"><sup>1</sup></a>
+<a href="https://lcamtuf.blogspot.com/2014/10/two-more-browser-memory-disclosure-bugs.html"><sup>2</sup></a>
+<a href='https://www.mozilla.org/en-US/security/advisories/mfsa2015-02/'><sup>3</sup></a>
+<a href='https://www.mozilla.org/en-US/security/advisories/mfsa2015-10/'><sup>4</sup></a>
+</td>
+
+<td>Internet Explorer
+<a href="https://lcamtuf.blogspot.com/2014/10/two-more-browser-memory-disclosure-bugs.html"><sup>1</sup></a>
+<!-- https://technet.microsoft.com/library/security/ms14-085 -->
+<a href="https://lcamtuf.blogspot.com/2015/02/bi-level-tiffs-and-tale-of-unexpectedly.html"><sup>2</sup></a>
+<!-- <a href='https://twitter.com/taviso/status/484032144801398784'><sup>2</sup></a> -->
+<a href="https://lcamtuf.blogspot.com/2015/03/another-round-of-image-bugs-png-and.html"><sup>3</sup></a>
+<a href="https://lcamtuf.blogspot.com/2015/03/another-round-of-image-bugs-png-and.html"><sup>4</sup></a>
+</td>
+
+<td>Apple Safari
+<sup><a href='https://support.apple.com/en-us/HT205030'>1</a></sup>
+</td>
+
+</tr><tr>
+
+<td>Adobe Flash / PCRE
+<a href='https://code.google.com/p/google-security-research/issues/detail?id=225'><sup>1</sup></a>
+<a href='https://code.google.com/p/google-security-research/issues/detail?id=208'><sup>2</sup></a>
+<a href='https://blog.fuzzing-project.org/29-Heap-Overflow-in-PCRE.html'><sup>3</sup></a>
+<a href='https://bugs.exim.org/show_bug.cgi?id=1780'><sup>4</sup></a>
+<a href='http://zerodayinitiative.com/advisories/ZDI-16-422/'><sup>5</sup></a>
+<a href='http://zerodayinitiative.com/advisories/ZDI-16-563/'><sup>6</sup></a>
+<a href='http://zerodayinitiative.com/advisories/ZDI-16-538/'><sup>7</sup></a>
+</td>
+
+<td>sqlite
+<a href='https://www.sqlite.org/src/info/a59ae93ee990a55'><sup>1</sup></a>
+<a href='https://www.sqlite.org/src/info/9e6eae660a0230'><sup>2</sup></a>
+<a href='https://www.sqlite.org/src/info/e098de69100'><sup>3</sup></a>
+<a href="https://lcamtuf.blogspot.com/2015/04/finding-bugs-in-sqlite-easy-way.html"><sup>4...</sup></a>
+</td>
+
+<td>OpenSSL
+<a href='https://mta.openssl.org/pipermail/openssl-announce/2015-March/000026.html'><sup>1</sup></a>
+<a href='https://www.openssl.org/news/secadv_20150611.txt'><sup>2</sup></a>
+<a href='https://jbp.io/2015/06/11/cve-2015-1788-openssl-binpoly-hang/'><sup>3</sup></a>
+<a href='https://blog.fuzzing-project.org/15-Out-of-bounds-read-in-OpenSSL-function-X509_cmp_time-CVE-2015-1789-and-other-minor-issues.html'><sup>4</sup></a>
+<a href='https://openssl.org/news/secadv/20151203.txt'><sup>5</sup></a>
+<a href='https://marc.info/?l=openssl-dev&m=145890788100691&w=2'><sup>6</sup></a>
+<a href='https://www.openssl.org/news/secadv/20160503.txt'><sup>7</sup></a>
+</td>
+
+</tr><tr>
+
+<td>LibreOffice
+<a href='http://sourceforge.net/p/libwpd/tickets/3/'><sup>1</sup></a>
+<a href='http://listarchives.documentliberation.org/www/discuss/msg00102.html'><sup>2</sup></a>
+<a href='http://listarchives.documentliberation.org/www/discuss/msg00099.html'><sup>3</sup></a>
+<a href='http://comments.gmane.org/gmane.comp.documentfoundation.libreoffice.devel/63005'><sup>4</sup></a>
+</td>
+
+<td>poppler
+<a href='https://bugs.freedesktop.org/show_bug.cgi?id=86854'><sup>1</sup></a>
+<a href='https://bugs.freedesktop.org/buglist.cgi?bug_status=UNCONFIRMED&bug_status=NEW&bug_status=ASSIGNED&bug_status=REOPENED&bug_status=RESOLVED&bug_status=VERIFIED&bug_status=CLOSED&bug_status=NEEDINFO&bug_status=PLEASETEST&email1=foca%40salesforce.com&emailassigned_to1=1&emailreporter1=1&emailtype1=exact&f0=OP&f1=OP&f2=bug_status&f3=reporter&f4=CP&f5=CP&j1=OR&list_id=616968&o2=notequals&o3=equals&query_format=advanced&v2=UNCONFIRMED&v3=foca%40salesforce.com'><sup>2...</sup></a>
+</td>
+
+<td>freetype
+<a href='http://git.savannah.gnu.org/cgit/freetype/freetype2.git/commit/?id=b94381134efd41c6885d38e08d14106feec7284b'><sup>1</sup></a>
+<a href='http://git.savannah.gnu.org/cgit/freetype/freetype2.git/commit/?id=c9ca6ffc9442b4b127f948e2d993454aa7791e59'><sup>2</sup></a>
+</td>
+
+</tr><tr>
+
+<td>GnuTLS
+<a href='https://bugzilla.redhat.com/show_bug.cgi?id=1161443'><sup>1</sup></a>
+</td>
+
+<td>GnuPG
+<a href='http://lists.gnupg.org/pipermail/gnupg-announce/2014q4/000359.html'><sup>1</sup></a>
+<a href='https://blog.fuzzing-project.org/2-Buffer-overflow-and-other-minor-issues-in-GnuPG-and-libksba-TFPA-0012014.html'><sup>2</sup></a>
+<a href='https://blog.fuzzing-project.org/5-Multiple-issues-in-GnuPG-found-through-keyring-fuzzing-TFPA-0012015.html'><sup>3</sup></a>
+<a href='https://blog.fuzzing-project.org/7-Multiple-vulnerabilities-in-GnuPG,-libksba-and-GpgOL-TFPA-0032015.html'><sup>4</sup></a>
+</td>
+
+<td>OpenSSH
+<a href='http://lists.mindrot.org/pipermail/openssh-commits/2014-November/004134.html'><sup>1</sup></a>
+<a href='http://cvsweb.openbsd.org/cgi-bin/cvsweb/src/usr.bin/ssh/krl.c.diff?r1=1.18&r2=1.19&f=h'><sup>2</sup></a>
+<a href="https://marc.info/?l=openbsd-cvs&m=141680037829200&w=2"><sup>3</sup></a>
+<a href='https://github.com/openssh/openssh-portable/commit/d94c1dfef2ea30ca67b1204ada7c3b537c54f4d0'><sup>4</sup></a>
+<a href='http://cvsweb.openbsd.org/cgi-bin/cvsweb/src/usr.bin/ssh/kex.c?rev=1.131&content-type=text/x-cvsweb-markup'><sup>5</sup></a>
+</td>
+
+</tr><tr>
+
+<td>PuTTY
+<a href='http://www.chiark.greenend.org.uk/~sgtatham/putty/wishlist/vuln-ech-overflow.html'><sup>1</sup></a>
+<a href='http://www.chiark.greenend.org.uk/~sgtatham/putty/wishlist/vuln-ecdsa-newkey.html'><sup>2</sup></a>
+</td>
+
+<td>ntpd
+<a href='http://support.ntp.org/bin/view/Main/NtpBug2922'><sup>1</sup></a>
+<a href='http://dumpco.re/cve-2016-7434/'><sup>2</sup></a>
+</td>
+
+<td>nginx
+<a href='http://hg.nginx.org/nginx/rev/22ee99422329'><sup>1</sup></a>
+<a href='http://hg.nginx.org/nginx/rev/b6a665bf858a'><sup>2</sup></a>
+<a href='http://hg.nginx.org/nginx/rev/60f916da7294'><sup>3</sup></a>
+</td>
+
+</tr><tr>
+
+<td>bash (post-Shellshock)
+<a href="https://lcamtuf.blogspot.com/2014/10/bash-bug-how-we-finally-cracked.html"><sup>1</sup></a>
+<a href="https://lcamtuf.blogspot.com/2014/10/bash-bug-how-we-finally-cracked.html"><sup>2</sup></a>
+</td>
+
+<td>tcpdump
+<a href='http://seclists.org/bugtraq/2014/Nov/89'><sup>1</sup></a>
+<a href='http://seclists.org/bugtraq/2014/Nov/90'><sup>2</sup></a>
+<a href='http://seclists.org/bugtraq/2014/Nov/88'><sup>3</sup></a>
+<a href="https://marc.info/?l=openbsd-cvs&m=141645584025575&w=2"><sup>4</sup></a>
+<a href="https://marc.info/?l=openbsd-cvs&m=141645608125637&w=2"><sup>5</sup></a>
+<a href="https://marc.info/?l=openbsd-cvs&m=141645675525861&w=2"><sup>6</sup></a>
+<a href="https://marc.info/?l=openbsd-cvs&m=141761276914482&w=2"><sup>7</sup></a>
+<a href='https://github.com/the-tcpdump-group/tcpdump/issues/446'><sup>8</sup></a>
+<a href='https://github.com/the-tcpdump-group/tcpdump/issues/496'><sup>9</sup></a>
+</td>
+
+<td>JavaScriptCore
+<a href='https://bugs.webkit.org/show_bug.cgi?id=141070'><sup>1</sup></a>
+<a href='https://bugs.webkit.org/show_bug.cgi?id=141187'><sup>2</sup></a>
+<a href='https://bugs.webkit.org/show_bug.cgi?id=141028'><sup>3</sup></a>
+<a href='https://bugs.webkit.org/show_bug.cgi?id=141194'><sup>4</sup></a>
+</td>
+
+</tr><tr>
+
+<td>pdfium
+<a href='https://code.google.com/p/chromium/issues/detail?id=459654'><sup>1</sup></a>
+<a href='https://code.google.com/p/chromium/issues/detail?id=459654'><sup>2</sup></a>
+</td>
+
+<td>ffmpeg
+<a href='https://github.com/FFmpeg/FFmpeg/commit/e8714f6f93d1a32f4e4655209960afcf4c185214'><sup>1</sup></a>
+<a href='http://git.videolan.org/?p=ffmpeg.git;a=commitdiff;h=2a983ff7fe076ae93926eb33cfb44ca49183dacc'><sup>2</sup></a>
+<a href='https://github.com/mpv-player/mpv/issues/1448'><sup>3</sup></a>
+<a href='https://github.com/mpv-player/mpv/issues/1420'><sup>4</sup></a>
+<a href='http://obe.tv/about-us/obe-blog/item/26-fuzzing-ffmpeg-for-fun-and-profit'><sup>5</sup></a>
+</td>
+
+<td>libmatroska
+<a href='https://trac.bunkus.org/changeset/1ed73349c565132b68ccc1819795e51aa917c865'><sup>1</sup></a>
+</td>
+
+</tr><tr>
+
+<td>libarchive
+<a href='https://code.google.com/p/libarchive/issues/detail?id=400'><sup>1</sup></a>
+<a href='https://code.google.com/p/libarchive/issues/detail?id=404'><sup>2</sup></a>
+<a href='https://code.google.com/p/libarchive/issues/detail?id=406'><sup>3</sup></a>
+<a href='https://code.google.com/p/libarchive/issues/detail?id=407'><sup>4</sup></a>
+<a href='https://code.google.com/p/libarchive/issues/detail?id=402'><sup>5</sup></a>
+<a href='https://code.google.com/p/libarchive/issues/detail?id=395'><sup>6</sup></a>
+<a href='https://blog.fuzzing-project.org/47-Many-invalid-memory-access-issues-in-libarchive.html'><sup>...</sup></a>
+</td>
+
+<td>wireshark
+<a href='https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=10895'><sup>1</sup></a>
+<a href='https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=11188'><sup>2</sup></a>
+<a href='https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=11455'><sup>3</sup></a>
+</td>
+
+<td>ImageMagick
+<sup><a href='http://www.imagemagick.org/discourse-server/viewtopic.php?f=3&t=26456'>1</a></sup>
+<sup><a href='http://www.imagemagick.org/discourse-server/viewtopic.php?f=3&t=26682'>2</a></sup>
+<sup><a href='http://www.imagemagick.org/discourse-server/viewtopic.php?f=3&t=26699'>3</a></sup>
+<sup><a href='http://www.imagemagick.org/discourse-server/viewtopic.php?f=3&t=26733'>4</a></sup>
+<sup><a href='http://www.imagemagick.org/discourse-server/viewtopic.php?f=3&t=26742'>5</a></sup>
+<sup><a href='http://www.imagemagick.org/discourse-server/viewtopic.php?f=3&t=26816'>6</a></sup>
+<sup><a href='http://www.imagemagick.org/discourse-server/viewtopic.php?f=3&t=26838'>7</a></sup>
+<sup><a href='http://www.imagemagick.org/discourse-server/viewtopic.php?f=3&t=26857'>8</a></sup>
+<sup><a href='http://git.imagemagick.org/repos/ImageMagick/commit/139d4323c40d7363bfdd2382c3821a6f76d69430'>9</a></sup>
+<a href='https://blog.fuzzing-project.org/46-Various-invalid-memory-accesses-in-ImageMagick-WPG,-DDS,-DCM.html'><sup>...</sup></a>
+</td>
+
+</tr><tr>
+
+<td>
+BIND
+<a href='https://kb.isc.org/article/AA-01272'><sup>1</sup></a>
+<a href='https://kb.isc.org/article/AA-01287'><sup>2</sup></a>
+<a href='https://kb.isc.org/article/AA-01291'><sup>3</sup></a>
+<sup>...</sup>
+</td>
+
+<td>QEMU
+<a href='http://lists.nongnu.org/archive/html/qemu-devel/2015-07/msg05188.html'><sup>1</sup></a>
+<a href='http://lists.nongnu.org/archive/html/qemu-devel/2015-07/msg05421.html'><sup>2</sup></a>
+</td>
+
+<td>lcms
+<a href='https://github.com/mm2/Little-CMS/issues/43'><sup>1</sup></a>
+</td>
+
+</tr><tr>
+
+<td>Oracle BerkeleyDB
+<a href='http://download.oracle.com/otndocs/products/berkeleydb/html/changelog_6_1.html'><sup>1</sup></a>
+<a href='http://www.oracle.com/technetwork/topics/security/cpujul2015-2367936.html'><sup>2</sup></a>
+</td>
+
+
+<td>Android / libstagefright
+<a href='http://events.linuxfoundation.org/sites/events/files/slides/ABS2015.pdf'><sup>1</sup></a>
+<a href='https://www.blackhat.com/docs/us-15/materials/us-15-Drake-Stagefright-Scary-Code-In-The-Heart-Of-Android.pdf'><sup>2</sup></a>
+</td>
+
+<td>iOS / ImageIO
+<a href='https://support.apple.com/en-us/HT205030'><sup>1</sup></a>
+</td>
+
+</tr><tr>
+
+<td>FLAC audio library
+<a href='http://www.openwall.com/lists/oss-security/2015/02/13/6'><sup>1</sup></a>
+<a href='https://git.xiph.org/?p=flac.git;a=commit;h=43ba7ad05f1656e885ce2f34a9a72494f45705ae'><sup>2</sup></a>
+</td>
+
+<td>libsndfile
+<a href='https://github.com/erikd/libsndfile/commit/a8ab5b375bf7faa040ae0dd4743f8c99a027574a'><sup>1</sup></a>
+<a href='https://github.com/erikd/libsndfile/commit/e67d42d5585d4e14973b773293054545a377691b'><sup>2</sup></a>
+<a href='https://github.com/erikd/libsndfile/commit/a0177b4076642fd92a3bc6409debcbd0ae7f32ac'><sup>3</sup></a>
+<a href='http://www.nemux.org/2015/10/13/libsndfile-1-0-25-heap-overflow/'><sup>4</sup></a>
+</td>
+
+<td>less / lesspipe
+<a href='http://seclists.org/fulldisclosure/2014/Nov/74'><sup>1</sup></a>
+<a href='https://lists.gnu.org/archive/html/bug-unrtf/2014-11/msg00001.html'><sup>2</sup></a>
+<a href='http://seclists.org/oss-sec/2014/q4/870'><sup>3</sup></a>
+</td>
+
+</tr><tr>
+
+<td>strings (+ related tools)
+<a href="https://lcamtuf.blogspot.com/2014/10/psa-dont-run-strings-on-untrusted-files.html"><sup>1</sup></a>
+<a href='https://sourceware.org/bugzilla/show_bug.cgi?id=17512#c91'><sup>2</sup></a>
+<a href='https://lists.fedorahosted.org/pipermail/elfutils-devel/2014-October/004215.html'><sup>3</sup></a> 
+<a href='https://lists.fedorahosted.org/pipermail/elfutils-devel/2014-November/004230.html'><sup>4</sup></a>
+<a href='https://sourceware.org/bugzilla/show_bug.cgi?id=17531#c31'><sup>5</sup></a>
+<a href='http://seclists.org/oss-sec/2014/q4/629'><sup>6</sup></a>
+<a href='https://sourceware.org/bugzilla/show_bug.cgi?id=17605'><sup>7</sup></a>
+</td>
+
+<td>file
+<a href='https://www.freebsd.org/security/advisories/FreeBSD-SA-14%3A16.file.asc'><sup>1</sup></a>
+<a href='http://bugs.gw.com/view.php?id=409'><sup>2</sup></a>
+<a href='http://bugs.gw.com/view.php?id=454'><sup>3</sup></a>
+<a href='http://bugs.gw.com/view.php?id=459'><sup>4</sup></a>
+</td>
+
+<td>dpkg
+<a href='https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=768485'><sup>1</sup></a>
+<a href='https://blog.fuzzing-project.org/30-Stack-overflows-and-out-of-bounds-read-in-dpkg-Debian.html'><sup>2</sup></a>
+</td>
+
+</tr><tr>
+
+<td>rcs
+<a href="https://marc.info/?l=openbsd-cvs&m=141667152432269&w=2"><sup>1</sup></a>
+</td>
+
+<td>systemd-resolved
+<a href='http://lists.freedesktop.org/archives/systemd-devel/2014-November/025282.html'><sup>1</sup></a>
+<a href='http://lists.freedesktop.org/archives/systemd-devel/2014-November/025283.html'><sup>2</sup></a>
+</td>
+
+<td>libyaml
+<a href='http://seclists.org/oss-sec/2014/q4/847'><sup>1</sup></a>
+</td>
+
+</tr><tr>
+
+<td>Info-Zip unzip
+<a href='http://seclists.org/oss-sec/2014/q4/489'><sup>1</sup></a>
+<a href='http://www.openwall.com/lists/oss-security/2015/02/17/4'><sup>2</sup></a>
+</td>
+
+<td>libtasn1
+<a href='https://blog.fuzzing-project.org/6-Stack-overflow-in-libtasn1-TFPA-0022015.html'><sup>1</sup></a>
+<a href='https://blog.fuzzing-project.org/9-Heap-overflow-invalid-read-in-Libtasn1-TFPA-0052015.html'><sup>2</sup></a>
+<sup>...</sup>
+</td>
+
+<td>OpenBSD pfctl
+<a href="https://marc.info/?l=openbsd-cvs&m=141646270127039&w=2"><sup>1</sup></a>
+</td>
+
+</tr><tr>
+
+<td>NetBSD bpf
+<a href='http://mail-index.netbsd.org/source-changes/2015/02/11/msg063056.html'><sup>1</sup></a>
+</td>
+
+<td>man & mandoc
+<a href="https://marc.info/?l=openbsd-cvs&m=141653478623314&w=2"><sup>1</sup></a>
+<a href='http://mdocml.bsd.lv/ChangeLog'><sup>2</sup></a>
+<a href="https://marc.info/?l=openbsd-cvs&m=141868697709991&w=2"><sup>3</sup></a>
+<a href="https://marc.info/?l=openbsd-cvs&m=141869291513288&w=2"><sup>4</sup></a>
+<a href="https://marc.info/?l=openbsd-cvs&m=141870196617371&w=2"><sup>5</sup></a>
+<sup>...</sup>
+</td>
+
+<td>IDA Pro
+<sup>[reported by authors]</sup>
+</td>
+
+</tr><tr>
+
+<td>clamav
+<a href='http://seclists.org/oss-sec/2015/q1/581'><sup>1</sup></a>
+<a href='http://seclists.org/oss-sec/2015/q1/580'><sup>2</sup></a>
+<a href='http://seclists.org/oss-sec/2015/q2/343'><sup>3</sup></a>
+<a href='http://seclists.org/oss-sec/2015/q2/345'><sup>4</sup></a>
+<a href='http://seclists.org/oss-sec/2015/q2/346'><sup>5</sup></a>
+<a href='https://github.com/vrtadmin/clamav-devel/commit/d96a6b8bcc7439fa7e3876207aa0a8e79c8451b6'><sup>6</sup></a>
+</td>
+
+<td>libxml2
+<a href='https://bugzilla.gnome.org/show_bug.cgi?id=744980'><sup>1</sup></a>
+<a href='https://bugzilla.gnome.org/show_bug.cgi?id=756263'><sup>2</sup></a>
+<a href='https://bugzilla.gnome.org/show_bug.cgi?id=759020'><sup>4</sup></a>
+<a href='https://bugzilla.gnome.org/show_bug.cgi?id=759398'><sup>5</sup></a>
+<a href='https://bugzilla.gnome.org/show_bug.cgi?id=760263'><sup>6</sup></a>
+<a href='https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2015-7115'><sup>7</sup></a>
+<a href='https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2015-7116'><sup>8</sup></a>
+<a href='https://bugzilla.gnome.org/show_bug.cgi?id=759671'><sup>9</sup></a>
+<sup>...</sup>
+</td>
+
+<td>glibc
+<a href='https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=772705'><sup>1</sup></a>
+<!-- https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=779392 -->
+</td>
+
+</tr><tr>
+
+<td>clang / llvm
+<a href='http://lists.cs.uiuc.edu/pipermail/llvmdev/2014-December/079421.html'><sup>1</sup></a>
+<a href='http://lists.cs.uiuc.edu/pipermail/llvmdev/2014-December/079456.html'><sup>2</sup></a>
+<a href='http://lists.cs.uiuc.edu/pipermail/cfe-dev/2015-January/040705.html'><sup>3</sup></a>
+<a href='http://llvm.org/klaus/llvm/commit/018347762188a984d9c76dfb68b6140261b99f2c/'><sup>4</sup></a>
+<a href='http://llvm.org/klaus/llvm/commit/5d8bb5c7c5412fa6f54d5c9d6cf1878ed772a240/'><sup>5</sup></a>
+<a href='http://llvm.org/klaus/llvm/commit/1897b5c08c96777547de1c71e617757314a991ca/'><sup>6</sup></a>
+<a href='http://llvm.org/klaus/llvm/commit/deedba2a369a693905c467b805449a3109fca6c7/'><sup>7</sup></a>
+<a href='http://llvm.org/klaus/llvm/commit/8b2199e2a28b75ff3edf36fc7157085da31301cf/'><sup>8</sup></a>
+<sup>...</sup>
+</td>
+
+<td>nasm
+<a href='http://bugzilla.nasm.us/show_bug.cgi?id=3392290'><sup>1</sup></a>
+<a href='http://bugzilla.nasm.us/show_bug.cgi?id=3392292'><sup>2</sup></a>
+</td>
+
+<td>ctags
+<a href="https://marc.info/?l=openbsd-cvs&m=141801116304828&w=2"><sup>1</sup></a>
+</td>
+
+</tr><tr>
+
+<td>mutt
+<a href='https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=771125'><sup>1</sup></a>
+</td>
+
+<td>procmail
+<a href='https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=769937'><sup>1</sup></a>
+</td>
+
+<td>fontconfig
+<a href='http://cgit.freedesktop.org/fontconfig/commit/?id=fc7e1a9497919c88d790d9395eb01cd7d5121507'><sup>1</sup></a>
+</td>
+
+</tr><tr>
+
+<td>pdksh
+<a href="https://marc.info/?l=openbsd-cvs&m=141804880915781&w=2"><sup>1</sup></a>
+<a href="https://marc.info/?l=openbsd-cvs&m=141836050810413&w=2"><sup>2</sup></a>
+</td>
+
+<td>Qt
+<a href='https://bugreports.qt.io/browse/QTBUG-43513'><sup>1</sup></a>
+<a href='https://bugreports.qt.io/issues/?jql=labels%20%3D%20found_by_afl'><sup>2...</sup></a>
+</td>
+
+<td>
+wavpack
+<a href='https://github.com/dbry/WavPack/commit/5d4e146c9f40b08c6a2a6c35dd8340f7fb1d837c'><sup>1</sup></a>
+<a href='https://sourceforge.net/p/wavpack/mailman/message/35557889/'><sup>2</sup></a>
+<a href='https://sourceforge.net/p/wavpack/mailman/message/35561921/'><sup>3</sup></a>
+<a href='https://sourceforge.net/p/wavpack/mailman/message/35561939/'><sup>4</sup></a>
+</td>
+
+</tr><tr>
+
+<td>redis / lua-cmsgpack
+<a href='https://github.com/antirez/redis/issues/2210'><sup>1</sup></a>
+</td>
+
+<td>taglib
+<a href='https://github.com/taglib/taglib/issues/468'><sup>1</sup></a>
+<a href='https://github.com/taglib/taglib/issues/480'><sup>2</sup></a>
+<a href='https://github.com/taglib/taglib/issues/483'><sup>3</sup></a>
+</td>
+
+<td>privoxy
+<a href='https://www.fabiankeil.de/talks/fuzzing-on-freebsd/index.html'><sup>1</sup></a>
+<a href='http://ijbswa.cvs.sourceforge.net/viewvc/ijbswa/current/filters.c?r1=1.196&r2=1.197'><sup>2</sup></a>
+<a href='http://ijbswa.cvs.sourceforge.net/viewvc/ijbswa/current/parsers.c?r1=1.302&r2=1.303'><sup>3</sup></a>
+</td>
+
+</tr><tr>
+
+<td>perl
+<a href='https://rt.perl.org/Public/Bug/Display.html?id=123539'><sup>1</sup></a>
+<a href='https://rt.perl.org/Public/Bug/Display.html?id=123677'><sup>2</sup></a>
+<a href='https://rt.perl.org/Public/Bug/Display.html?id=123542'><sup>3</sup></a>
+<a href='https://rt.perl.org/Public/Bug/Display.html?id=123617'><sup>4</sup></a>
+<a href='https://github.com/Perl/perl5/commit/b3725d49f914ef2bed63d7eb92a72ef6e886b489'><sup>5</sup></a>
+<a href='http://www.gossamer-threads.com/lists/perl/porters/317228'><sup>6</sup></a>
+<a href='https://groups.google.com/d/msg/afl-users/4XGI5WccJUo/ll9RH7AIz8UJ'><sup>7...</sup></a>
+</td>
+
+<td>libxmp</td>
+
+<td>radare2
+<a href='https://github.com/radare/radare2/issues/1833'><sup>1</sup></a>
+<a href='https://github.com/radare/radare2/issues/1839'><sup>2</sup></a>
+</td>
+
+</tr><tr>
+
+<td>SleuthKit
+<a href='https://sourceforge.net/p/sleuthkit/bugs/218/'><sup>1</sup></a></td>
+
+<td>fwknop
+<sup>[reported by author]</sup>
+</td>
+
+<td>X.Org
+<a href='http://www.openwall.com/lists/oss-security/2015/03/17/5'><sup>1</sup></a>
+<a href='http://www.vuxml.org/freebsd/f7d79fac-cd49-11e4-898f-bcaec565249c.html'><sup>2</sup></a>
+</td>
+
+</tr><tr>
+
+<td>exifprobe
+<a href='https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=779525'><sup>1</sup></a>
+</td>
+
+<td>jhead
+<sup>[?]</sup>
+</td>
+
+<td>capnproto
+<a href='https://capnproto.org/news/2015-03-02-security-advisory-and-integer-overflow-protection.html'><sup>1</sup></a>
+</td>
+
+</tr><tr>
+
+<td>Xerces-C
+<a href='http://xerces.apache.org/xerces-c/secadv/CVE-2015-0252.txt'><sup>1</sup></a>
+<a href='http://xerces.apache.org/xerces-c/secadv/CVE-2016-0729.txt'><sup>2</sup></a>
+<a href='http://xerces.apache.org/xerces-c/secadv/CVE-2016-4463.txt'><sup>3</sup></a>
+</td>
+
+<td>metacam
+<a href='https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=779696'><sup>1</sup></a>
+</td>
+
+<td>djvulibre
+<a href='https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=781255'><sup>1</sup></a>
+</td>
+
+</tr><tr>
+
+<td>exiv
+<a href='https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=781123'><sup>1</sup></a>
+<a href='http://www.openwall.com/lists/oss-security/2017/06/30/1'><sup>2</sup></a>
+</td>
+
+<td>Linux btrfs
+<a href='https://bugzilla.kernel.org/show_bug.cgi?id=96971'><sup>1</sup></a>
+<a href='https://bugzilla.kernel.org/show_bug.cgi?id=97191'><sup>2</sup></a>
+<a href='https://bugzilla.kernel.org/show_bug.cgi?id=97171'><sup>3</sup></a>
+<a href='https://bugzilla.kernel.org/show_bug.cgi?id=97271'><sup>4</sup></a>
+<a href='https://www.mail-archive.com/linux-btrfs@vger.kernel.org/msg48448.html'><sup>6</sup></a>
+<a href='https://www.mail-archive.com/linux-btrfs@vger.kernel.org/msg48976.html'><sup>7</sup></a>
+<a href='https://www.mail-archive.com/linux-btrfs@vger.kernel.org/msg49011.html'><sup>8</sup></a>
+</td>
+
+<td>Knot DNS
+<a href='https://gitlab.labs.nic.cz/labs/knot/blob/v1.6.3/NEWS'><sup>1</sup></a>
+</td>
+
+</tr><tr>
+
+<td>curl
+<a href='http://curl.haxx.se/docs/adv_20150422C.html'><sup>1</sup></a>
+<a href='http://curl.haxx.se/docs/adv_20150422D.html'><sup>2</sup></a>
+<a href='https://github.com/curl/curl/commit/1890d59905414ab84a35892b2e45833654aa5c13'><sup>3</sup></a>
+</td>
+
+<td>wpa_supplicant
+<a href='http://w1.fi/security/2015-3/0001-AP-WMM-Fix-integer-underflow-in-WMM-Action-frame-par.patch'><sup>1</sup></a>
+</td>
+
+<td>libde265 <sup>[reported by author]</sup></td>
+
+</tr><tr>
+
+<td>dnsmasq
+<a href='http://thekelleys.org.uk/gitweb/?p=dnsmasq.git;a=commit;h=5d07d77e75e0f02bc0a8f6029ffbc8b371fa804e'><sup>1</sup></a>
+</td>
+
+<td>libbpg
+<sup>(1)</sup>
+</td>
+
+<td>lame
+<a href='https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=775959'><sup>1</sup></a>
+<a href='https://blogs.gentoo.org/ago/2017/06/17/lame-stack-based-buffer-overflow-in-iii_dequantize_sample-layer3-c/'><sup>2</sup></a>
+<a href='https://blogs.gentoo.org/ago/2017/06/17/lame-stack-based-buffer-overflow-in-iii_i_stereo-layer3-c/'><sup>3</sup></a>
+<a href='https://blogs.gentoo.org/ago/2017/06/17/lame-heap-based-buffer-overflow-in-fill_buffer_resample-util-c/'><sup>4</sup></a>
+<a href='https://blogs.gentoo.org/ago/2017/06/17/lame-global-buffer-overflow-in-iii_i_stereo-layer3-c/'><sup>5</sup></a>
+<a href='https://blogs.gentoo.org/ago/2017/06/17/lame-global-buffer-overflow-in-ii_step_one-layer2-c/'><sup>6</sup></a>
+</td>
+
+
+</tr><tr>
+
+<td>libwmf
+<a href='http://seclists.org/oss-sec/2015/q2/597'><sup>1</sup></a>
+</td>
+
+<td>uudecode
+<a href='https://blog.fuzzing-project.org/13-Stack-out-of-bounds-read-access-in-uudecode-sharutils.html'><sup>1</sup></a>
+</td>
+
+<td>MuPDF
+<a href='http://bugs.ghostscript.com/show_bug.cgi?id=696012'><sup>1</sup></a>
+<a href='https://blogs.gentoo.org/ago/2016/09/22/mupdf-use-after-free-in-pdf_to_num-pdf-object-c/'><sup>2</sup></a>
+<a href='https://blogs.gentoo.org/ago/2017/02/09/mupdf-use-after-free-in-fz_subsample_pixmap-pixmap-c/'><sup>3</sup></a>
+<a href='https://bugs.debian.org/868821'><sup>4</sup></a>
+</td>
+
+</tr><tr>
+
+<td>imlib2
+<a href='https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=785369'><sup>1</sup></a>
+<a href='https://bugs.debian.org/868151'><sup>2</sup></a>
+<a href='https://bugs.debian.org/868174'><sup>3</sup></a>
+<a href='https://bugs.debian.org/868177'><sup>4</sup></a>
+
+</td>
+
+<td>libraw
+<a href='http://www.libraw.org/node/2106'><sup>1</sup></a>
+</td>
+
+<td>libbson
+<a href='https://jira.mongodb.org/browse/CDRIVER-700'><sup>1</sup></a>
+</td>
+
+</tr><tr>
+
+<td>libsass
+<a href='https://github.com/sass/libsass/pull/1266'><sup>1</sup></a>
+</td>
+
+<td>yara
+<a href='https://github.com/plusvic/yara/commit/cf4746dd2228d22aa961e67c8447e90c6917a14d'><sup>1</sup></a>
+<a href='https://github.com/plusvic/yara/commit/2bd7c65d41944e704b8c16aa06425a859579e9d0'><sup>2</sup></a>
+<a href='https://github.com/plusvic/yara/commit/c666ae1e1a4ecfc1eb536f6aa1b58f3305b6679c'><sup>3</sup></a>
+<a href='https://github.com/plusvic/yara/commit/6fff18a475cf021b273156342ef43482a7f7f7f6'><sup>4</sup></a>
+</td>
+
+<td>W3C tidy-html5
+<a href='https://github.com/htacg/tidy-html5/issues/217'><sup>1</sup></a>
+</td>
+
+</tr><tr>
+
+<td>VLC
+<a href='http://blog.trailofbits.com/2015/09/10/summer-trail-of-bits/'><sup>1</sup></a>
+<a href="https://blog.checkpoint.com/2017/07/08/hacked-translation-directors-cut-full-technical-details/"><sup>2</sup></a>
+</td>
+
+
+<td>FreeBSD syscons
+<a href='https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=202326'><sup>1</sup></a>
+<a href='https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=202540'><sup>2</sup></a>
+<a href='https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=202612'><sup>3</sup></a>
+
+</td>
+
+<td>John the Ripper
+<a href='http://www.openwall.com/lists/john-dev/2015/06/07/6'><sup>1</sup></a>
+<a href='http://www.openwall.com/lists/john-dev/2015/05/27/4'><sup>2</sup></a>
+</td>
+
+</tr>
+
+<tr>
+
+<td>screen
+<a href='https://savannah.gnu.org/bugs/?45713'><sup>1</sup></a>
+<a href='https://savannah.gnu.org/bugs/?45715'><sup>2</sup></a>
+<a href='https://savannah.gnu.org/bugs/?45714'><sup>3</sup></a>
+</td>
+
+<td>tmux
+<a href='https://github.com/tmux/tmux/issues/92'><sup>1</sup></a>
+<a href='https://github.com/tmux/tmux/commit/3219e0314e3d1d39a57db330faa5693ce0264244'><sup>2</sup></a>
+</td>
+
+<td>mosh
+<a href='https://github.com/mobile-shell/mosh/issues/667'><sup>1</sup></a>
+</td>
+
+</tr><tr>
+
+<td>UPX
+<a href='https://www.pysol.org:4443/hg/upx.hg/rev/31cab6acb12a'><sup>1</sup></a>
+</td>
+
+<td>indent
+<a href='https://lists.gnu.org/archive/html/bug-indent/2015-03/msg00004.html'><sup>1</sup></a>
+</td>
+
+<td>openjpeg
+<a href='https://github.com/uclouvain/openjpeg/issues/476'><sup>1</sup></a>
+<a href='https://github.com/uclouvain/openjpeg/issues/862'><sup>2</sup></a>
+</td>
+
+</tr>
+
+<tr>
+
+<td>MMIX
+<a href='http://mmix.cs.hm.edu/bugs/bug_rounding.html'><sup>1</sup></a>
+</td>
+
+<td>OpenMPT
+<a href='https://openmpt.org/openmpt-1-25-02-00-released'><sup>1</sup></a>
+<a href='http://openmpt.org/openmpt-1-25-04-00-released'><sup>2</sup></a>
+</td>
+
+<td>rxvt
+<a href='http://lists.schmorp.de/pipermail/rxvt-unicode/2015q3/002155.html'><sup>1</sup></a>
+<a href='http://lists.schmorp.de/pipermail/rxvt-unicode/2015q3/002164.html'><sup>2</sup></a>
+</td>
+
+</tr>
+
+<tr>
+
+<td>dhcpcd
+<a href='https://bugs.launchpad.net/ubuntu/+source/dhcpcd/+bug/1517226'><sup>1</sup></a>
+</td>
+
+<td>Mozilla NSS
+<a href='https://blog.fuzzing-project.org/37-Mozilla-NSS-Wrong-calculation-results-in-mp_div-and-mp_exptmod.html'><sup>1</sup></a>
+</td>
+
+<td>
+Nettle
+<a href='https://blog.fuzzing-project.org/38-Miscomputations-of-elliptic-curve-scalar-multiplications-in-Nettle.html'><sup>1</sup></a>
+</td>
+
+</tr>
+
+<tr>
+
+<td>mbed TLS
+<a href='https://blog.gdssecurity.com/labs/2015/9/21/fuzzing-the-mbed-tls-library.html'><sup>1</sup></a>
+</td>
+
+<td>Linux netlink
+<a href='https://lkml.org/lkml/2015/12/17/666'><sup>1</sup></a>
+</td>
+
+<td>Linux ext4
+<a href='https://lkml.org/lkml/2015/12/13/187'><sup>1</sup></a>
+</td>
+
+</tr>
+
+<tr>
+
+<td>Linux xfs
+<a href='https://marc.info/?l=linux-xfs&m=144904267207656&w=2'><sup>1</sup></a>
+</td>
+
+<td>botan
+<a href='http://botan.randombit.net/security.html#id1'><sup>1</sup></a>
+</td>
+
+<td>expat
+<a href='http://seclists.org/oss-sec/2016/q2/360'><sup>1</sup></a>
+<a href='https://marcograss.github.io/security/android/chromium/2016/06/17/expat-xml-heap-overflow.html'><sup>2</sup></a>
+</td>
+
+</tr>
+
+<tr>
+
+<td>Adobe Reader
+<a href='https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2016-1116'><sup>1</sup></a>
+</td>
+
+<td>libav
+<a href='https://bugzilla.libav.org/show_bug.cgi?id=921'><sup>1</sup></a>
+</td>
+
+<td>libical
+<a href='http://www.openwall.com/lists/oss-security/2016/06/24/2'><sup>1</sup></a>
+</td>
+
+</tr>
+
+<tr>
+
+<td>OpenBSD kernel
+<a href="https://marc.info/?l=oss-security&m=146853062403622&w=2"><sup>1</sup></a>
+</td>
+
+<td>collectd
+<a href='https://github.com/collectd/collectd/commit/b589096f907052b3a4da2b9ccc9b0e2e888dfc18'><sup>1</sup></a>
+</td>
+
+<td>libidn
+<a href='https://sourceware.org/bugzilla/show_bug.cgi?id=19728'><sup>1</sup></a>
+<a href='https://sourceware.org/bugzilla/show_bug.cgi?id=19729'><sup>2</sup></a>
+</td>
+
+</tr>
+
+<tr>
+
+<td>MatrixSSL
+<a href='http://www.tripwire.com/state-of-security/security-data-protection/cyber-security/flawed-matrixssl-code-highlights-need-for-better-iot-update-practices/'><sup>1</sup></a>
+</td>
+
+<td>jasper
+<a href='https://github.com/mdadams/jasper/issues/28'><sup>1</sup></a>
+<a href='https://github.com/mdadams/jasper/issues/29'><sup>2</sup></a>
+<a href='https://github.com/mdadams/jasper/issues/30'><sup>3</sup></a>
+<a href='https://github.com/mdadams/jasper/issues/31'><sup>4</sup></a>
+<a href='https://github.com/mdadams/jasper/issues/32'><sup>5</sup></a>
+<a href='https://blogs.gentoo.org/ago/2016/11/20/jasper-stack-based-buffer-overflow-in-jpc_tsfb_getbands2-jpc_tsfb-c/'><sup>6</sup></a>
+<a href='https://blogs.gentoo.org/ago/2016/11/19/jasper-signed-integer-overflow-in-jas_image-c/'><sup>7</sup></a>
+<sup>...</sup>
+</td>
+
+<td>MaraDNS
+<a href='http://seclists.org/oss-sec/2016/q4/411'><sup>1</sup></a>
+</td>
+
+</tr>
+
+<tr>
+
+<td>w3m
+<a href='https://github.com/tats/w3m/issues/29'><sup>1</sup></a>
+<a href='https://github.com/tats/w3m/issues/38'><sup>2</sup></a>
+<a href='https://github.com/tats/w3m/issues/41'><sup>3</sup></a>
+<a href='https://github.com/tats/w3m/issues/43'><sup>4</sup></a>
+</td>
+
+<td>Xen
+<a href='https://xenbits.xen.org/xsa/advisory-195.html'><sup>1</sup></a>
+</td>
+
+<td>OpenH232
+<a href='https://github.com/brandonprry/openh264-fuzz'><sup>1...</sup></a>
+</td>
+
+</tr>
+
+<tr>
+
+<td>irssi
+<a href='https://blog.fuzzing-project.org/55-Fuzzing-Irssi-with-Perl-Scripts.html'><sup>1</sup></a>
+<a href='https://irssi.org/2017/05/12/fuzzing-irssi/'><sup>2</sup></a>
+<a href='http://seclists.org/oss-sec/2017/q3/80'><sup>3</sup></a>
+</td>
+
+<td>cmark
+<a href='https://github.com/jgm/cmark/issues/184'><sup>1</sup></a>
+</td>
+
+<td>OpenCV
+<a href='https://pdfs.semanticscholar.org/72d4/4a5f8e6f5312e48c6c8977535854f91c2ec5.pdf?_ga=1.116585743.821979639.1485322874'><sup>1</sup></a>
+</td>
+
+</tr>
+
+<tr>
+
+<td>Malheur
+<a href='https://pdfs.semanticscholar.org/72d4/4a5f8e6f5312e48c6c8977535854f91c2ec5.pdf?_ga=1.116585743.821979639.1485322874'><sup>1</sup></a>
+</td>
+
+<td>gstreamer
+<sup><a href='http://seclists.org/oss-sec/2017/q1/258'>1...</a></sup>
+</td>
+
+<td>Tor
+<a href='https://trac.torproject.org/projects/tor/ticket/20894'><sup>1</sup></a>
+</td>
+
+</tr>
+
+<tr>
+
+<td>gdk-pixbuf
+<a href='http://seclists.org/oss-sec/2017/q1/466'><sup>1</sup></a>
+</td>
+
+<td>audiofile
+<sup>
+<a href='https://blogs.gentoo.org/ago/2017/02/20/audiofile-heap-based-buffer-overflow-in-msadpcminitializecoefficients-msadpcm-cpp/'>1</a>
+<a href='https://blogs.gentoo.org/ago/2017/02/20/audiofile-heap-based-buffer-overflow-in-readvalue-filehandle-cpp/'>2</a>
+<a href='https://blogs.gentoo.org/ago/2017/02/20/audiofile-global-buffer-overflow-in-decodesample-ima-cpp'>3</a>
+<a href='https://blogs.gentoo.org/ago/2017/02/20/audiofile-heap-based-buffer-overflow-in-alaw2linear_buf-g711-cpp/'>4</a>
+<a href='https://blogs.gentoo.org/ago/2017/02/20/audiofile-heap-based-buffer-overflow-in-imadecodeblockwave-ima-cpp/'>5</a>
+<a href='https://blogs.gentoo.org/ago/2017/02/20/audiofile-heap-based-buffer-overflow-in-msadpcmdecodeblock-msadpcm-cpp/'>6</a>
+...
+</sup>
+</td>
+
+<td>zstd
+<sup><a href='https://github.com/facebook/zstd/issues/11'>1</a></sup>
+</td>
+
+</tr>
+
+<tr>
+
+<td>lz4
+<sup><a href='https://github.com/lz4/lz4/issues/247'>1</a></sup>
+</td>
+
+<td>stb
+<sup><a href='https://github.com/nothings/stb/issues/317'>1</a></sup>
+</td>
+
+<td>cJSON
+<sup><a href='https://github.com/kbranigan/cJSON/issues/30'>1</a></sup>
+</td>
+
+</tr>
+
+<tr>
+
+<td>libpcre
+<sup>
+<a href='https://blogs.gentoo.org/ago/2017/03/20/libpcre-two-stack-based-buffer-overflow-write-in-pcre32_copy_substring-pcre_get-c'>1</a>
+<a href='https://blogs.gentoo.org/ago/2017/03/14/libpcre-invalid-memory-read-in-match-pcre_exec-c'>2</a>
+<a href='https://blogs.gentoo.org/ago/2017/03/20/libpcre-invalid-memory-read-in-_pcre32_xclass-pcre_xclass-c'>3</a>
+</sup>
+</td>
+
+<td>MySQL
+<sup><a href='https://www.secforce.com/blog/2017/04/cve-2017-3599-pre-auth-mysql-remote-dos/'>1</a></sup>
+</td>
+
+<td>gnulib
+<sup><a href='https://bugzilla.redhat.com/show_bug.cgi?id=1444774'>1</a></sup>
+</td>
+
+</tr>
+
+<tr>
+
+<td>openexr
+<sup><a href='http://seclists.org/oss-sec/2017/q2/252'>1</a></sup>
+</td>
+
+<td>libmad
+<sup><a href='https://blogs.gentoo.org/ago/2017/04/30/libmad-heap-based-buffer-overflow-in-mad_layer_iii-layer3-c/'>1</a>
+<a href='https://blogs.gentoo.org/ago/2017/04/30/libmad-heap-based-buffer-overflow-in-mad_bit_skip-bit-c/'>2</a></sup>
+</td>
+
+<td>ettercap
+<sup><a href='https://blogs.gentoo.org/ago/2017/04/29/ettercap-etterfilter-heap-based-buffer-overflow-write/'>1</a></sup>
+</td>
+
+</tr>
+
+<tr>
+
+<td>lrzip
+<sup>
+<a href='https://blogs.gentoo.org/ago/2017/05/07/lrzip-use-after-free-in-read_stream-stream-c/'>1</a>
+<a href='https://blogs.gentoo.org/ago/2017/05/07/lrzip-heap-based-buffer-overflow-write-in-read_1g-stream-c/'>2</a>
+<a href='https://blogs.gentoo.org/ago/2017/05/07/lrzip-invalid-memory-read-in-lzo_decompress_buf-stream-c/'>3</a>
+</sup>
+</td>
+
+<td>freetds
+<sup>
+<a href='https://gist.github.com/brandonprry/bfb0e58682d464e2d2d319644790bdf5'>1...</a>
+</sup>
+</td>
+
+<td>Asterisk
+<sup>
+<a href='https://github.com/EnableSecurity/advisories/tree/master/ES2017-02-asterisk-pjsip-multi-part-crash'>1</a>
+</sup>
+</td>
+
+</tr>
+
+<tr>
+
+<td>ytnef
+<sup>
+<a href='https://blogs.gentoo.org/ago/2017/05/24/ytnef-heap-based-buffer-overflow-in-decompressrtf-ytnef-c/'>1</a>
+<a href='https://blogs.gentoo.org/ago/2017/05/24/ytnef-heap-based-buffer-overflow-in-swapdword-ytnef-c/'>2</a>
+<a href='https://blogs.gentoo.org/ago/2017/05/24/ytnef-heap-based-buffer-overflow-in-swapword-ytnef-c/'>3</a>
+<a href='https://blogs.gentoo.org/ago/2017/05/24/ytnef-heap-based-buffer-overflow-in-printtnef-ytnefprintmain-c/'>4</a>
+...
+</sup></td>
+
+<td>raptor
+<sup>
+<a href='http://openwall.com/lists/oss-security/2017/06/07/1'>1</a>
+</sup>
+</td>
+
+<td>mpg123
+<sup>
+<a href='https://sourceforge.net/p/mpg123/bugs/252/'>1</a>
+</sup>
+</td>
+
+</tr>
+
+<tr>
+
+<td>Apache httpd
+<sup>
+<a href='https://animal0day.blogspot.co.uk/2017/07/from-fuzzing-apache-httpd-server-to-cve.html'>1</a>
+</sup></td>
+
+<td>exempi
+<sup>
+<a href='https://bugs.freedesktop.org/show_bug.cgi?id=101914'>1</a>
+<a href='https://bugs.freedesktop.org/show_bug.cgi?id=100397'>2</a>
+</sup>
+</td>
+
+<td>libgmime
+<sup>
+<a href='https://bugs.debian.org/869736'>1</a>
+<a href='https://github.com/jstedfast/gmime/pull/9'>2</a>
+<a href='https://github.com/jstedfast/gmime/pull/10'>3</a>
+</sup>
+</td>
+
+</tr>
+
+<tr>
+
+<td>pev
+<sup>
+<a href='https://github.com/merces/pev/pull/115'>1</a>
+<a href='https://github.com/merces/pev/issues/116'>2</a>
+<a href='https://github.com/merces/pev/issues/118'>3</a>
+<a href='https://github.com/merces/libpe/pull/16'>4</a>
+</sup></td>
+
+<td>Linux mem mgmt
+<sup>
+<a href='https://bugs.chromium.org/p/project-zero/issues/detail?id=1431'><sup>1</a></sup>
+</td>
+
+<td>sleuthkit
+<a href='https://github.com/sleuthkit/sleuthkit/issues/905'><sup>1</sup></a>
+</td>
+
+</tr>
+
+<tr>
+
+<td>Mongoose OS
+<a href='http://seclists.org/fulldisclosure/2017/Sep/52'><sup>1</sup></a>
+</td>
+
+<td>iOS kernel
+<a href='https://support.apple.com/en-us/HT208331'><sup>1</sup></a>
+</td>
+
+<td></td>
+
+</tr>
+
+</table>
+</p>
+
+<p>
+On top of this, the fuzzer helped make countless non-security improvements to core tools
+(<i>v8</i>, 
+<i>sed</i>, <i>awk</i>, <i>make</i>, <i>m4</i>, <i>yacc</i>, <i>PHP</i>, <i>ImageMagick</i>,
+<i>freedesktop.org</i>, <i>patch</i>, <i>libtasn1</i>, <i>libvorbis</i>, <i>zsh</i>, <i>lua</i>,
+<i>ninja</i>, <i>ruby</i>, <i>busybox</i>, <i>gcrypt</i>, <i>vim</i>, <i>Tor</i>, <i>poppler</i>,
+<i>libopus</i>, <i>BSD sh</i>, <i>gcc</i>, <i>qemu</i>, <i>w3m</i>, <i>zsh</i>, <i>dropbear</i>,
+<i>libtorrent</i>, <i>git</i>, <i>rust</i>, <i>gravity</i>, <i>e2fsprogs</i>,
+etc);
+found security issues in all sorts of less-widespread software (e.g., <i>parrot</i>,
+<i>lodepng</i>, <i>json-glib</i>, <i>cabextract</i>, <i>libmspack</i>,
+<i>qprint</i>, <i>gpsbabel</i>, <i>dmg2img</i>,
+<i>antiword</i>, <i>arj</i>, <i>unrar</i>, <i>unace</i>, <i>zoo</i>,
+<i>rzip</i>, <i>lrzip</i>, <i>libiso*</i>, <i>libtta</i>, 
+<i>duktape</i>, <i>splint</i>, <i>zpaq</i>, <i>assimp</i>, <i>cppcheck</i>,
+<i>fasm</i>, <i>catdoc</i>, <i>pngcrush</i>, <i>cmark</i>, <i>p7zip</i>,
+<i>libjbig2</i>, <i>aaphoto</i>, <i>t1utils</i>,
+<i>apngopt</i>, <i>sqlparser</i>, <i>mdp</i>, <i>libtinyxml</i>,
+<i>freexl</i>, <i>bgpparser</i>, <i>testdisk</i>, <i>photorec</i>, <i>btcd</i>,
+<i>gumbo</i>, <i>chaiscript</i>, <i>teseq</i>, <i>colcrt</i>, <i>pttbbs</i>,
+<i>capstone</i>, <i>dex2oat</i>, <i>pillow</i>, <i>elftoolchain</i>, <i>aribas</i>,
+<i>universal-ctags</i>, <i>uriparser</i>, <i>jq</i>, <i>lha</i>, <i>xdelta</i>,
+<i>gnuplot</i>, <i>libwpd</i>, <i>teseq</i>, <i>cimg</i>, <i>libiberty</i>,
+<i>policycoreutils</i>, <i>libsemanage</i>, <i>renoise</i>,
+<i>metapixel</i>, <i>openclone</i>, <i>mp3splt</i>, <i>podofo</i>,
+<i>glslang</i>, <i>UEFITool</i>, <i>libcbor</i>, <i>lldpd</i>, <i>pngquant</i>,
+<i>muparserx</i>, <i>mochilo</i>, <i>pyhocon</i>, <i>sysdig</i>, <i>Overpass-API</i>,
+<i>fish-shell</i>, <i>gumbo-parser</i>, <i>mapbox-gl-native</i>, <i>rapidjson</i>,
+<i>libjson</i>, <i>FLIF</i>, <i>MultiMarkdown</i>, <i>astyle</i>,
+<i>pax-utils</i>, <i>zziplib</i>, <i>PyPDF</i>, <i>spiffing</i>,
+<i>apk</i>, <i>pgpdump</i>, <i>icoutils</i>, <i>msitools</i>, <i>dosfstools</i>,
+<i>schoco</i>, <i>MojoShader</i>,
+and so on); and is likely responsible
+for quite a few other things that weren't publicly attributed to the tool.
+</p>
+
+<h2>Download & other useful links</h2>
+
+<p>
+Here's a collection of useful links related to <i>afl-fuzz</i>:
+</p>
+
+<ul>
+
+<li><p><b>Latest <a href='releases/afl-latest.tgz'>source tarball</a></b> 
+(<a href='ChangeLog.txt'>changes</a>, <a href='releases/?O=D'>past releases</a>),</p>
+
+<li><p><b><a href='README.txt'>Online copy of the README file</a></b>
+(<a href='QuickStartGuide.txt'>quick start guide</a>),</p>
+
+<li><p><b><a href='status_screen.txt'>Description of the status screen</a></b>,</p>
+
+<li><p><b><a href='demo/'>Generated test cases for common image formats</a></b>,</p>
+
+<li><p><b><a href='technical_details.txt'>In-depth technical details and benchmarks</a></b>
+
+(<a href='historical_notes.txt'>historical notes</a>).</p>
+
+<li><p><b><a href='https://github.com/AFLplusplus/AFLplusplus'>AFL++</a></b>, a more
+complex fork with a variety of additional features and enhancements.</p>
+
+</p>
+
+
+</ul>
+
+<p>
+You can <a href='https://infosec.exchange/@lcamtuf'>follow the author on Mastodon</a>
+or <a href='https://twitter.com/lcamtuf'>Twitter</a>
+to stay in the loop on major improvements to AFL and related news.
+</p>
+
+<p>
+The tool is confirmed to work on x86 Linux, OpenBSD, FreeBSD, and NetBSD,
+both 32- and 64-bit. It should also work on MacOS X and Solaris, although with some
+constraints. It supports programs written in C, C++, or Objective C, compiled with either
+<i>gcc</i> or <i>clang</i>. On Linux, the optional QEMU mode allows black-box binaries
+to be fuzzed, too.
+</p>
+
+<p>
+There are variants and derivatives of AFL that allow you to fuzz
+<a href='http://jwilk.net/software/python-afl'>Python</a>,
+<a href='https://github.com/dvyukov/go-fuzz'>Go</a>,
+<a href='https://github.com/kmcallister/afl.rs'>Rust</a>,
+<a href='http://canopy.mirage.io/Posts/Fuzzing'>OCaml</a>, GCJ Java,
+<a href='http://events.linuxfoundation.org/sites/events/files/slides/AFL%20filesystem%20fuzzing%2C%20Vault%202016_0.pdf'>kernel
+syscalls</a>, or even
+<a href='https://www.nccgroup.trust/us/about-us/newsroom-and-events/blog/2016/june/project-triforce-run-afl-on-everything/'>entire VMs</a>.
+There is also a closely inspired in-process fuzzer
+<a href='http://llvm.org/docs/LibFuzzer.html'>baked into LLVM</a> and a
+<a href='https://github.com/ivanfratric/winafl'>a fork that runs on Windows</a>.
+Finally, AFL is one of the fuzzing engines behind
+<a href='https://github.com/google/oss-fuzz/'>OSS-Fuzz</a>.
+
+</p>
+
+<p>
+Oh - if you have <i>gnuplot</i> installed, you can use <i>afl-plot</i> to get
+<a href="https://lcamtuf.coredump.cx/afl/plot/">pretty progress graphs</a>.
+
+<h2>Contact and mailing list</h2>
+
+<p>
+To send bug reports, feature requests, or chocolate, simply drop a mail to 
+<b><a href='mailto:lcamtuf@coredump.cx'>lcamtuf@coredump.cx</a></b>.
+For other projects, check out <a href='/'>my homepage</a>.
+</p>
+
+<p style='color: gray'><i>Your lucky number is: 25244943</i></p>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"version":"2024.11.0","token":"0838164825704b84a1b9cd00bfc55838","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>

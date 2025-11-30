@@ -1,0 +1,15 @@
+{
+  "timestamp": "2025-11-27T15:02:36",
+  "domains": [
+    "20_Data"
+  ],
+  "updated_resources": 342,
+  "verified_resources": 342,
+  "reindex": {
+    "success": 24,
+    "failures": 0
+  },
+  "warnings": [
+    "Missing sources for domain '20_Data' at C:\\Users\\Movin\\OneDrive\\Desktop\\TechLibrary\\_META\\sources\\20_Data.json"
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "timestamp": "2025-11-29T21:25:09.5583276-07:00",
+  "total_references": 16,
+  "present": 0,
+  "missing": 16,
+  "missing_items": [
+    {
+      "domain": "D001",
+      "capability": "D001-C001",
+      "function": "recursive_directory_traversal",
+      "resource": "02_Algorithms/DataStructures/traversal.md"
+    },
+    {
+      "domain": "D001",
+      "capability": "D001-C001",
+      "function": "recursive_directory_traversal",
+      "resource": "01_Languages/Python/OfficialDocs/pathlib.md"
+    },
+    {
+      "domain": "D001",
+      "capability": "D001-C001",
+      "function": "safe_file_delete",
+      "resource": "04_Standards/DataValidation/safe_ops.md"
+    },
+    {
+      "domain": "D001",
+      "capability": "D001-C002",
+      "function": "pixel_by_pixel_compare",
+      "resource": "02_Algorithms/ImageProcessing/pixel_compare.md"
+    },
+    {
+      "domain": "D001",
+      "capability": "D001-C002",
+      "function": "pixel_by_pixel_compare",
+      "resource": "10_AI_ML/ComputerVision/basics.md"
+    },
+    {
+      "domain": "D001",
+      "capability": "D001-C002",
+      "function": "perceptual_hash_compare",
+      "resource": "02_Algorithms/ImageProcessing/perceptual_hash.md"
+    },
+    {
+      "domain": "D002",
+      "capability": "D002-C001",
+      "function": "component_architecture",
+      "resource": "03_Architecture/DesignPatterns/component.md"
+    },
+    {
+      "domain": "D002",
+      "capability": "D002-C001",
+      "function": "component_architecture",
+      "resource": "01_Languages/JavaScript/Frameworks/react.md"
+    },
+    {
+      "domain": "D002",
+      "capability": "D002-C001",
+      "function": "accessibility_a11y",
+      "resource": "04_Standards/Accessibility/wcag.md"
+    },
+    {
+      "domain": "D002",
+      "capability": "D002-C001",
+      "function": "accessibility_a11y",
+      "resource": "04_Standards/Accessibility/checklist.md"
+    },
+    {
+      "domain": "D002",
+      "capability": "D002-C002",
+      "function": "rest_api",
+      "resource": "03_Architecture/APIDesign/rest.md"
+    },
+    {
+      "domain": "D002",
+      "capability": "D002-C002",
+      "function": "rest_api",
+      "resource": "08_DevOps/CICD/api_pipeline.md"
+    },
+    {
+      "domain": "D002",
+      "capability": "D002-C002",
+      "function": "graphql_api",
+      "resource": "03_Architecture/APIDesign/graphql.md"
+    },
+    {
+      "domain": "D003",
+      "capability": "D003-C001",
+      "function": "openai_chat_completion",
+      "resource": "10_AI_ML/LLMIntegration/openai.md"
+    },
+    {
+      "domain": "D003",
+      "capability": "D003-C001",
+      "function": "openai_chat_completion",
+      "resource": "23_AI_Assistance/PromptPatterns/system_prompts.md"
+    },
+    {
+      "domain": "D003",
+      "capability": "D003-C001",
+      "function": "local_llm_ollama",
+      "resource": "10_AI_ML/LLMIntegration/local_llm.md"
+    }
+  ]
+}

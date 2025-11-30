@@ -1,0 +1,658 @@
+{
+  "meta": {
+    "version": "0.2.0",
+    "generated": "2025-11-29T21:25:09.6335754-07:00",
+    "description": "Phase-aligned coverage telemetry for TechLibrary",
+    "deliverable_keys": {
+      "readme": "README.md present and current",
+      "golden_rules": "GOLDEN_RULES.md defined",
+      "archive_index": "ArchiveIndex.md listing retirements",
+      "resource_index": "ResourceIndex.md with size/checksum",
+      "resource_quota": "Minimum curated resource set downloaded",
+      "ai_notes": "AI usage/validation instructions recorded"
+    }
+  },
+  "phases": [
+    {
+      "id": "phase-1",
+      "name": "Instrumentation",
+      "status": "in-progress",
+      "deliverables": [
+        "Complete FEATURE_INDEX/USE_CASE_MAP/FUNCTION_LOOKUP/CODE_PATTERNS",
+        "Publish RESOURCE_MANIFEST with freshness fields",
+        "Emit coverage metrics via automation scripts"
+      ]
+    },
+    {
+      "id": "phase-2",
+      "name": "High-Signal Domains",
+      "status": "not-started",
+      "deliverables": [
+        "Finish docs + metadata for Image Processing, Monitoring/Observability, DevOps/CI/CD, Databases, Kubernetes/Containers, Networking/Security"
+      ]
+    },
+    {
+      "id": "phase-3",
+      "name": "Platform & Frontend",
+      "status": "not-started",
+      "deliverables": [
+        "Complete Web, Mobile, Testing/Performance, File Formats, Build Systems deliverables"
+      ]
+    },
+    {
+      "id": "phase-4",
+      "name": "Knowledge Gaps",
+      "status": "not-started",
+      "deliverables": [
+        "Populate Languages, Algorithms, Architecture, Standards, AI/ML, Desktop, Mathematics, Concurrency"
+      ]
+    },
+    {
+      "id": "phase-5",
+      "name": "Templates & Ops",
+      "status": "not-started",
+      "deliverables": [
+        "Ship project templates, workflow/process guides, environment setup scripts, AI assistance playbooks, utilities"
+      ]
+    },
+    {
+      "id": "phase-6",
+      "name": "Validation & Sustainment",
+      "status": "not-started",
+      "deliverables": [
+        "Automate validation cadence, smoke tests, Git/GitHub enforcement, deprecation workflow"
+      ]
+    }
+  ],
+  "domains": [
+    {
+      "id": "languages",
+      "name": "Languages",
+      "phase": "phase-4",
+      "deliverables": {
+        "readme": true,
+        "golden_rules": true,
+        "archive_index": true,
+        "resource_index": true,
+        "resource_quota": true,
+        "ai_notes": true
+      },
+      "resources_seeded": true,
+      "completion_percent": 100.0,
+      "notes": "README/guardrails refreshed and 13 governance guides mirrored with manifest + log updates",
+      "paths": [
+        "01_Languages"
+      ],
+      "manifest_categories": [
+        "Languages"
+      ],
+      "resource_target": 15,
+      "resource_count": 15,
+      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+    },
+    {
+      "id": "algorithms",
+      "name": "Algorithms & Data Structures",
+      "phase": "phase-4",
+      "deliverables": {
+        "readme": true,
+        "golden_rules": true,
+        "archive_index": true,
+        "resource_index": true,
+        "resource_quota": true,
+        "ai_notes": true
+      },
+      "resources_seeded": true,
+      "completion_percent": 100.0,
+      "notes": "README, guardrails, AI notes, and 13 governance guides registered in manifest/log",
+      "paths": [
+        "02_Algorithms"
+      ],
+      "manifest_categories": [
+        "Algorithms"
+      ],
+      "resource_target": 15,
+      "resource_count": 15,
+      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+    },
+    {
+      "id": "architecture",
+      "name": "Architecture & Patterns",
+      "phase": "phase-4",
+      "deliverables": {
+        "readme": true,
+        "golden_rules": true,
+        "archive_index": true,
+        "resource_index": true,
+        "resource_quota": true,
+        "ai_notes": true
+      },
+      "resources_seeded": true,
+      "completion_percent": 100.0,
+      "notes": "README + 10 curated guides covering API, DDD, EDA, and system design",
+      "paths": [
+        "06_SystemDesign/Architecture",
+        "06_SystemDesign/Patterns"
+      ],
+      "manifest_categories": [
+        "Architecture"
+      ],
+      "resource_target": 12,
+      "resource_count": 12,
+      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+    },
+    {
+      "id": "coding-standards",
+      "name": "Coding Standards & Style Guides",
+      "phase": "phase-4",
+      "deliverables": {
+        "readme": true,
+        "golden_rules": true,
+        "archive_index": true,
+        "resource_index": true,
+        "resource_quota": true,
+        "ai_notes": true
+      },
+      "resources_seeded": true,
+      "completion_percent": 100.0,
+      "notes": "README, guardrails, AI notes, and 12 governance guides registered with manifest/log",
+      "paths": [
+        "04_Standards"
+      ],
+      "manifest_categories": [
+        "Standards"
+      ],
+      "resource_target": 10,
+      "resource_count": 13,
+      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+    },
+    {
+      "id": "testing",
+      "name": "Testing & QA",
+      "phase": "phase-3",
+      "deliverables": {
+        "readme": true,
+        "golden_rules": true,
+        "archive_index": true,
+        "resource_index": true,
+        "resource_quota": true,
+        "ai_notes": true
+      },
+      "resources_seeded": true,
+      "completion_percent": 100.0,
+      "notes": "Docs downloaded but no matrices/guides",
+      "paths": [
+        "16_Testing"
+      ],
+      "manifest_categories": [
+        "Testing"
+      ],
+      "resource_target": 12,
+      "resource_count": 12,
+      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+    },
+    {
+      "id": "devops",
+      "name": "DevOps & CI/CD",
+      "phase": "phase-2",
+      "deliverables": {
+        "readme": true,
+        "golden_rules": true,
+        "archive_index": true,
+        "resource_index": true,
+        "resource_quota": true,
+        "ai_notes": true
+      },
+      "resources_seeded": true,
+      "completion_percent": 100.0,
+      "notes": "Multiple resources mirrored; need docs + verification",
+      "paths": [
+        "08_DevOps"
+      ],
+      "manifest_categories": [
+        "DevOps",
+        "Operations"
+      ],
+      "resource_target": 15,
+      "resource_count": 18,
+      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+    },
+    {
+      "id": "documentation",
+      "name": "Documentation & Code Review",
+      "phase": "phase-5",
+      "deliverables": {
+        "readme": false,
+        "golden_rules": false,
+        "archive_index": false,
+        "resource_index": false,
+        "resource_quota": false,
+        "ai_notes": false
+      },
+      "resources_seeded": false,
+      "completion_percent": 0.0,
+      "notes": "Templates/checklists not started",
+      "paths": [
+        "06_SystemDesign/Documentation",
+        "22_SoftwareEngineering/Documentation"
+      ],
+      "manifest_categories": [
+        "Documentation"
+      ],
+      "resource_target": 8,
+      "resource_count": 0,
+      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+    },
+    {
+      "id": "data",
+      "name": "Data (DB/Serialization/Caching)",
+      "phase": "phase-2",
+      "deliverables": {
+        "readme": true,
+        "golden_rules": true,
+        "archive_index": true,
+        "resource_index": true,
+        "resource_quota": true,
+        "ai_notes": true
+      },
+      "resources_seeded": true,
+      "completion_percent": 100.0,
+      "notes": "DB docs downloaded; metadata pending",
+      "paths": [
+        "07_Databases",
+        "19_DataEngineering",
+        "20_Data"
+      ],
+      "manifest_categories": [
+        "Databases",
+        "Data"
+      ],
+      "resource_target": 15,
+      "resource_count": 16,
+      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+    },
+    {
+      "id": "security",
+      "name": "Security",
+      "phase": "phase-2",
+      "deliverables": {
+        "readme": true,
+        "golden_rules": true,
+        "archive_index": true,
+        "resource_index": true,
+        "resource_quota": true,
+        "ai_notes": true
+      },
+      "resources_seeded": true,
+      "completion_percent": 100.0,
+      "notes": "OWASP/NIST mirrored; need checklists and AI guardrails",
+      "paths": [
+        "09_Security",
+        "19_Security"
+      ],
+      "manifest_categories": [
+        "Security"
+      ],
+      "resource_target": 15,
+      "resource_count": 16,
+      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+    },
+    {
+      "id": "ai-ml",
+      "name": "AI / ML",
+      "phase": "phase-4",
+      "deliverables": {
+        "readme": true,
+        "golden_rules": true,
+        "archive_index": true,
+        "resource_index": true,
+        "resource_quota": true,
+        "ai_notes": true
+      },
+      "resources_seeded": true,
+      "completion_percent": 100.0,
+      "notes": "Governance guides added for prompts, evaluation slices, telemetry, release control, and incidents",
+      "paths": [
+        "10_AI-ML"
+      ],
+      "manifest_categories": [
+        "AI"
+      ],
+      "resource_target": 24,
+      "resource_count": 24,
+      "last_scanned": "2025-11-29T22:15:08-07:00"
+    },
+    {
+      "id": "desktop",
+      "name": "Desktop",
+      "phase": "phase-4",
+      "deliverables": {
+        "readme": true,
+        "golden_rules": true,
+        "archive_index": true,
+        "resource_index": true,
+        "resource_quota": true,
+        "ai_notes": true
+      },
+      "resources_seeded": true,
+      "completion_percent": 100.0,
+      "notes": "README, guardrails, AI notes, and 12 governance guides covering packaging/signing/updates",
+      "paths": [
+        "11_Desktop"
+      ],
+      "manifest_categories": [
+        "Desktop"
+      ],
+      "resource_target": 12,
+      "resource_count": 12,
+      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+    },
+    {
+      "id": "mathematics",
+      "name": "Mathematics & Statistics",
+      "phase": "phase-4",
+      "deliverables": {
+        "readme": false,
+        "golden_rules": false,
+        "archive_index": false,
+        "resource_index": true,
+        "resource_quota": false,
+        "ai_notes": false
+      },
+      "resources_seeded": false,
+      "completion_percent": 17.0,
+      "notes": "Core textbooks not downloaded",
+      "paths": [
+        "23_Mathematics"
+      ],
+      "manifest_categories": [
+        "Mathematics"
+      ],
+      "resource_target": 12,
+      "resource_count": 0,
+      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+    },
+    {
+      "id": "mobile",
+      "name": "Mobile",
+      "phase": "phase-3",
+      "deliverables": {
+        "readme": true,
+        "golden_rules": true,
+        "archive_index": true,
+        "resource_index": true,
+        "resource_quota": true,
+        "ai_notes": true
+      },
+      "resources_seeded": true,
+      "completion_percent": 100.0,
+      "notes": "Android/iOS docs mirrored; templates missing",
+      "paths": [
+        "14_Mobile"
+      ],
+      "manifest_categories": [
+        "Mobile"
+      ],
+      "resource_target": 12,
+      "resource_count": 13,
+      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+    },
+    {
+      "id": "networking",
+      "name": "Networking & Protocols",
+      "phase": "phase-2",
+      "deliverables": {
+        "readme": true,
+        "golden_rules": true,
+        "archive_index": true,
+        "resource_index": true,
+        "resource_quota": true,
+        "ai_notes": true
+      },
+      "resources_seeded": true,
+      "completion_percent": 100.0,
+      "notes": "RFC mirrors present; cheat sheets pending",
+      "paths": [
+        "12_Networking"
+      ],
+      "manifest_categories": [
+        "Networking"
+      ],
+      "resource_target": 15,
+      "resource_count": 17,
+      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+    },
+    {
+      "id": "concurrency",
+      "name": "Concurrency & Parallelism",
+      "phase": "phase-4",
+      "deliverables": {
+        "readme": true,
+        "golden_rules": true,
+        "archive_index": true,
+        "resource_index": true,
+        "resource_quota": true,
+        "ai_notes": true
+      },
+      "resources_seeded": true,
+      "completion_percent": 100.0,
+      "notes": "Guide set published across threading, async, actors, channels, and multiprocessing",
+      "paths": [
+        "06_SystemDesign/Concurrency",
+        "21_SRE-DevOps/Concurrency"
+      ],
+      "manifest_categories": [
+        "Concurrency"
+      ],
+      "resource_target": 10,
+      "resource_count": 10,
+      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+    },
+    {
+      "id": "file-formats",
+      "name": "File Formats & Media",
+      "phase": "phase-3",
+      "deliverables": {
+        "readme": false,
+        "golden_rules": false,
+        "archive_index": false,
+        "resource_index": true,
+        "resource_quota": false,
+        "ai_notes": false
+      },
+      "resources_seeded": false,
+      "completion_percent": 17.0,
+      "notes": "Domain scaffolded with 12 internal guides plus manifest coverage",
+      "paths": [
+        "18_Graphics",
+        "20_Data/Formats"
+      ],
+      "manifest_categories": [
+        "Media"
+      ],
+      "resource_target": 12,
+      "resource_count": 0,
+      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+    },
+    {
+      "id": "build-systems",
+      "name": "Build Systems & Tooling",
+      "phase": "phase-3",
+      "deliverables": {
+        "readme": true,
+        "golden_rules": true,
+        "archive_index": true,
+        "resource_index": true,
+        "resource_quota": true,
+        "ai_notes": true
+      },
+      "resources_seeded": true,
+      "completion_percent": 100.0,
+      "notes": "Make/CMake docs downloaded; best practices absent",
+      "paths": [
+        "05_Tools/Build",
+        "05_Tools/BuildSystems",
+        "03_Tools/Build"
+      ],
+      "manifest_categories": [
+        "Build"
+      ],
+      "resource_target": 12,
+      "resource_count": 12,
+      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+    },
+    {
+      "id": "error-db",
+      "name": "Error Solution DB",
+      "phase": "phase-5",
+      "deliverables": {
+        "readme": false,
+        "golden_rules": false,
+        "archive_index": false,
+        "resource_index": false,
+        "resource_quota": false,
+        "ai_notes": false
+      },
+      "resources_seeded": false,
+      "completion_percent": 0.0,
+      "notes": "No catalog yet",
+      "paths": [
+        "22_SoftwareEngineering/ErrorCatalog"
+      ],
+      "manifest_categories": [
+        "ErrorDB"
+      ],
+      "resource_target": 8,
+      "resource_count": 0,
+      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+    },
+    {
+      "id": "patterns-library",
+      "name": "Patterns Library",
+      "phase": "phase-5",
+      "deliverables": {
+        "readme": false,
+        "golden_rules": false,
+        "archive_index": false,
+        "resource_index": false,
+        "resource_quota": false,
+        "ai_notes": false
+      },
+      "resources_seeded": false,
+      "completion_percent": 0.0,
+      "notes": "Regex/SQL/API patterns pending",
+      "paths": [
+        "22_SoftwareEngineering/Patterns"
+      ],
+      "manifest_categories": [
+        "Patterns"
+      ],
+      "resource_target": 10,
+      "resource_count": 0,
+      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+    },
+    {
+      "id": "project-templates",
+      "name": "Project Templates",
+      "phase": "phase-5",
+      "deliverables": {
+        "readme": false,
+        "golden_rules": false,
+        "archive_index": false,
+        "resource_index": false,
+        "resource_quota": false,
+        "ai_notes": false
+      },
+      "resources_seeded": false,
+      "completion_percent": 0.0,
+      "notes": "Folders exist; templates absent",
+      "paths": [
+        "20_ProjectTemplates"
+      ],
+      "manifest_categories": [
+        "Templates"
+      ],
+      "resource_target": 8,
+      "resource_count": 0,
+      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+    },
+    {
+      "id": "workflow",
+      "name": "Workflow & Process",
+      "phase": "phase-5",
+      "deliverables": {
+        "readme": false,
+        "golden_rules": false,
+        "archive_index": false,
+        "resource_index": false,
+        "resource_quota": false,
+        "ai_notes": false
+      },
+      "resources_seeded": false,
+      "completion_percent": 0.0,
+      "notes": "Needs requirements, estimation, incident response templates",
+      "paths": [
+        "21_SRE-DevOps",
+        "22_SoftwareEngineering/Workflow"
+      ],
+      "manifest_categories": [
+        "Workflow"
+      ],
+      "resource_target": 10,
+      "resource_count": 0,
+      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+    },
+    {
+      "id": "environment-setup",
+      "name": "Environment Setup",
+      "phase": "phase-5",
+      "deliverables": {
+        "readme": false,
+        "golden_rules": false,
+        "archive_index": false,
+        "resource_index": false,
+        "resource_quota": false,
+        "ai_notes": false
+      },
+      "resources_seeded": false,
+      "completion_percent": 0.0,
+      "notes": "OS-specific setup scripts missing",
+      "paths": [
+        "automation/Environment",
+        "automation"
+      ],
+      "manifest_categories": [
+        "Environment"
+      ],
+      "resource_target": 8,
+      "resource_count": 0,
+      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+    },
+    {
+      "id": "ai-assistance",
+      "name": "AI Assistance",
+      "phase": "phase-5",
+      "deliverables": {
+        "readme": false,
+        "golden_rules": false,
+        "archive_index": false,
+        "resource_index": false,
+        "resource_quota": false,
+        "ai_notes": false
+      },
+      "resources_seeded": false,
+      "completion_percent": 0.0,
+      "notes": "Need prompt patterns, validation guides, context management",
+      "paths": [
+        "23_AI_Assistance",
+        "10_AI-ML/AI_Assistance"
+      ],
+      "manifest_categories": [
+        "AI Assistance"
+      ],
+      "resource_target": 10,
+      "resource_count": 0,
+      "last_scanned": "2025-11-29T21:25:09.6335754-07:00"
+    }
+  ]
+}

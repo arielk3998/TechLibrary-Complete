@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+# Run TechLibrary validators before commit. Requires PowerShell 7+ (`pwsh`).
+
+if ! command -v pwsh >/dev/null 2>&1; then
+  echo "pwsh not found. Install PowerShell 7+ or skip hook with --no-verify." >&2
+  exit 1
+fi
+
+echo "[pre-commit] Verifying manifest..."
+pwsh "$(pwd)/_Tools/automation/verify-manifest.ps1"
+
+echo "[pre-commit] Validating matrices..."
+pwsh "$(pwd)/_Tools/automation/validate-matrices.ps1"
+
+echo "[pre-commit] OK"
+
+# Structure validation added automatically
+& 'C:\Users\Movin\OneDrive\Desktop\TechLibrary\_Tools\automation\validate-structure.ps1' || exit 1
+

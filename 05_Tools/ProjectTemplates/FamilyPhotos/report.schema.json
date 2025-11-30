@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/family-photos/report.schema.json",
+  "title": "Family Photos Duplicate Report",
+  "type": "object",
+  "required": ["summary", "threshold", "mode"],
+  "properties": {
+    "summary": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["base", "count"],
+        "properties": {
+          "base": { "type": "string" },
+          "count": { "type": "integer", "minimum": 0 }
+        },
+        "additionalProperties": true
+      }
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["base", "items"],
+        "properties": {
+          "base": { "type": "string" },
+          "items": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "threshold": { "type": "integer", "minimum": 0 },
+    "mode": { "type": "string", "enum": ["standard", "fast"] }
+  },
+  "additionalProperties": true
+}

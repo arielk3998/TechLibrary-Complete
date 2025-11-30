@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>  <html class="ie ie6 lte9 lte8 lte7" lang="en-US"> <![endif]-->
+<!--[if IE 7]>     <html class="ie ie7 lte9 lte8 lte7" lang="en-US"> <![endif]-->
+<!--[if IE 8]>     <html class="ie ie8 lte9 lte8" lang="en-US"> <![endif]-->
+<!--[if IE 9]>     <html class="ie ie9 lte9" lang="en-US"> <![endif]-->
+<!--[if gt IE 9]>  <html> <![endif]-->
+<!--[if !IE]><!--> <html lang="en-US"> <!--<![endif]-->
+<head>
+<meta charset="UTF-8" />
+<title>dddcommunity.org | Domain Driven Design Community</title>
+<link rel="profile" href="http://gmpg.org/xfn/11" />
+<link rel="pingback" href="https://www.dddcommunity.org/xmlrpc.php" />
+<link rel="stylesheet" href="https://www.dddcommunity.org/wp-content/themes/persuasion/shortcodes.css" type="text/css" media="screen" />
+<link rel="stylesheet" href="https://www.dddcommunity.org/wp-content/themes/persuasion/style.css" type="text/css" media="screen" />
+<link rel="stylesheet" href="https://www.dddcommunity.org/wp-content/themes/persuasion/styles/bjDDD.css" type="text/css" media="screen" />
+	
+<!--[if IE 6]> <link rel="stylesheet" type="text/css" href="https://www.dddcommunity.org/wp-content/themes/persuasion/styles/_ie/ie6.css"> <![endif]-->
+<!--[if IE 7]> <link rel="stylesheet" type="text/css" href="https://www.dddcommunity.org/wp-content/themes/persuasion/styles/_ie/ie7.css"> <![endif]-->
+<!--[if IE 8]> <link rel="stylesheet" type="text/css" href="https://www.dddcommunity.org/wp-content/themes/persuasion/styles/_ie/ie8.css"> <![endif]-->
+<link rel="shortcut icon" href="https://www.dddcommunity.org/wp-content/uploads/2012/10/DDDFavicon.png" />
+<style type="text/css">
+#frontpage_twitter {
+float:left;
+width:215px; 
+}
+
+.mysite_twitter_widget li a:hover {
+text-decoration:underline;
+}
+
+#primary_menu {
+left: 305px;
+right: 0;
+top: 20px;
+border-radius: 3px;
+background: #5772cb;
+background: -moz-linear-gradient(top, #27A9E1 0%, #3d508d 100%) !important;
+background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#27A9E1), color-stop(100%,#3d508d)) !important;
+background: -webkit-linear-gradient(top, #27A9E1 0%,#3d508d 100%) !important;
+background: -o-linear-gradient(top, #27A9E1 0%,#3d508d 100%) !important;
+background: -ms-linear-gradient(top, #27A9E1 0%,#3d508d 100%) !important;
+background: linear-gradient(top, #27A9E1 0%,#3d508d 100%) !important;
+filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#27A9E1', endColorstr='#3d508d',GradientType=0 ) !important;
+}
+
+#frontpage-twitter {
+position:relative;
+width:130px;
+}
+
+.mysite_twitter_widget a {
+display:block;
+}
+
+h2 {
+font-size:22px !important;
+color: #060A74 !important;
+}
+
+h4 {
+color:#85B93E !important;
+margin-bottom:5px !important;
+margin-top:20px !important;
+}
+
+#megaMenu ul li.ss-nav-menu-reg li.megaReg-with-sub > a, #megaMenu ul li.ss-nav-menu-reg li.megaReg-with-sub > span.um-anchoremulator, #megaMenu ul li.mega-with-sub > a, #megaMenu ul li.mega-with-sub > span.um-anchoremulator, #megaMenu ul li.ss-nav-menu-mega > a, #megaMenu ul li.ss-nav-menu-mega > span.um-anchoremulator {
+    padding-right: 20px !important;
+}
+
+#megaMenu ul.megaMenu > li > a, #megaMenu ul.megaMenu > li > span.um-anchoremulator {
+  color:#FFFFFF;
+  font-size:17px;
+  font-weight:normal;
+  padding:12px 18px !important;
+}
+.post_list {
+   margin-bottom: 0px !important;
+}
+
+.post_list_module {
+border-bottom: 1px solid rgba(207, 207, 207, 0.19) !important;
+border-radius: 3px !important;
+margin-bottom: 20px !important;
+}
+
+.nudge-left {
+margin-left:-114px;
+}
+
+p {
+margin-bottom:0 none;
+}
+
+hr {
+height:1px;
+background:#3d508d;
+margin-top:5px !important;
+margin-bottom:10px !important;
+}
+#centerthis {
+margin:-40px auto 0 auto;
+}
+
+.align-left {
+margin:0;
+text-align:left;
+}
+
+.alignleft {
+margin:0px !important;
+}
+
+.post_more_link, .comment-reply-link, .comment-edit-link, .post-edit-link {
+    color: #B1B0B0 !important;
+}
+
+.post_more_link:hover {
+color:#fff !important;
+}
+
+body, #header {
+background: url(/wp-content/uploads/2012/10/square_bg_@2X.png) #fafafa !important;
+margin-top: 5px !important;
+}
+
+#searchsubmit {
+    /*background: none repeat scroll 0 0 #27A9E1 !important;*/
+background: #5772cb;
+background: -moz-linear-gradient(top, #27A9E1 0%, #3d508d 100%) !important;
+background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#27A9E1), color-stop(100%,#3d508d)) !important;
+background: -webkit-linear-gradient(top, #27A9E1 0%,#3d508d 100%) !important;
+background: -o-linear-gradient(top, #27A9E1 0%,#3d508d 100%) !important;
+background: -ms-linear-gradient(top, #27A9E1 0%,#3d508d 100%) !important;
+background: linear-gradient(top, #27A9E1 0%,#3d508d 100%) !important;
+filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#27A9E1', endColorstr='#3d508d',GradientType=0 ) !important;
+    padding: 7px 12px;
+    position: relative;
+    top: -2px;
+}
+
+.post_title, .post_title a {
+color: rgb(0, 0, 0);
+font-weight: bold;
+}
+
+#main {
+margin-top:20px;
+}
+
+#content {
+background:none;
+margin-top: 10px;
+}
+
+#content_inner, #footer_inner, #breadcrumbs_inner {
+background:#fff !important;
+}
+
+.logo {
+border:1px solid #ccc;
+border-bottom:none;
+border-top-left-radius: 5px;
+border-top-right-radius: 5px;
+height: 69px;
+left: -1px;
+padding: 14px 25px 0 25px;
+top: 0px;
+background: #f3f3f3; /* Old browsers */
+background: -moz-linear-gradient(top, #f3f3f3 0%, #ffffff 100%); /* FF3.6+ */
+background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#f3f3f3), color-stop(100%,#ffffff)); /* Chrome,Safari4+ */
+background: -webkit-linear-gradient(top, #f3f3f3 0%,#ffffff 100%); /* Chrome10+,Safari5.1+ */
+background: -o-linear-gradient(top, #f3f3f3 0%,#ffffff 100%); /* Opera 11.10+ */
+background: -ms-linear-gradient(top, #f3f3f3 0%,#ffffff 100%); /* IE10+ */
+background: linear-gradient(top, #f3f3f3 0%,#ffffff 100%); /* W3C */
+filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#f3f3f3', endColorstr='#ffffff',GradientType=0 ); /* IE6-9 */
+}
+
+#intro + #content, #header + #content, #footer, #body_inner, #header {
+border:none !important;
+}
+
+#header {
+margin-top:50px;
+}
+
+#header_inner {
+height:40px;
+padding:30px;
+}
+
+#content_inner, #footer_inner {
+padding: 1px 30px;
+border-left:1px solid #ccc;
+border-right:1px solid #ccc;
+}
+
+#footer_inner {
+margin-top:0;
+border-bottom: 1px solid #ccc;
+}
+
+#breadcrumbs {
+background:none;
+}
+
+#breadcrumbs_inner {
+padding:0px 30px 0 30px !important;
+background:none;
+border-left:1px solid #ccc;
+border-right:1px solid #ccc;
+}
+
+.titled_box_content {
+padding: 12px;
+border: 1px solid #E5E5E5;
+margin: 0;
+}
+
+.colored_box_title, .titled_box_title {
+text-transform: uppercase;
+letter-spacing: 2px;
+line-height: 10px;
+font-size: 14px;
+color: white;
+margin: 0;
+font-weight: bold;
+line-height: 1.4;
+}
+
+.titled_box_title {
+background: url(images/shortcodes/button_overlay.png) repeat-x 0 0 #111;
+border: 1px solid #111;
+padding: 10px 10px;
+}
+
+.fancy_link {
+margin-right: 0px;
+display: inline-block;
+border: 1px solid #00E1FF;
+padding: 5px;
+border-radius: 5px;
+}
+
+.divider {
+display: block;
+height: 15px !important;
+margin: 15px 0 !important;
+}
+
+.post_more_link, .comment-reply-link, .comment-edit-link, .post-edit-link, #searchsubmit, #submit, .pullquote4, .button_link, .fancy_button {
+background-image: -webkit-gradient(linear, center top, center bottom, from(rgba(255, 255, 255, 0.08)), to(rgba(255, 0, 245, 0.22)));
+background-image: -moz-linear-gradient(top,rgba(rgba(255, 255, 255, 0.08)), to(rgba(255, 0, 245, 0.08))) !important;
+background-image: -o-linear-gradient(top,rgba(rgba(255, 255, 255, 0.08)), to(rgba(255, 0, 245, 0.22)));
+background-image: linear-gradient(top,rgba(rgba(255, 255, 255, 0.08)), to(rgba(255, 0, 245, 0.22)));
+}
+
+.colorscheme_bg, body, body > .multibg > .multibg, .jqueryslidemenu ul ul, .partial_gradient_slide .slide_overlay, .wp-pagenavi .current, .paged-navigation .current, .post_more_link, .comment-reply-link, .comment-edit-link, .post-edit-link, .button_link, .fancy_button, #searchsubmit, #submit, .cluetip-default, .titled_box_title, .colored_box, .dropcap4, .pullquote4, .highlight, .tabs_button, .fancy_header span, .minimal_table th {
+background-color: white;
+}
+
+.paged-navigation  {
+background-color: #0BD8F5 !important;
+}
+
+.wp-pagenavi .current, .paged-navigation .current {
+color: black;
+}
+
+#searchsubmit, #submit {
+text-transform: uppercase;
+border: 0px solid rgba(141, 135, 135, 0);
+margin: 0px -30px 0px 2px;
+display: inline-block;
+letter-spacing: 1px;
+padding: 10px 10px;
+line-height: 10px;
+font-size: 10px;
+color: #FFFFFF;
+}
+
+.textfield, .password, .textarea, #s, #comment {
+background: #f0f0f0;
+border-color: #d9d9d9 #fff #fff;
+letter-spacing: .8px;
+border-style: solid;
+border-width: 1px;
+font-size: 12px !important;
+color: rgb(0, 0, 0);
+width: 157px !important;
+}
+
+a {
+color: #3d508d;
+text-decoration: none;
+}
+
+.toggle, .toggle_accordion {
+margin-bottom: 5px;
+}
+
+.toggle_frame {
+padding-top: 5px;
+}
+
+background: url(/wp-content/uploads/2012/10/square_bg_@2X.png) #FAFAFA !important;
+}
+
+/* Changed margin from 4% to 1% and ONE_HALF width from 48% to 51%
+.one_half{width:54%;}
+
+.one_half, .one_third, .two_third, .three_fourth, .one_fourth, .one_fifth, .two_fifth, .three_fifth, .four_fifth, .one_sixth, .five_sixth {
+margin-right: 1%;
+}
+End ONE_Half edit*/
+
+cite {
+font-size: 12px !important;
+color: #A20000 !impotant;
+font-weight: bold !important;
+}
+
+#footer {
+background: url(/wp-content/uploads/2012/10/square_bg_@2X.png) #FAFAFA !important;
+}
+
+#header_extras, #header_extras a {
+color: #AAA;
+background: url(/wp-content/uploads/2012/10/square_bg_@2X.png) #FAFAFA !important;
+}
+
+.widget li {
+padding-top: 2px;
+padding-bottom: 10px !important;
+}
+
+#sub_footer {
+background-color: #00C2FF !important;
+box-shadow: -2px -2px 20px #A8B4AD !important;
+}
+
+.titled_box {
+margin-bottom: 5px;
+color: #888;
+}
+
+.widgettitle {
+letter-spacing: 2px;
+line-height: 20px;
+text-transform: uppercase;
+font-size: 12px;
+background-image: url(https://www.dddcommunity.org/wp-content/uploads/2012/10/square_bg_@2X.png);
+padding: 7px;
+border-radius: 8px;
+border: 1px solid #F0F0F0;
+margin-bottom: 20px !important;
+margin-top: 20px !important;
+}
+
+.toggle_frame {
+padding: 0 20px;
+padding-top: 15px;
+margin: 5px 2px;
+border: 1px solid white;
+background: #F4F4F4;
+}
+
+.previous_post {
+float: left;
+padding: 5px;
+border-radius: 3px;
+background-color: rgba(0, 235, 255, 0.18);
+}
+
+.next_post {
+text-align: right;
+padding: 5px;
+border-radius: 3px;
+background-color: rgba(255, 0, 224, 0.06);
+float: right;
+}
+
+.post_nav_module a, .post_meta em, .post_meta_bottom em {
+color: rgb(0, 0, 0) !important;
+}
+
+#intro_inner {
+padding: 17px 0;
+margin-bottom: -35px;
+background-color: white;
+border-right: 1px solid #cfcfcf;
+border-left: 1px solid #cfcfcf;
+width: 1040px;
+}
+
+#intro {
+background-image: none;
+background-color: transparent;
+background-repeat: repeat-x;
+background-attachment: scroll;
+background-position: left bottom;
+}
+
+#header+#intro .intro_title {
+padding-left: 25px;
+padding-right: 300px;
+}
+
+.widget {
+clear: both;
+margin-bottom: 0px;
+}
+
+.fancy_header span {
+color: #fff;
+font-size: 15px;
+letter-spacing: 2px;
+padding: 4px 40px;
+text-transform: uppercase;
+background-image: none!important;
+}
+
+#header+#intro .teaser {
+padding-left: 25px !important;
+}
+
+.fancy_header3 span {
+font-size: 15px;
+}
+
+.fancy_header3 {
+background: url(https://www.dddcommunity.org/wp-content/uploads/2012/10/square_bg_@2X.png) repeat 0 0;
+line-height: 20px;
+}
+
+#outro {
+box-shadow: -2px -2px 10px rgb(253, 216, 255);
+}
+
+.small_post_list .post_title {
+font-size: 16px;
+}
+</style>
+
+<script type="text/javascript">
+/* <![CDATA[ */
+	var imageResize = "timthumb",
+	    resizeDisabled = "",
+	    assetsUri = "https://www.dddcommunity.org/wp-content/themes/persuasion/images/assets",
+        imageNonce = "4ab72e672f",
+	    disableSlidemenu = "false",
+	    prettyphotoTheme = "pp_default",
+	    imagePadding = "12",
+	    responsiveSite = "false";
+	document.write('<style type="text/css">.noscript{visibility: hidden;}.ie .noscript{visibility: collapse;}.noscript_dn{display: none;}h1,h2,h3,#main h4,#intro h4,.logo a,#header+#intro .intro_title,#header+#intro .teaser,#slider_module+#intro h3,#outro,#outro a,.toggle a,.toggle_accordion a,#content .teaser{opacity: 0;-ms-filter:"progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";}</style>');
+/* ]]> */
+</script>
+<meta name='robots' content='max-image-preview:large' />
+	<style>img:is([sizes="auto" i], [sizes^="auto," i]) { contain-intrinsic-size: 3000px 1500px }</style>
+	<link rel="alternate" type="application/rss+xml" title="dddcommunity.org &raquo; Feed" href="https://www.dddcommunity.org/feed/" />
+<link rel="alternate" type="application/rss+xml" title="dddcommunity.org &raquo; Comments Feed" href="https://www.dddcommunity.org/comments/feed/" />
+<script type="text/javascript">
+/* <![CDATA[ */
+window._wpemojiSettings = {"baseUrl":"https:\/\/s.w.org\/images\/core\/emoji\/16.0.1\/72x72\/","ext":".png","svgUrl":"https:\/\/s.w.org\/images\/core\/emoji\/16.0.1\/svg\/","svgExt":".svg","source":{"concatemoji":"https:\/\/www.dddcommunity.org\/wp-includes\/js\/wp-emoji-release.min.js?ver=6.8.3"}};
+/*! This file is auto-generated */
+!function(s,n){var o,i,e;function c(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(o,JSON.stringify(t))}catch(e){}}function p(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data),a=(e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0),new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data));return t.every(function(e,t){return e===a[t]})}function u(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);for(var n=e.getImageData(16,16,1,1),a=0;a<n.data.length;a++)if(0!==n.data[a])return!1;return!0}function f(e,t,n,a){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!a(e,"\ud83e\udedf")}return!1}function g(e,t,n,a){var r="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):s.createElement("canvas"),o=r.getContext("2d",{willReadFrequently:!0}),i=(o.textBaseline="top",o.font="600 32px Arial",{});return e.forEach(function(e){i[e]=t(o,e,n,a)}),i}function t(e){var t=s.createElement("script");t.src=e,t.defer=!0,s.head.appendChild(t)}"undefined"!=typeof Promise&&(o="wpEmojiSettingsSupports",i=["flag","emoji"],n.supports={everything:!0,everythingExceptFlag:!0},e=new Promise(function(e){s.addEventListener("DOMContentLoaded",e,{once:!0})}),new Promise(function(t){var n=function(){try{var e=JSON.parse(sessionStorage.getItem(o));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+g.toString()+"("+[JSON.stringify(i),f.toString(),p.toString(),u.toString()].join(",")+"));",a=new Blob([e],{type:"text/javascript"}),r=new Worker(URL.createObjectURL(a),{name:"wpTestEmojiSupports"});return void(r.onmessage=function(e){c(n=e.data),r.terminate(),t(n)})}catch(e){}c(n=g(i,f,p,u))}t(n)}).then(function(e){for(var t in e)n.supports[t]=e[t],n.supports.everything=n.supports.everything&&n.supports[t],"flag"!==t&&(n.supports.everythingExceptFlag=n.supports.everythingExceptFlag&&n.supports[t]);n.supports.everythingExceptFlag=n.supports.everythingExceptFlag&&!n.supports.flag,n.DOMReady=!1,n.readyCallback=function(){n.DOMReady=!0}}).then(function(){return e}).then(function(){var e;n.supports.everything||(n.readyCallback(),(e=n.source||{}).concatemoji?t(e.concatemoji):e.wpemoji&&e.twemoji&&(t(e.twemoji),t(e.wpemoji)))}))}((window,document),window._wpemojiSettings);
+/* ]]> */
+</script>
+<link rel='stylesheet' id='mysite_prettyphoto-css' href='https://www.dddcommunity.org/wp-content/themes/persuasion/lib/scripts/prettyphoto/css/prettyPhoto.css?ver=2.5' type='text/css' media='screen' />
+<style id='wp-emoji-styles-inline-css' type='text/css'>
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+</style>
+<link rel='stylesheet' id='wp-block-library-css' href='https://www.dddcommunity.org/wp-includes/css/dist/block-library/style.min.css?ver=6.8.3' type='text/css' media='all' />
+<style id='classic-theme-styles-inline-css' type='text/css'>
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+</style>
+<style id='global-styles-inline-css' type='text/css'>
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgba(6,147,227,1) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgba(252,185,0,1) 0%,rgba(255,105,0,1) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgba(255,105,0,1) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgba(255, 255, 255, 1), 6px 6px rgba(0, 0, 0, 1);--wp--preset--shadow--crisp: 6px 6px 0px rgba(0, 0, 0, 1);}:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}
+:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}
+:root :where(.wp-block-pullquote){font-size: 1.5em;line-height: 1.6;}
+</style>
+<link rel='stylesheet' id='ubermenu-basic-css' href='https://www.dddcommunity.org/wp-content/plugins/ubermenu/styles/basic.css?ver=2.0.1.0' type='text/css' media='all' />
+<link rel='stylesheet' id='ubermenu-custom-css' href='https://www.dddcommunity.org/wp-content/plugins/ubermenu/styles/custom.css?ver=2.0.1.0' type='text/css' media='all' />
+<script type="text/javascript" src="https://www.dddcommunity.org/wp-includes/js/jquery/jquery.min.js?ver=3.7.1" id="jquery-core-js"></script>
+<script type="text/javascript" src="https://www.dddcommunity.org/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1" id="jquery-migrate-js"></script>
+<script type="text/javascript" src="https://www.dddcommunity.org/wp-content/themes/persuasion/lib/scripts/tabs.min.js?ver=2.5" id="mysite_jquery_tools_tabs-js"></script>
+<script type="text/javascript" src="https://www.dddcommunity.org/wp-content/themes/persuasion/lib/scripts/custom.js?ver=2.5" id="mysite_custom-js"></script>
+<script type="text/javascript" src="https://www.dddcommunity.org/wp-content/themes/persuasion/lib/scripts/cufon-yui.js?ver=2.5" id="mysite_cufon-js"></script>
+<script type="text/javascript" src="https://www.dddcommunity.org/wp-content/themes/persuasion/lib/scripts/fonts/quicksandbold.js?ver=2.5" id="mysite_quicksandbold-js"></script>
+<script type="text/javascript" src="https://www.dddcommunity.org/wp-content/themes/persuasion/lib/scripts/fonts/colaboratemedium.js?ver=2.5" id="mysite_colaboratemedium-js"></script>
+<script type="text/javascript" src="https://www.dddcommunity.org/wp-content/themes/persuasion/lib/scripts/fonts/colaboratethin.js?ver=2.5" id="mysite_colaboratethin-js"></script>
+<script type="text/javascript" src="https://www.dddcommunity.org/wp-content/themes/persuasion/lib/scripts/fonts/colaboratelight.js?ver=2.5" id="mysite_colaboratelight-js"></script>
+<link rel="https://api.w.org/" href="https://www.dddcommunity.org/wp-json/" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://www.dddcommunity.org/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 6.8.3" />
+
+<script type='text/javascript'>
+var g_hanaFlash = false;
+try {
+  var fo = new ActiveXObject('ShockwaveFlash.ShockwaveFlash');
+  if(fo) g_hanaFlash = true;
+}catch(e){
+  if(navigator.mimeTypes ['application/x-shockwave-flash'] != undefined) g_hanaFlash = true;
+}
+function hanaTrackEvents(arg1,arg2,arg3,arg4) { if ( typeof( pageTracker ) !=='undefined') { pageTracker._trackEvent(arg1, arg2, arg3, arg4);} else if ( typeof(_gaq) !=='undefined'){  _gaq.push(['_trackEvent', arg1, arg2, arg3, arg4]);}}
+function hana_check_mobile_device(){ if(navigator.userAgent.match(/iPhone/i) || navigator.userAgent.match(/iPod/i) || navigator.userAgent.match(/iPad/i)  || navigator.userAgent.match(/Android/i)) { return true; }else return false; }
+</script>
+<link type="text/css" rel="stylesheet" href="http://www.dddcommunity.org/wp-content/plugins/wp-activity/wp-activity.css" /><link rel="canonical" href="https://www.dddcommunity.org/" /><link rel="icon" href="https://www.dddcommunity.org/wp-content/uploads/2016/05/cropped-DDDCommunity_small-logo-32x32.png" sizes="32x32" />
+<link rel="icon" href="https://www.dddcommunity.org/wp-content/uploads/2016/05/cropped-DDDCommunity_small-logo-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://www.dddcommunity.org/wp-content/uploads/2016/05/cropped-DDDCommunity_small-logo-180x180.png" />
+<meta name="msapplication-TileImage" content="https://www.dddcommunity.org/wp-content/uploads/2016/05/cropped-DDDCommunity_small-logo-270x270.png" />
+</head>
+
+<body class="has_header_text is_home full_width has_outro no_footer">
+<div class="multibg"><div class="multibg"></div></div>
+<div id="body_inner">
+	
+<div id="header_extras"><div id="header_extras_inner"><div class="header_text"><table style="width: 480px;" border="0" cellspacing="2" cellpadding="0"> <tbody> <tr> <td valign="middle" width="220"><a class="fancy_link target_blank" style="color: #858585;" href="http://www.domainlanguage.com/" target="_blank">Sponsored by Domain Language, Inc.</a></td> <td valign="middle" width="220"> <div class="widget widget_search"><form id="searchform" role="search" action="https://www.dddcommunity.org/" method="get"> <div><label class="screen-reader-text" for="s">Search for:</label> <input id="s" type="text" placeholder="Search dddcommunity.org" name="s" value="" /> <input id="searchsubmit" type="submit" value="Search" /></div> </form></div></td> </tr> </tbody> </table></div></div><!-- #header_extras_inner --></div><!-- #header_extras --><div id="header">
+		<div id="header_inner">
+			
+		<div class="logo"><a rel="home" href="https://www.dddcommunity.org/" class="site_logo"><img src="https://www.dddcommunity.org/wp-content/uploads/2012/10/2DDDFINAL-Logo-Favicon.png" alt="dddcommunity.org"  /></a></div><!-- .logo --><div id="primary_menu"><div id="megaMenu" class="megaMenuContainer megaMenu-nojs megaFullWidth megaMenuHorizontal megaMenuOnHover wpmega-withjs wpmega-noconflict"><ul id="megaUber" class="megaMenu"><li id="menu-item-152" class="menu-item menu-item-type-post_type menu-item-object-page ss-nav-menu-item-0 ss-nav-menu-item-depth-0 ss-nav-menu-reg"><a href="https://www.dddcommunity.org/case-studies/"><span class="wpmega-link-title">Case Studies</span></a></li>
+<li id="menu-item-160" class="menu-item menu-item-type-post_type menu-item-object-page ss-nav-menu-item-1 ss-nav-menu-item-depth-0 ss-nav-menu-reg"><a href="https://www.dddcommunity.org/library/"><span class="wpmega-link-title">Library</span></a></li>
+<li id="menu-item-157" class="menu-item menu-item-type-post_type menu-item-object-page ss-nav-menu-item-2 ss-nav-menu-item-depth-0 ss-nav-menu-reg"><a href="https://www.dddcommunity.org/discussion/"><span class="wpmega-link-title">Discussion</span></a></li>
+<li id="menu-item-151" class="menu-item menu-item-type-post_type menu-item-object-page ss-nav-menu-item-3 ss-nav-menu-item-depth-0 ss-nav-menu-reg"><a href="https://www.dddcommunity.org/books/"><span class="wpmega-link-title">Books</span></a></li>
+<li id="menu-item-1094" class="menu-item menu-item-type-custom menu-item-object-custom ss-nav-menu-item-4 ss-nav-menu-item-depth-0 ss-nav-menu-reg"><a href="https://www.dddcommunity.org/examples2"><span class="wpmega-link-title">Examples</span></a></li>
+<li id="menu-item-195" class="menu-item menu-item-type-post_type menu-item-object-page ss-nav-menu-item-5 ss-nav-menu-item-depth-0 ss-nav-menu-reg"><a href="https://www.dddcommunity.org/about-ddd/"><span class="wpmega-link-title">About Us</span></a></li>
+</ul></div><div class="clearboth"></div></div><!-- #primary_menu --></div><!-- #header_inner -->
+	</div><!-- #header -->
+	
+<div id="content">
+		<div id="content_inner">
+			
+			<div id="main">
+				<div id="main_inner">
+					<div class="page"><p><!--{{{{{{{{   LEFT SIDEBAR   }}}}}}}}--></p>
+<div class="one_fourth"><!--Column Shortcode see: http://mysitemyway.com/docs/index.php/Column_Shortcodes--></p>
+<p><!--Left side bar--></p>
+<p><!--Colored Title Boxes--></p>
+<h4>Welcome to DDD</h4>
+<p><!--Subsection Header--></p>
+<hr />
+<p><!---
+
+
+<div style="width: 216px; height: 55px;"></div>
+
+
+<!--This div style acts as spacer at top of left column to make even with other two--></p>
+<div class="titled_box">
+<h6 class="titled_box_title" style="background-color:#27A9E1;border-color:#27A9E1;color:#000000;"><span>What is DDD?</span></h6>
+<div class="titled_box_content"><a href="https://www.dddcommunity.org/uncategorized/what_is_ddd/">What is Domain-Driven Design</a></div>
+</div>
+<p><!--Title Box Shortcode--></p>
+<div class="titled_box">
+<h6 class="titled_box_title" style="background-color:#8CC63E;border-color:#8CC63E;color:#000000;"><span>Learning DDD</span></h6>
+<div class="titled_box_content"><a href="https://www.dddcommunity.org/learning/">Materials to help you learn Domain Driven Design</a>.</div>
+</div>
+<p><!--Title Box Shortcode--></p>
+<div class="titled_box">
+<h6 class="titled_box_title" style="background-color:#FAA72B;border-color:#FAA72B;color:#000000;"><span>Strategic Design</span></h6>
+<div class="titled_box_content"><a href="https://www.dddcommunity.org/strategic-design/">Presentations and articles on Strategic Design, the subject of Part IV of the book Domain-Driven Design by Eric Evans</a></div>
+</div>
+<p><!--Title Box Shortcode--></p>
+<div class="titled_box">
+<h6 class="titled_box_title" style="background-color:#CDA4E0;border-color:#CDA4E0;color:#000000;"><span>Frameworks &#038; Architecture</span></h6>
+<div class="titled_box_content"><span style="color: #0000ee;"><a href="https://www.dddcommunity.org/library/frameworks-architecture/">Content related to Frameworks &#038; Architecture.</a> </div>
+</div>
+<p><!--Title Box Shortcode--></span></p>
+<div class="titled_box">
+<h6 class="titled_box_title" style="background-color:#e0e0e0;border-color:#e0e0e0;color:#000000;"><span>Even Sourcing &#038; CQRS</span></h6>
+<div class="titled_box_content"><a href="https://www.dddcommunity.org/cqrs/">CQRS &#038; Event Sourcing are two closely related architectural approaches to DDD and they are the hottest topics in DDD of the last couple of years</a>.</div>
+</div>
+<p><!--Title Box Shortcode--></p>
+<div class="titled_box">
+<h6 class="titled_box_title" style="background-color:#27A9E1;border-color:#27A9E1;color:#000000;"><span>Resources</span></h6>
+<div class="titled_box_content"><a href="https://www.dddcommunity.org/library/resources/">Domain Driven Design Resources.</a></div>
+</div>
+<p><!--Title Box Shortcode--></p>
+<div class="titled_box">
+<h6 class="titled_box_title" style="background-color:#8CC63E;border-color:#8CC63E;color:#000000;"><span>Local Meetups</span></h6>
+<div class="titled_box_content">
+<a href="https://www.meetup.com/dddnyc/">DDD-NYC</a><br />
+<a href="http://www.meetup.com/ddd-denver">Denver Meetup</a><br />
+<a href="https://www.meetup.com/dddbelgium/">Belgian DDD Community</a><br />
+<a href="http://www.meetup.com/DDD-KRK/">Kraków Meetup</a>
+</div>
+</div>
+<p><!--Title Box Shortcode--></p>
+<p><!--End Colored Title Boxes--></p>
+<div class="divider"></div>
+<p><!-- Widget Shortcode --><div id="tag_cloud-2" class="widget widget_tag_cloud widget-shortcode area-wp_inactive_widgets "><h2 class="widgettitle">DDD Tag Cloud</h2><div class="tagcloud"><a href="https://www.dddcommunity.org/tag/aggregates/" class="tag-cloud-link tag-link-41 tag-link-position-1" style="font-size: 8pt;" aria-label="Aggregates (1 item)">Aggregates</a>
+<a href="https://www.dddcommunity.org/tag/application-security/" class="tag-cloud-link tag-link-49 tag-link-position-2" style="font-size: 8pt;" aria-label="Application Security (1 item)">Application Security</a>
+<a href="https://www.dddcommunity.org/tag/bdd/" class="tag-cloud-link tag-link-22 tag-link-position-3" style="font-size: 16.4pt;" aria-label="BDD (2 items)">BDD</a>
+<a href="https://www.dddcommunity.org/tag/book/" class="tag-cloud-link tag-link-53 tag-link-position-4" style="font-size: 8pt;" aria-label="Book (1 item)">Book</a>
+<a href="https://www.dddcommunity.org/tag/dan-bergh-johnsson/" class="tag-cloud-link tag-link-50 tag-link-position-5" style="font-size: 8pt;" aria-label="Dan Bergh Johnsson (1 item)">Dan Bergh Johnsson</a>
+<a href="https://www.dddcommunity.org/tag/dan-north/" class="tag-cloud-link tag-link-35 tag-link-position-6" style="font-size: 8pt;" aria-label="Dan North (1 item)">Dan North</a>
+<a href="https://www.dddcommunity.org/tag/ddd/" class="tag-cloud-link tag-link-31 tag-link-position-7" style="font-size: 8pt;" aria-label="DDD (1 item)">DDD</a>
+<a href="https://www.dddcommunity.org/tag/definitions/" class="tag-cloud-link tag-link-37 tag-link-position-8" style="font-size: 8pt;" aria-label="Definitions (1 item)">Definitions</a>
+<a href="https://www.dddcommunity.org/tag/dsl/" class="tag-cloud-link tag-link-42 tag-link-position-9" style="font-size: 8pt;" aria-label="DSL (1 item)">DSL</a>
+<a href="https://www.dddcommunity.org/tag/dsm/" class="tag-cloud-link tag-link-44 tag-link-position-10" style="font-size: 8pt;" aria-label="DSM (1 item)">DSM</a>
+<a href="https://www.dddcommunity.org/tag/eric-evans/" class="tag-cloud-link tag-link-30 tag-link-position-11" style="font-size: 16.4pt;" aria-label="Eric Evans (2 items)">Eric Evans</a>
+<a href="https://www.dddcommunity.org/tag/jim-webber/" class="tag-cloud-link tag-link-34 tag-link-position-12" style="font-size: 8pt;" aria-label="Jim Webber (1 item)">Jim Webber</a>
+<a href="https://www.dddcommunity.org/tag/marcus-volter/" class="tag-cloud-link tag-link-43 tag-link-position-13" style="font-size: 8pt;" aria-label="Marcus Völter (1 item)">Marcus Völter</a>
+<a href="https://www.dddcommunity.org/tag/oopsla/" class="tag-cloud-link tag-link-39 tag-link-position-14" style="font-size: 22pt;" aria-label="OOPSLA (3 items)">OOPSLA</a>
+<a href="https://www.dddcommunity.org/tag/responsibility-driven-design/" class="tag-cloud-link tag-link-46 tag-link-position-15" style="font-size: 8pt;" aria-label="Responsibility-Driven Design (1 item)">Responsibility-Driven Design</a>
+<a href="https://www.dddcommunity.org/tag/rest/" class="tag-cloud-link tag-link-33 tag-link-position-16" style="font-size: 16.4pt;" aria-label="REST (2 items)">REST</a>
+<a href="https://www.dddcommunity.org/tag/sample-app/" class="tag-cloud-link tag-link-51 tag-link-position-17" style="font-size: 8pt;" aria-label="Sample App (1 item)">Sample App</a>
+<a href="https://www.dddcommunity.org/tag/security/" class="tag-cloud-link tag-link-48 tag-link-position-18" style="font-size: 8pt;" aria-label="Security (1 item)">Security</a>
+<a href="https://www.dddcommunity.org/tag/soa/" class="tag-cloud-link tag-link-21 tag-link-position-19" style="font-size: 16.4pt;" aria-label="SOA (2 items)">SOA</a>
+<a href="https://www.dddcommunity.org/tag/value-objects/" class="tag-cloud-link tag-link-38 tag-link-position-20" style="font-size: 8pt;" aria-label="Value Objects (1 item)">Value Objects</a>
+<a href="https://www.dddcommunity.org/tag/vaughn-vernon/" class="tag-cloud-link tag-link-32 tag-link-position-21" style="font-size: 16.4pt;" aria-label="Vaughn Vernon (2 items)">Vaughn Vernon</a>
+<a href="https://www.dddcommunity.org/tag/wirfs-brock/" class="tag-cloud-link tag-link-45 tag-link-position-22" style="font-size: 8pt;" aria-label="Wirfs-Brock (1 item)">Wirfs-Brock</a></div>
+</div><!-- /Widget Shortcode --> <!--Tag Cloud Widget Shortcode--></p>
+<p><!--END Left side bar--></p>
+</div>
+<p><!--{{{{{{{{   MIDDLE/MAIN CONTENT   }}}}}}}}--></p>
+<p><!--Middle/Maine Content--></p>
+<div class="one_half">
+<div>
+<h4>DDD Articles</h4>
+<p><!--Subsection Header--></p>
+<hr />
+<ul class="post_list medium_post_list">
+<li class="post_list_module post-1313 post type-post status-publish format-standard hentry category-net category-featured">
+<h2 class="post_title"><a href="https://www.dddcommunity.org/lerman_2013" title="Coding for Domain-Driven Design: Tips for Data-Focused Devs" rel="bookmark">Coding for Domain-Driven Design: Tips for Data-Focused Devs</a></h2>
+<div class="post_list_content">
+<p class="post_meta"><span class="meta_date"><em>Posted on: </em><a href="https://www.dddcommunity.org/2014/02/" title="Sunday, February 2nd, 2014, 9:35 pm">02-2-2014</a></span> </p>
+<div class="post_excerpt">
+<p>Domain Driven Design can help handle complex behaviors when building software. But for data-driven devs, the change in perspective isn’t always easy. In this 3-part series published in MSDN Magazine, Julie Lerman shares some pointers that helped her get comfortable with DDD. Read article</p>
+<p><a class="post_more_link" href="https://www.dddcommunity.org/lerman_2013">Read More →</a></div>
+</div>
+</li>
+</ul>
+<p><!--Blog Shortcode see: http://mysitemyway.com/docs/index.php/Blog_Shortcode--></p>
+<hr />
+<p>                                                            <!--{{{{{{{{   BJ - CHANGED PAGINATION TO TRUE   }}}}}}}}--></p>
+<ul class="post_list small_post_list">
+<li class="post_list_module post-1278 post type-post status-publish format-standard hentry category-net category-ddd-contributors category-featured category-video">
+<p class="post_title"><a href="https://www.dddcommunity.org/ddd-contributors/julie-lerman-entity-framework-in-core-business-applications-and-domain-driven-design-approaches/" title="Julie Lerman: Entity Framework in Core Business Applications and Domain-Driven Design Approaches" rel="bookmark">Julie Lerman: Entity Framework in Core Business Applications and Domain-Driven Design Approaches</a></p>
+<div class="post_list_content">
+<p class="post_meta"><span class="meta_date"><em>Posted on: </em><a href="https://www.dddcommunity.org/2014/02/" title="Sunday, February 2nd, 2014, 4:50 pm">02-2-2014</a></span> </p>
+<div class="post_excerpt">
+<p>From MSDN Channel 9 Julie Lerman Demo-ware is great for getting your head around a new topic but we’ve been &#8230;</p>
+<p><a class="post_more_link" href="https://www.dddcommunity.org/ddd-contributors/julie-lerman-entity-framework-in-core-business-applications-and-domain-driven-design-approaches/">Read More →</a></div>
+</div>
+</li>
+<li class="post_list_module post-1298 post type-post status-publish format-standard hentry category-net category-featured category-video">
+<p class="post_title"><a href="https://www.dddcommunity.org/video/interview-with-jimmy-nielsen-net-and-domain-driven-design/" title="Interview with Jimmy Nielsen: .NET and Domain-Driven Design" rel="bookmark">Interview with Jimmy Nielsen: .NET and Domain-Driven Design</a></p>
+<div class="post_list_content">
+<p class="post_meta"><span class="meta_date"><em>Posted on: </em><a href="https://www.dddcommunity.org/2014/02/" title="Sunday, February 2nd, 2014, 4:49 pm">02-2-2014</a></span> </p>
+<div class="post_excerpt">
+<p>From MSDN Channel 9 Jimmy Nielsen Robert Green of MSDN Chammel 9 sits down with Jimmy Nillsson to discuss Domain &#8230;</p>
+<p><a class="post_more_link" href="https://www.dddcommunity.org/video/interview-with-jimmy-nielsen-net-and-domain-driven-design/">Read More →</a></div>
+</div>
+</li>
+<li class="post_list_module post-1289 post type-post status-publish format-standard hentry category-net category-featured category-video">
+<p class="post_title"><a href="https://www.dddcommunity.org/video/per-rovegard-real-experiences-and-architectural-domain-driven-design-patterns-applied-on-microsoft-net-development/" title="Per Rovegård: Real Experiences and Architectural Domain-Driven Design Patterns Applied on Microsoft .NET Development" rel="bookmark">Per Rovegård: Real Experiences and Architectural Domain-Driven Design Patterns Applied on Microsoft .NET Development</a></p>
+<div class="post_list_content">
+<p class="post_meta"><span class="meta_date"><em>Posted on: </em><a href="https://www.dddcommunity.org/2014/02/" title="Sunday, February 2nd, 2014, 4:48 pm">02-2-2014</a></span> </p>
+<div class="post_excerpt">
+<p>From MSDN Channel 9 Per Rovegård In this session, we share experiences from applying Domain-Driven Design in .NET enterprise applications &#8230;</p>
+<p><a class="post_more_link" href="https://www.dddcommunity.org/video/per-rovegard-real-experiences-and-architectural-domain-driven-design-patterns-applied-on-microsoft-net-development/">Read More →</a></div>
+</div>
+</li>
+<li class="post_list_module post-1291 post type-post status-publish format-standard hentry category-net category-featured category-video">
+<p class="post_title"><a href="https://www.dddcommunity.org/video/jimmy-nilsson-developing-core-business-applications-with-domain-driven-design-ddd-and-microsoft-net/" title="Jimmy Nilsson: Developing Core Business Applications with Domain-Driven Design (DDD) and Microsoft .NET" rel="bookmark">Jimmy Nilsson: Developing Core Business Applications with Domain-Driven Design (DDD) and Microsoft .NET</a></p>
+<div class="post_list_content">
+<p class="post_meta"><span class="meta_date"><em>Posted on: </em><a href="https://www.dddcommunity.org/2014/02/" title="Sunday, February 2nd, 2014, 4:45 pm">02-2-2014</a></span> </p>
+<div class="post_excerpt">
+<p>From MSDN Channel 9 Jimmy Nielsen Domain-driven design (DDD) has proven to be an invaluable tool when developing applications in &#8230;</p>
+<p><a class="post_more_link" href="https://www.dddcommunity.org/video/jimmy-nilsson-developing-core-business-applications-with-domain-driven-design-ddd-and-microsoft-net/">Read More →</a></div>
+</div>
+</li>
+</ul>
+<div class="wp-pagenavi">
+<span class="pagenavi-pages">Page 1 of 3</span><span class="current">1</span><a href="https://www.dddcommunity.org/page/2/" class="pagenavi-page" title="2">2</a><a href="https://www.dddcommunity.org/page/3/" class="pagenavi-page" title="3">3</a><a href="https://www.dddcommunity.org/page/2/" >&raquo;</a></div>
+<p><!--Blog Shortcode see: http://mysitemyway.com/docs/index.php/Blog_Shortcode--></p>
+</div>
+<p><!--End Middle/Maine Content--></p>
+</div>
+<p><!--{{{{{{{{   RIGHT SIDEBAR   }}}}}}}}--></p>
+<p><!--Right Sidbar Content--></p>
+<div class="one_fourth last">
+<div style="width: 216px;">
+<h4>News</h4>
+<p><!--Subsection Header--></p>
+<hr />
+<p><a class="twitter-timeline" href="https://twitter.com/DDDesignNews" data-widget-id="305334852734033923">Tweets by @DDDesignNews</a></p>
+<p><script type="text/javascript">// <!&#091;CDATA&#091;
+!function(d,s,id){var js,fjs=d.getElementsByTagName(s)&#091;0&#093;;if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src="//platform.twitter.com/widgets.js";fjs.parentNode.insertBefore(js,fjs);}}(document,"script","twitter-wjs");
+// &#093;&#093;></script><!--Twiter News Widget: To configure see: https://twitter.com/settings/widgets/305334852734033923/edit?notice=WIDGET_UPDATED --></p>
+<h4>Share</h4>
+<p><!--Subsection Header--></p>
+<hr />
+<p><!--Social share section configured using a table and a combination of shortcods and the twitter button editor found here: https://twitter.com/about/resources/buttons#tweet ; To configure the short codes see: http://mysitemyway.com/docs/index.php/Social_Media_Shortcodes --></p>
+<div style="width: 216px;">
+<table border="0" cellspacing="3" cellpadding="0">
+<tbody>
+<tr>
+<td>
+<div class = "mysite_sociable"><a href="http://twitter.com/share" class="twitter-share-button"   data-text='#dddesign'  data-count="horizontal" data-via="DDDesignNews">Tweet</a><script type="text/javascript" src="http://platform.twitter.com/widgets.js"></script></div>
+</td>
+<td>
+<div class = "mysite_sociable">
+<div id="fb-root"></div>
+<p><script>(function(d, s, id) {var js, fjs = d.getElementsByTagName(s)[0];if (d.getElementById(id)) return;js = d.createElement(s); js.id = id;js.src = "//connect.facebook.net/en_US/all.js#xfbml=1";fjs.parentNode.insertBefore(js, fjs);}(document, "script", "facebook-jssdk"));</script></p>
+<div class = "fb-like" data-href = "https://www.dddcommunity.org/dan_bergh_johnsson_daniel_gackle_2013" data-layout = "button_count"data-width = "90"data-font = "lucida grande"data-colorscheme = "light"data-action = "like"></div>
+</div>
+</td>
+</tr>
+<tr>
+<td>
+<div class = "mysite_sociable"><script type="text/javascript" src="https://apis.google.com/js/plusone.js"></script><g:plusone size='medium'></g:plusone></div>
+</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><!--End Social share--></p>
+<div style="width: 216px;">
+<h4>#dddesign Buzz</h4>
+<p><!--Subsection Header--></p>
+<hr />
+<p><a class="twitter-timeline" href="https://twitter.com/search?q=%23dddesign" data-widget-id="305909063852621824">Tweets about &#8220;#dddesign&#8221;</a><br />
+<script type="text/javascript">// <!&#091;CDATA&#091;
+!function(d,s,id){var js,fjs=d.getElementsByTagName(s)&#091;0&#093;;if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src="//platform.twitter.com/widgets.js";fjs.parentNode.insertBefore(js,fjs);}}(document,"script","twitter-wjs");
+// &#093;&#093;></script></p>
+<p><!--NOTE: WIDTH attribute ("width:216px") used to better control the right side bar.--></p>
+<h4>Sponsored by Domain Language</h4>
+<p><!--Subsection Header--></p>
+<hr />
+<p><img decoding="async" title="DDD IMMERSION (4-DAYS)" alt="DDD IMMERSION (4-DAYS)" src="http://www.domainlanguage.com/_library/images_people_working/classroom_view.jpg" width="202" height="78" /></p>
+<p>DDD Training from the source. Registrations open for DDD training in New York, Denver, London, and Stockholm.” <a title="Click to learn more" href="http://www.domainlanguage.com/training/" target="_blank">To learn more follow this link</a>.</p>
+</div>
+<p><!--End Right Sidbar Content--></p>
+</div>
+<div class="clearboth"></div>
+<p><!--{{{{{{{{{{{{{{{{   END THREE COLUMN TOP   }}}}}}}}}}}}}}}}--></p>
+</div>
+<p> </p>
+</div>
+
+
+		<div class="clearboth"></div>
+	</div><!-- #main_inner -->
+</div><!-- #main -->
+
+
+<div class="clearboth"></div>
+
+	</div><!-- #content_inner -->
+</div><!-- #content -->
+
+<div id="outro"><div id="outro_inner"><p><a href="https://www.dddcommunity.org/"><img class="alignleft size-full wp-image-1069" alt="Small_DDDFINAL-Logo-Grayscale" src="/wp-content/uploads/2016/05/DDDCommunity_small-logo.png" width="160" height="45" /></a> Domain-Driven Design Community</p><div class="clearboth"></div></div><!-- #outro_inner --></div><!-- #outro --><div id="footer">
+	<div class="multibg">
+		<div class="multibg"></div>
+	</div>
+	<div id="footer_inner">
+		<div class="one_half"></div><div class="one_half last"></div><div class="clearboth"></div></div><!-- #footer_inner -->
+	</div><!-- #footer -->
+
+<div id="sub_footer"><div id="sub_footer_inner"><div class="copyright_text">Copyright ©2016-2018 Domain Language, Inc. and contributors | domaindrivendesign.org &copy; <a href="http://www.Sqirly.com">Powered by _Sqirly</a> | <a href="/privacy-policy/">Privacy Policy</a></div></div><!-- #sub_footer_inner --></div><!-- #sub_footer --></div><!-- #body_inner -->
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"\/*"},{"not":{"href_matches":["\/wp-*.php","\/wp-admin\/*","\/wp-content\/uploads\/*","\/wp-content\/*","\/wp-content\/plugins\/*","\/wp-content\/themes\/persuasion\/*","\/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script type="text/javascript" src="https://www.dddcommunity.org/wp-content/plugins/ubermenu/js/hoverIntent.js?ver=6.8.3" id="hoverintent-js"></script>
+<script type="text/javascript" id="ubermenu-js-extra">
+/* <![CDATA[ */
+var uberMenuSettings = {"speed":"300","trigger":"hoverIntent","orientation":"horizontal","transition":"slide","hoverInterval":"20","hoverTimeout":"400","removeConflicts":"on","autoAlign":"off","noconflict":"off","fullWidthSubs":"off","androidClick":"off","loadGoogleMaps":"off"};
+/* ]]> */
+</script>
+<script type="text/javascript" src="https://www.dddcommunity.org/wp-content/plugins/ubermenu/js/ubermenu.dev.js?ver=6.8.3" id="ubermenu-js"></script>
+<script type="text/javascript" src="https://www.dddcommunity.org/wp-content/themes/persuasion/lib/scripts/prettyphoto/js/jquery.prettyPhoto.js?ver=2.5" id="mysite_prettyphoto-js"></script>
+<script type="text/javascript">/* <![CDATA[ */var ua = jQuery.browser;if( (!ua.msie) || (ua.version.substring(0,1) != '6' && ua.msie) ){Cufon.now();Cufon.replace('h1', { fontFamily: 'quicksandbold' });Cufon.replace('h2', { fontFamily: 'quicksandbold' });Cufon.replace('h3', { fontFamily: 'quicksandbold' });Cufon.replace('#main h4,#intro h4', { fontFamily: 'colaboratemedium' });Cufon.replace('.logo a', { fontFamily: 'colaboratethin' });Cufon.replace('#header+#intro .intro_title', { fontFamily: 'colaboratelight' });Cufon.replace('#header+#intro .teaser', { fontFamily: 'colaboratelight' });Cufon.replace('#slider_module+#intro h3', { fontFamily: 'colaboratelight' });Cufon.replace('#outro,#outro a', { fontFamily: 'colaboratelight' });Cufon.replace('.toggle a,.toggle_accordion a', { fontFamily: 'colaboratelight' });Cufon.replace('#content .teaser', { fontFamily: 'colaboratelight' });if ( ua.msie && ua.version.substring(0,1) == '8' ){jQuery('h1,h2,h3,#main h4,#intro h4,.logo a,#header+#intro .intro_title,#header+#intro .teaser,#slider_module+#intro h3,#outro,#outro a,.toggle a,.toggle_accordion a,#content .teaser').css('-ms-filter', '').css('filter', '');}else if( ua.msie && ua.version.substring(0,1) >= '9' || ua.msie && ua.version.substring(0,2) >= '10' ){jQuery('h1,h2,h3,#main h4,#intro h4,.logo a,#header+#intro .intro_title,#header+#intro .teaser,#slider_module+#intro h3,#outro,#outro a,.toggle a,.toggle_accordion a,#content .teaser').css('opacity', '1');}else if(!ua.msie){jQuery('h1,h2,h3,#main h4,#intro h4,.logo a,#header+#intro .intro_title,#header+#intro .teaser,#slider_module+#intro h3,#outro,#outro a,.toggle a,.toggle_accordion a,#content .teaser').css('opacity', '1');}} /* ]]> */</script><script type="text/javascript">/* <![CDATA[ */jQuery( '#main_inner' ).preloader({ imgSelector: '.blog_index_image_load span img', imgAppend: '.blog_index_image_load' });jQuery( '.one_column_portfolio' ).preloader({ imgSelector: '.portfolio_img_load span img', imgAppend: '.portfolio_img_load' });jQuery( '.two_column_portfolio' ).preloader({ imgSelector: '.portfolio_img_load span img', imgAppend: '.portfolio_img_load' });jQuery( '.three_column_portfolio' ).preloader({ imgSelector: '.portfolio_img_load span img', imgAppend: '.portfolio_img_load' });jQuery( '.four_column_portfolio' ).preloader({ imgSelector: '.portfolio_img_load span img', imgAppend: '.portfolio_img_load' });jQuery( '.portfolio_gallery.large_post_list' ).preloader({ imgSelector: '.portfolio_img_load span img', imgAppend: '.portfolio_img_load' });jQuery( '.portfolio_gallery.medium_post_list' ).preloader({ imgSelector: '.portfolio_img_load span img', imgAppend: '.portfolio_img_load' });jQuery( '.portfolio_gallery.small_post_list' ).preloader({ imgSelector: '.portfolio_img_load span img', imgAppend: '.portfolio_img_load' });jQuery( '#main_inner' ).preloader({ imgSelector: '.portfolio_full_image span img', imgAppend: '.portfolio_full_image' });jQuery( '#main_inner' ).preloader({ imgSelector: '.blog_sc_image_load span img', imgAppend: '.blog_sc_image_load' });jQuery( '#main_inner, #sidebar_inner' ).preloader({ imgSelector: '.fancy_image_load span img', imgAppend: '.fancy_image_load', oneachload: function(image){var imageCaption = jQuery(image).parent().parent().next();if(imageCaption.length>0){imageCaption.remove();jQuery(image).parent().addClass('has_caption_frame');jQuery(image).parent().append(imageCaption);jQuery(image).next().css('display','block');}}});jQuery( '#intro_inner' ).preloader({ imgSelector: '.fancy_image_load span img', imgAppend: '.fancy_image_load', oneachload: function(image){var imageCaption = jQuery(image).parent().parent().next();if(imageCaption.length>0){imageCaption.remove();jQuery(image).parent().addClass('has_caption_frame');jQuery(image).parent().append(imageCaption);jQuery(image).next().css('display','block');}}});function mysite_jcarousel_setup(c) {c.clip.parent().parent().parent().parent().parent().removeClass('noscript');var jcarousel_img_load = c.clip.children().children().find('.post_grid_image .portfolio_img_load');if( jcarousel_img_load.length>1 ) {jcarousel_img_load.each(function(i) {var filename = jQuery(this).attr('href'),videos=['swf','youtube','vimeo','mov'];for(var v in videos){if(filename.match(videos[v])){jQuery(this).css('backgroundImage','url(' +assetsUri+ '/play.png)');}else{jQuery(this).css('backgroundImage','url(' +assetsUri+ '/zoom.png)');}}});}}/* ]]> */</script>
+</body>
+</html>

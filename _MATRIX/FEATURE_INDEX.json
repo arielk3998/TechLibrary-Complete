@@ -1,0 +1,211 @@
+{
+  "meta": {
+    "version": "0.1.0",
+    "generated": "2025-11-26T00:00:00Z",
+    "description": "Machine-readable feature matrix for every software capability"
+  },
+  "domains": [
+    {
+      "id": "D001",
+      "name": "Data Processing",
+      "capabilities": [
+        {
+          "id": "D001-C001",
+          "name": "File System Operations",
+          "functions": [
+            {
+              "name": "recursive_directory_traversal",
+              "summary": "Enumerate all files/folders under arbitrary root",
+              "languages": {
+                "python": "pathlib.Path.rglob",
+                "javascript": "fs.promises.readdir + recursion",
+                "cpp": "std::filesystem::recursive_directory_iterator",
+                "rust": "walkdir::WalkDir"
+              },
+              "resources": [
+                "02_Algorithms/DataStructures/traversal.md",
+                "01_Languages/Python/OfficialDocs/pathlib.md"
+              ],
+              "tags": ["files", "search", "traverse", "recursive"],
+              "complexity": "O(n)"
+            },
+            {
+              "name": "safe_file_delete",
+              "summary": "Move files to recycling mechanism to allow undo",
+              "languages": {
+                "python": "send2trash.send2trash",
+                "javascript": "trash package",
+                "cpp": "SHFileOperation / gio",
+                "rust": "trash::delete"
+              },
+              "resources": [
+                "04_Standards/DataValidation/safe_ops.md"
+              ],
+              "tags": ["delete", "safety", "undo"],
+              "complexity": "O(1)"
+            }
+          ]
+        },
+        {
+          "id": "D001-C002",
+          "name": "Image Processing",
+          "functions": [
+            {
+              "name": "pixel_by_pixel_compare",
+              "summary": "Exact comparison of two images",
+              "languages": {
+                "python": "numpy.array_equal",
+                "javascript": "pixelmatch",
+                "cpp": "OpenCV cv::countNonZero",
+                "rust": "image crate pixel iteration"
+              },
+              "resources": [
+                "02_Algorithms/ImageProcessing/pixel_compare.md",
+                "10_AI_ML/ComputerVision/basics.md"
+              ],
+              "tags": ["image", "comparison", "duplicate"]
+            },
+            {
+              "name": "perceptual_hash_compare",
+              "summary": "Compare perceptually similar images",
+              "languages": {
+                "python": "imagehash.phash",
+                "javascript": "imghash",
+                "cpp": "pHash",
+                "rust": "img_hash"
+              },
+              "resources": [
+                "02_Algorithms/ImageProcessing/perceptual_hash.md"
+              ],
+              "tags": ["image", "phash", "duplicate", "fuzzy"],
+              "notes": "Use Hamming distance threshold <= 5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D002",
+      "name": "Web Development",
+      "capabilities": [
+        {
+          "id": "D002-C001",
+          "name": "Frontend UI",
+          "functions": [
+            {
+              "name": "component_architecture",
+              "summary": "Build reactive component hierarchies",
+              "languages": {
+                "javascript": "React/Vue/Svelte",
+                "typescript": "React + TSX",
+                "rust": "Leptos/Yew"
+              },
+              "resources": [
+                "03_Architecture/DesignPatterns/component.md",
+                "01_Languages/JavaScript/Frameworks/react.md"
+              ],
+              "tags": ["ui", "components", "state"],
+              "golden_rules": [
+                "Props down, events up",
+                "Co-locate state"
+              ]
+            },
+            {
+              "name": "accessibility_a11y",
+              "summary": "Meet WCAG 2.2 AA",
+              "languages": {
+                "javascript": "ARIA attributes",
+                "css": "prefers-reduced-motion",
+                "python": "Django templates with a11y"
+              },
+              "resources": [
+                "04_Standards/Accessibility/wcag.md",
+                "04_Standards/Accessibility/checklist.md"
+              ],
+              "tags": ["a11y", "wcag", "inclusive"],
+              "metrics": ["contrast >= 4.5:1", "keyboard coverage"]
+            }
+          ]
+        },
+        {
+          "id": "D002-C002",
+          "name": "Backend API",
+          "functions": [
+            {
+              "name": "rest_api",
+              "summary": "Design resource-oriented HTTP endpoints",
+              "languages": {
+                "python": "FastAPI",
+                "javascript": "Express/Fastify",
+                "rust": "Axum"
+              },
+              "resources": [
+                "03_Architecture/APIDesign/rest.md",
+                "08_DevOps/CICD/api_pipeline.md"
+              ],
+              "tags": ["rest", "http", "api"],
+              "golden_rules": [
+                "Use plural nouns",
+                "Return RFC 7807 problem details"
+              ]
+            },
+            {
+              "name": "graphql_api",
+              "summary": "Schema-first query interface",
+              "languages": {
+                "python": "Strawberry",
+                "javascript": "Apollo Server",
+                "rust": "async-graphql"
+              },
+              "resources": [
+                "03_Architecture/APIDesign/graphql.md"
+              ],
+              "tags": ["graphql", "api"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D003",
+      "name": "AI & ML",
+      "capabilities": [
+        {
+          "id": "D003-C001",
+          "name": "LLM Integration",
+          "functions": [
+            {
+              "name": "openai_chat_completion",
+              "summary": "Call GPT models via OpenAI API",
+              "languages": {
+                "python": "openai.ChatCompletion.create",
+                "javascript": "openai.chat.completions.create",
+                "rust": "async-openai"
+              },
+              "resources": [
+                "10_AI_ML/LLMIntegration/openai.md",
+                "23_AI_Assistance/PromptPatterns/system_prompts.md"
+              ],
+              "tags": ["llm", "openai", "chatgpt"],
+              "validation": "Use unit tests + static analysis on outputs"
+            },
+            {
+              "name": "local_llm_ollama",
+              "summary": "Run local models via Ollama server",
+              "languages": {
+                "python": "requests.post to http://localhost:11434",
+                "javascript": "fetch from local endpoint",
+                "rust": "ureq::post"
+              },
+              "resources": [
+                "10_AI_ML/LLMIntegration/local_llm.md"
+              ],
+              "tags": ["llm", "local", "offline"],
+              "notes": "Model cards stored in 10_AI_ML/LLMIntegration/models/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

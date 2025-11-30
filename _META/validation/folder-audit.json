@@ -1,0 +1,163 @@
+[
+  {
+    "Folder": "01_Languages",
+    "Exists": true,
+    "FileCount": 16,
+    "Present": "Java, CSharp, TypeScript, Bash",
+    "Missing": ""
+  },
+  {
+    "Folder": "02_Algorithms",
+    "Exists": true,
+    "FileCount": 32,
+    "Present": "DynamicProgramming",
+    "Missing": "CLRS, CP-Algorithms, KACTL, Graphs"
+  },
+  {
+    "Folder": "03_OperatingSystems",
+    "Exists": true,
+    "FileCount": 5,
+    "Present": "OSTEP, LinuxKernel, Windows",
+    "Missing": ""
+  },
+  {
+    "Folder": "04_Standards",
+    "Exists": true,
+    "FileCount": 15,
+    "Present": "OAuth2, OIDC, DNS, HTTP2, TLS",
+    "Missing": ""
+  },
+  {
+    "Folder": "05_Tools",
+    "Exists": true,
+    "FileCount": 11,
+    "Present": "Git, Make, CMake, Docker, Compose",
+    "Missing": ""
+  },
+  {
+    "Folder": "06_SystemDesign",
+    "Exists": true,
+    "FileCount": 7,
+    "Present": "PACELC, SLOs, Latency, Patterns",
+    "Missing": "CAP, Architecture, Concurrency, Documentation"
+  },
+  {
+    "Folder": "07_Databases",
+    "Exists": true,
+    "FileCount": 19,
+    "Present": "PostgreSQL, SQLite",
+    "Missing": "MySQL, Cassandra, Redis"
+  },
+  {
+    "Folder": "08_DevOps",
+    "Exists": true,
+    "FileCount": 44,
+    "Present": "Terraform",
+    "Missing": "Kustomize, Argo, Istio, PromQL"
+  },
+  {
+    "Folder": "09_Security",
+    "Exists": true,
+    "FileCount": 10,
+    "Present": "NIST, MITRE",
+    "Missing": "CIS, KubernetesHardening, OWASP ASVS, OWASP Top Ten"
+  },
+  {
+    "Folder": "10_AI-ML",
+    "Exists": true,
+    "FileCount": 26,
+    "Present": "OpenCV, FAISS, Annoy",
+    "Missing": "scikit-image, pHash"
+  },
+  {
+    "Folder": "11_Desktop",
+    "Exists": true,
+    "FileCount": 25,
+    "Present": "macOS, Electron, Tauri",
+    "Missing": "Windows"
+  },
+  {
+    "Folder": "12_Networking",
+    "Exists": true,
+    "FileCount": 10,
+    "Present": "TCP, QUIC, HTTP3, BPF, XDP",
+    "Missing": ""
+  },
+  {
+    "Folder": "13_Cloud",
+    "Exists": true,
+    "FileCount": 7,
+    "Present": "",
+    "Missing": "AWS Well-Architected, GCP Architecture, Azure Architecture, S3 Consistency"
+  },
+  {
+    "Folder": "14_Mobile",
+    "Exists": true,
+    "FileCount": 8,
+    "Present": "",
+    "Missing": "Android Jetpack, iOS HIG, Kotlin Coroutines, Swift Concurrency"
+  },
+  {
+    "Folder": "15_Web",
+    "Exists": true,
+    "FileCount": 8,
+    "Present": "HTML, RAIL",
+    "Missing": "JavaScript Guide, CSS Cascade, Service Workers"
+  },
+  {
+    "Folder": "16_Testing",
+    "Exists": true,
+    "FileCount": 10,
+    "Present": "Hypothesis, pytest, Jest, AFL",
+    "Missing": "Test Pyramid"
+  },
+  {
+    "Folder": "17_Performance",
+    "Exists": true,
+    "FileCount": 6,
+    "Present": "perf",
+    "Missing": "Flame Graphs, JVM Performance, DotNet Performance, Troubleshooting"
+  },
+  {
+    "Folder": "18_Graphics",
+    "Exists": true,
+    "FileCount": 8,
+    "Present": "Vulkan, WebGPU",
+    "Missing": "FFmpeg Filters, FileFormats"
+  },
+  {
+    "Folder": "19_DataEngineering",
+    "Exists": true,
+    "FileCount": 8,
+    "Present": "Kafka, Spark, Flink, Lakehouse",
+    "Missing": "Data Modeling"
+  },
+  {
+    "Folder": "20_DistributedSystems",
+    "Exists": true,
+    "FileCount": 9,
+    "Present": "Raft, Gossip, CRDTs, gRPC, Proto3",
+    "Missing": ""
+  },
+  {
+    "Folder": "21_Cryptography",
+    "Exists": true,
+    "FileCount": 7,
+    "Present": "libsodium",
+    "Missing": "TLS 1.3, Practical Cryptography, OWASP Cryptographic Storage"
+  },
+  {
+    "Folder": "22_Hardware",
+    "Exists": true,
+    "FileCount": 4,
+    "Present": "",
+    "Missing": "x86-64 ABI, Memory Barriers, Architecture Notes"
+  },
+  {
+    "Folder": "23_Mathematics",
+    "Exists": true,
+    "FileCount": 3,
+    "Present": "",
+    "Missing": "Matrix Cookbook, Probability Cheatsheet, Numerical Methods"
+  }
+]

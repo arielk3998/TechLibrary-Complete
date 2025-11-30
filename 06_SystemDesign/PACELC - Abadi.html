@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html class='v2' dir='ltr' lang='en'>
+<head>
+<link href='https://www.blogger.com/static/v1/widgets/4128112664-css_bundle_v2.css' rel='stylesheet' type='text/css'/>
+<meta content='width=1100' name='viewport'/>
+<meta content='text/html; charset=UTF-8' http-equiv='Content-Type'/>
+<meta content='blogger' name='generator'/>
+<link href='https://dbmsmusings.blogspot.com/favicon.ico' rel='icon' type='image/x-icon'/>
+<link href='http://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html' rel='canonical'/>
+<link rel="alternate" type="application/atom+xml" title="DBMS Musings - Atom" href="https://dbmsmusings.blogspot.com/feeds/posts/default" />
+<link rel="alternate" type="application/rss+xml" title="DBMS Musings - RSS" href="https://dbmsmusings.blogspot.com/feeds/posts/default?alt=rss" />
+<link rel="service.post" type="application/atom+xml" title="DBMS Musings - Atom" href="https://www.blogger.com/feeds/8899645800948009496/posts/default" />
+
+<link rel="alternate" type="application/atom+xml" title="DBMS Musings - Atom" href="https://dbmsmusings.blogspot.com/feeds/5926754179729515588/comments/default" />
+<!--Can't find substitution for tag [blog.ieCssRetrofitLinks]-->
+<meta content='http://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html' property='og:url'/>
+<meta content='Problems with CAP, and Yahoo’s little known NoSQL system' property='og:title'/>
+<meta content='Over the past few weeks, in my advanced database system implementation class I teach at Yale, I’ve been covering the CAP theorem, its implic...' property='og:description'/>
+<title>DBMS Musings: Problems with CAP, and Yahoo&#8217;s little known NoSQL system</title>
+<style id='page-skin-1' type='text/css'><!--
+/*
+-----------------------------------------------
+Blogger Template Style
+Name:     Ethereal
+Designer: Jason Morrow
+URL:      jasonmorrow.etsy.com
+----------------------------------------------- */
+/* Content
+----------------------------------------------- */
+body {
+font: normal normal 13px Arial, Tahoma, Helvetica, FreeSans, sans-serif;
+color: #666666;
+background: #fb5e53 url(https://resources.blogblog.com/blogblog/data/1kt/ethereal/birds-2toned-bg.png) repeat-x scroll top center;
+}
+html body .content-outer {
+min-width: 0;
+max-width: 100%;
+width: 100%;
+}
+a:link {
+text-decoration: none;
+color: #2198a6;
+}
+a:visited {
+text-decoration: none;
+color: #4d469c;
+}
+a:hover {
+text-decoration: underline;
+color: #2198a6;
+}
+.main-inner {
+padding-top: 15px;
+}
+.body-fauxcolumn-outer {
+background: transparent none repeat-x scroll top center;
+}
+.content-fauxcolumns .fauxcolumn-inner {
+background: #ffffff url(https://resources.blogblog.com/blogblog/data/1kt/ethereal/bird-2toned-blue-fade.png) repeat-x scroll top left;
+border-left: 1px solid #fb5e53;
+border-right: 1px solid #fb5e53;
+}
+/* Flexible Background
+----------------------------------------------- */
+.content-fauxcolumn-outer .fauxborder-left {
+width: 100%;
+padding-left: 300px;
+margin-left: -300px;
+background-color: transparent;
+background-image: url(//themes.googleusercontent.com/image?id=0BwVBOzw_-hbMNjViMzQ0ZDEtMWU1NS00ZTBkLWFjY2EtZjM5YmU4OTA2MjBm);
+background-repeat: no-repeat;
+background-position: left top;
+}
+.content-fauxcolumn-outer .fauxborder-right {
+margin-right: -299px;
+width: 299px;
+background-color: transparent;
+background-image: url(//themes.googleusercontent.com/image?id=0BwVBOzw_-hbMNjViMzQ0ZDEtMWU1NS00ZTBkLWFjY2EtZjM5YmU4OTA2MjBm);
+background-repeat: no-repeat;
+background-position: right top;
+}
+/* Columns
+----------------------------------------------- */
+.content-inner {
+padding: 0;
+}
+/* Header
+----------------------------------------------- */
+.header-inner {
+padding: 27px 0 3px;
+}
+.header-inner .section {
+margin: 0 35px;
+}
+.Header h1 {
+font: normal normal 60px Times, 'Times New Roman', FreeSerif, serif;
+color: #ff8b8b;
+}
+.Header h1 a {
+color: #ff8b8b;
+}
+.Header .description {
+font-size: 115%;
+color: #666666;
+}
+.header-inner .Header .titlewrapper,
+.header-inner .Header .descriptionwrapper {
+padding-left: 0;
+padding-right: 0;
+margin-bottom: 0;
+}
+/* Tabs
+----------------------------------------------- */
+.tabs-outer {
+position: relative;
+background: transparent;
+}
+.tabs-cap-top, .tabs-cap-bottom {
+position: absolute;
+width: 100%;
+}
+.tabs-cap-bottom {
+bottom: 0;
+}
+.tabs-inner {
+padding: 0;
+}
+.tabs-inner .section {
+margin: 0 35px;
+}
+*+html body .tabs-inner .widget li {
+padding: 1px;
+}
+.PageList {
+border-bottom: 1px solid #fb5e53;
+}
+.tabs-inner .widget li.selected a,
+.tabs-inner .widget li a:hover {
+position: relative;
+-moz-border-radius-topleft: 5px;
+-moz-border-radius-topright: 5px;
+-webkit-border-top-left-radius: 5px;
+-webkit-border-top-right-radius: 5px;
+-goog-ms-border-top-left-radius: 5px;
+-goog-ms-border-top-right-radius: 5px;
+border-top-left-radius: 5px;
+border-top-right-radius: 5px;
+background: #ffa183 none ;
+color: #ffffff;
+}
+.tabs-inner .widget li a {
+display: inline-block;
+margin: 0;
+margin-right: 1px;
+padding: .65em 1.5em;
+font: normal normal 12px Arial, Tahoma, Helvetica, FreeSans, sans-serif;
+color: #666666;
+background-color: #ffdfc7;
+-moz-border-radius-topleft: 5px;
+-moz-border-radius-topright: 5px;
+-webkit-border-top-left-radius: 5px;
+-webkit-border-top-right-radius: 5px;
+-goog-ms-border-top-left-radius: 5px;
+-goog-ms-border-top-right-radius: 5px;
+border-top-left-radius: 5px;
+border-top-right-radius: 5px;
+}
+/* Headings
+----------------------------------------------- */
+h2 {
+font: normal bold 12px Arial, Tahoma, Helvetica, FreeSans, sans-serif;
+color: #666666;
+}
+/* Widgets
+----------------------------------------------- */
+.main-inner .column-left-inner {
+padding: 0 0 0 20px;
+}
+.main-inner .column-left-inner .section {
+margin-right: 0;
+}
+.main-inner .column-right-inner {
+padding: 0 20px 0 0;
+}
+.main-inner .column-right-inner .section {
+margin-left: 0;
+}
+.main-inner .section {
+padding: 0;
+}
+.main-inner .widget {
+padding: 0 0 15px;
+margin: 20px 0;
+border-bottom: 1px solid #dbdbdb;
+}
+.main-inner .widget h2 {
+margin: 0;
+padding: .6em 0 .5em;
+}
+.footer-inner .widget h2 {
+padding: 0 0 .4em;
+}
+.main-inner .widget h2 + div, .footer-inner .widget h2 + div {
+padding-top: 15px;
+}
+.main-inner .widget .widget-content {
+margin: 0;
+padding: 15px 0 0;
+}
+.main-inner .widget ul, .main-inner .widget #ArchiveList ul.flat {
+margin: -15px -15px -15px;
+padding: 0;
+list-style: none;
+}
+.main-inner .sidebar .widget h2 {
+border-bottom: 1px solid #dbdbdb;
+}
+.main-inner .widget #ArchiveList {
+margin: -15px 0 0;
+}
+.main-inner .widget ul li, .main-inner .widget #ArchiveList ul.flat li {
+padding: .5em 15px;
+text-indent: 0;
+}
+.main-inner .widget #ArchiveList ul li {
+padding-top: .25em;
+padding-bottom: .25em;
+}
+.main-inner .widget ul li:first-child, .main-inner .widget #ArchiveList ul.flat li:first-child {
+border-top: none;
+}
+.main-inner .widget ul li:last-child, .main-inner .widget #ArchiveList ul.flat li:last-child {
+border-bottom: none;
+}
+.main-inner .widget .post-body ul {
+padding: 0 2.5em;
+margin: .5em 0;
+list-style: disc;
+}
+.main-inner .widget .post-body ul li {
+padding: 0.25em 0;
+margin-bottom: .25em;
+color: #666666;
+border: none;
+}
+.footer-inner .widget ul {
+padding: 0;
+list-style: none;
+}
+.widget .zippy {
+color: #cccccc;
+}
+/* Posts
+----------------------------------------------- */
+.main.section {
+margin: 0 20px;
+}
+body .main-inner .Blog {
+padding: 0;
+background-color: transparent;
+border: none;
+}
+.main-inner .widget h2.date-header {
+border-bottom: 1px solid #dbdbdb;
+}
+.date-outer {
+position: relative;
+margin: 15px 0 20px;
+}
+.date-outer:first-child {
+margin-top: 0;
+}
+.date-posts {
+clear: both;
+}
+.post-outer, .inline-ad {
+border-bottom: 1px solid #dbdbdb;
+padding: 30px 0;
+}
+.post-outer {
+padding-bottom: 10px;
+}
+.post-outer:first-child {
+padding-top: 0;
+border-top: none;
+}
+.post-outer:last-child, .inline-ad:last-child {
+border-bottom: none;
+}
+.post-body img {
+padding: 8px;
+}
+h3.post-title, h4 {
+font: normal normal 24px Times, Times New Roman, serif;
+color: #2198a6;
+}
+h3.post-title a {
+font: normal normal 24px Times, Times New Roman, serif;
+color: #2198a6;
+text-decoration: none;
+}
+h3.post-title a:hover {
+color: #2198a6;
+text-decoration: underline;
+}
+.post-header {
+margin: 0 0 1.5em;
+}
+.post-body {
+line-height: 1.4;
+}
+.post-footer {
+margin: 1.5em 0 0;
+}
+#blog-pager {
+padding: 15px;
+}
+.blog-feeds, .post-feeds {
+margin: 1em 0;
+text-align: center;
+}
+.post-outer .comments {
+margin-top: 2em;
+}
+/* Comments
+----------------------------------------------- */
+.comments .comments-content .icon.blog-author {
+background-repeat: no-repeat;
+background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAAAXNSR0IArs4c6QAAAAZiS0dEAP8A/wD/oL2nkwAAAAlwSFlzAAALEgAACxIB0t1+/AAAAAd0SU1FB9sLFwMeCjjhcOMAAAD+SURBVDjLtZSvTgNBEIe/WRRnm3U8RC1neQdsm1zSBIU9VVF1FkUguQQsD9ITmD7ECZIJSE4OZo9stoVjC/zc7ky+zH9hXwVwDpTAWWLrgS3QAe8AZgaAJI5zYAmc8r0G4AHYHQKVwII8PZrZFsBFkeRCABYiMh9BRUhnSkPTNCtVXYXURi1FpBDgArj8QU1eVXUzfnjv7yP7kwu1mYrkWlU33vs1QNu2qU8pwN0UpKoqokjWwCztrMuBhEhmh8bD5UDqur75asbcX0BGUB9/HAMB+r32hznJgXy2v0sGLBcyAJ1EK3LFcbo1s91JeLwAbwGYu7TP/3ZGfnXYPgAVNngtqatUNgAAAABJRU5ErkJggg==);
+}
+.comments .comments-content .loadmore a {
+background: #ffffff url(https://resources.blogblog.com/blogblog/data/1kt/ethereal/bird-2toned-blue-fade.png) repeat-x scroll top left;
+}
+.comments .comments-content .loadmore a {
+border-top: 1px solid #dbdbdb;
+border-bottom: 1px solid #dbdbdb;
+}
+.comments .comment-thread.inline-thread {
+background: #ffffff url(https://resources.blogblog.com/blogblog/data/1kt/ethereal/bird-2toned-blue-fade.png) repeat-x scroll top left;
+}
+.comments .continue {
+border-top: 2px solid #dbdbdb;
+}
+/* Footer
+----------------------------------------------- */
+.footer-inner {
+padding: 30px 0;
+overflow: hidden;
+}
+/* Mobile
+----------------------------------------------- */
+body.mobile  {
+background-size: auto
+}
+.mobile .body-fauxcolumn-outer {
+background: ;
+}
+.mobile .content-fauxcolumns .fauxcolumn-inner {
+opacity: 0.75;
+}
+.mobile .content-fauxcolumn-outer .fauxborder-right {
+margin-right: 0;
+}
+.mobile-link-button {
+background-color: #ffa183;
+}
+.mobile-link-button a:link, .mobile-link-button a:visited {
+color: #ffffff;
+}
+.mobile-index-contents {
+color: #444444;
+}
+.mobile .body-fauxcolumn-outer {
+background-size: 100% auto;
+}
+.mobile .mobile-date-outer {
+border-bottom: transparent;
+}
+.mobile .PageList {
+border-bottom: none;
+}
+.mobile .tabs-inner .section {
+margin: 0;
+}
+.mobile .tabs-inner .PageList .widget-content {
+background: #ffa183 none;
+color: #ffffff;
+}
+.mobile .tabs-inner .PageList .widget-content .pagelist-arrow {
+border-left: 1px solid #ffffff;
+}
+.mobile .footer-inner {
+overflow: visible;
+}
+body.mobile .AdSense {
+margin: 0 -10px;
+}
+
+--></style>
+<style id='template-skin-1' type='text/css'><!--
+body {
+min-width: 1310px;
+}
+.content-outer, .content-fauxcolumn-outer, .region-inner {
+min-width: 1310px;
+max-width: 1310px;
+_width: 1310px;
+}
+.main-inner .columns {
+padding-left: 0;
+padding-right: 350px;
+}
+.main-inner .fauxcolumn-center-outer {
+left: 0;
+right: 350px;
+/* IE6 does not respect left and right together */
+_width: expression(this.parentNode.offsetWidth -
+parseInt("0") -
+parseInt("350px") + 'px');
+}
+.main-inner .fauxcolumn-left-outer {
+width: 0;
+}
+.main-inner .fauxcolumn-right-outer {
+width: 350px;
+}
+.main-inner .column-left-outer {
+width: 0;
+right: 100%;
+margin-left: -0;
+}
+.main-inner .column-right-outer {
+width: 350px;
+margin-right: -350px;
+}
+#layout {
+min-width: 0;
+}
+#layout .content-outer {
+min-width: 0;
+width: 800px;
+}
+#layout .region-inner {
+min-width: 0;
+width: auto;
+}
+body#layout div.add_widget {
+padding: 8px;
+}
+body#layout div.add_widget a {
+margin-left: 32px;
+}
+--></style>
+<!-- Google tag (gtag.js) -->
+<script async='true' src='https://www.googletagmanager.com/gtag/js?id=G-WPSPKTZ8VQ'></script>
+<script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-WPSPKTZ8VQ');
+      </script>
+<link href='https://www.blogger.com/dyn-css/authorization.css?targetBlogID=8899645800948009496&amp;zx=b94ffdc3-2739-42e1-9765-23d1eeb75386' media='none' onload='if(media!=&#39;all&#39;)media=&#39;all&#39;' rel='stylesheet'/><noscript><link href='https://www.blogger.com/dyn-css/authorization.css?targetBlogID=8899645800948009496&amp;zx=b94ffdc3-2739-42e1-9765-23d1eeb75386' rel='stylesheet'/></noscript>
+<meta name='google-adsense-platform-account' content='ca-host-pub-1556223355139109'/>
+<meta name='google-adsense-platform-domain' content='blogspot.com'/>
+
+</head>
+<body class='loading variant-hummingBirds2'>
+<div class='navbar section' id='navbar' name='Navbar'><div class='widget Navbar' data-version='1' id='Navbar1'><script type="text/javascript">
+    function setAttributeOnload(object, attribute, val) {
+      if(window.addEventListener) {
+        window.addEventListener('load',
+          function(){ object[attribute] = val; }, false);
+      } else {
+        window.attachEvent('onload', function(){ object[attribute] = val; });
+      }
+    }
+  </script>
+<div id="navbar-iframe-container"></div>
+<script type="text/javascript" src="https://apis.google.com/js/platform.js"></script>
+<script type="text/javascript">
+      gapi.load("gapi.iframes:gapi.iframes.style.bubble", function() {
+        if (gapi.iframes && gapi.iframes.getContext) {
+          gapi.iframes.getContext().openChild({
+              url: 'https://www.blogger.com/navbar/8899645800948009496?po\x3d5926754179729515588\x26origin\x3dhttps://dbmsmusings.blogspot.com',
+              where: document.getElementById("navbar-iframe-container"),
+              id: "navbar-iframe"
+          });
+        }
+      });
+    </script><script type="text/javascript">
+(function() {
+var script = document.createElement('script');
+script.type = 'text/javascript';
+script.src = '//pagead2.googlesyndication.com/pagead/js/google_top_exp.js';
+var head = document.getElementsByTagName('head')[0];
+if (head) {
+head.appendChild(script);
+}})();
+</script>
+</div></div>
+<div class='body-fauxcolumns'>
+<div class='fauxcolumn-outer body-fauxcolumn-outer'>
+<div class='cap-top'>
+<div class='cap-left'></div>
+<div class='cap-right'></div>
+</div>
+<div class='fauxborder-left'>
+<div class='fauxborder-right'></div>
+<div class='fauxcolumn-inner'>
+</div>
+</div>
+<div class='cap-bottom'>
+<div class='cap-left'></div>
+<div class='cap-right'></div>
+</div>
+</div>
+</div>
+<div class='content'>
+<div class='content-fauxcolumns'>
+<div class='fauxcolumn-outer content-fauxcolumn-outer'>
+<div class='cap-top'>
+<div class='cap-left'></div>
+<div class='cap-right'></div>
+</div>
+<div class='fauxborder-left'>
+<div class='fauxborder-right'></div>
+<div class='fauxcolumn-inner'>
+</div>
+</div>
+<div class='cap-bottom'>
+<div class='cap-left'></div>
+<div class='cap-right'></div>
+</div>
+</div>
+</div>
+<div class='content-outer'>
+<div class='content-cap-top cap-top'>
+<div class='cap-left'></div>
+<div class='cap-right'></div>
+</div>
+<div class='fauxborder-left content-fauxborder-left'>
+<div class='fauxborder-right content-fauxborder-right'></div>
+<div class='content-inner'>
+<header>
+<div class='header-outer'>
+<div class='header-cap-top cap-top'>
+<div class='cap-left'></div>
+<div class='cap-right'></div>
+</div>
+<div class='fauxborder-left header-fauxborder-left'>
+<div class='fauxborder-right header-fauxborder-right'></div>
+<div class='region-inner header-inner'>
+<div class='header section' id='header' name='Header'><div class='widget Header' data-version='1' id='Header1'>
+<div id='header-inner'>
+<div class='titlewrapper'>
+<h1 class='title'>
+<a href='https://dbmsmusings.blogspot.com/'>
+DBMS Musings
+</a>
+</h1>
+</div>
+<div class='descriptionwrapper'>
+<p class='description'><span>
+</span></p>
+</div>
+</div>
+</div></div>
+</div>
+</div>
+<div class='header-cap-bottom cap-bottom'>
+<div class='cap-left'></div>
+<div class='cap-right'></div>
+</div>
+</div>
+</header>
+<div class='tabs-outer'>
+<div class='tabs-cap-top cap-top'>
+<div class='cap-left'></div>
+<div class='cap-right'></div>
+</div>
+<div class='fauxborder-left tabs-fauxborder-left'>
+<div class='fauxborder-right tabs-fauxborder-right'></div>
+<div class='region-inner tabs-inner'>
+<div class='tabs no-items section' id='crosscol' name='Cross-Column'></div>
+<div class='tabs no-items section' id='crosscol-overflow' name='Cross-Column 2'></div>
+</div>
+</div>
+<div class='tabs-cap-bottom cap-bottom'>
+<div class='cap-left'></div>
+<div class='cap-right'></div>
+</div>
+</div>
+<div class='main-outer'>
+<div class='main-cap-top cap-top'>
+<div class='cap-left'></div>
+<div class='cap-right'></div>
+</div>
+<div class='fauxborder-left main-fauxborder-left'>
+<div class='fauxborder-right main-fauxborder-right'></div>
+<div class='region-inner main-inner'>
+<div class='columns fauxcolumns'>
+<div class='fauxcolumn-outer fauxcolumn-center-outer'>
+<div class='cap-top'>
+<div class='cap-left'></div>
+<div class='cap-right'></div>
+</div>
+<div class='fauxborder-left'>
+<div class='fauxborder-right'></div>
+<div class='fauxcolumn-inner'>
+</div>
+</div>
+<div class='cap-bottom'>
+<div class='cap-left'></div>
+<div class='cap-right'></div>
+</div>
+</div>
+<div class='fauxcolumn-outer fauxcolumn-left-outer'>
+<div class='cap-top'>
+<div class='cap-left'></div>
+<div class='cap-right'></div>
+</div>
+<div class='fauxborder-left'>
+<div class='fauxborder-right'></div>
+<div class='fauxcolumn-inner'>
+</div>
+</div>
+<div class='cap-bottom'>
+<div class='cap-left'></div>
+<div class='cap-right'></div>
+</div>
+</div>
+<div class='fauxcolumn-outer fauxcolumn-right-outer'>
+<div class='cap-top'>
+<div class='cap-left'></div>
+<div class='cap-right'></div>
+</div>
+<div class='fauxborder-left'>
+<div class='fauxborder-right'></div>
+<div class='fauxcolumn-inner'>
+</div>
+</div>
+<div class='cap-bottom'>
+<div class='cap-left'></div>
+<div class='cap-right'></div>
+</div>
+</div>
+<!-- corrects IE6 width calculation -->
+<div class='columns-inner'>
+<div class='column-center-outer'>
+<div class='column-center-inner'>
+<div class='main section' id='main' name='Main'><div class='widget Blog' data-version='1' id='Blog1'>
+<div class='blog-posts hfeed'>
+
+          <div class="date-outer">
+        
+<h2 class='date-header'><span>Friday, April 23, 2010</span></h2>
+
+          <div class="date-posts">
+        
+<div class='post-outer'>
+<div class='post hentry uncustomized-post-template' itemprop='blogPost' itemscope='itemscope' itemtype='http://schema.org/BlogPosting'>
+<meta content='8899645800948009496' itemprop='blogId'/>
+<meta content='5926754179729515588' itemprop='postId'/>
+<a name='5926754179729515588'></a>
+<h3 class='post-title entry-title' itemprop='name'>
+Problems with CAP, and Yahoo&#8217;s little known NoSQL system
+</h3>
+<div class='post-header'>
+<div class='post-header-line-1'></div>
+</div>
+<div class='post-body entry-content' id='post-body-5926754179729515588' itemprop='description articleBody'>
+<p class="MsoNormal">Over the past few weeks, in my advanced database system implementation class I teach at Yale, I&#8217;ve been covering the CAP theorem, its implications, and various scalable NoSQL systems that would appear to be influenced in their design by the constraints of CAP. Over the course of my coverage of this topic, I am convinced that CAP falls far short of giving a complete picture of the engineering tradeoffs behind building scalable, distributed systems.</p>  <p class="MsoNormal"><b style="">My problems with CAP</b></p>  <p class="MsoNormal">CAP is generally described as the following: when you build a distributed system, of three desirable properties you want in your system: consistency, availability, and tolerance of network partitions, you can only choose two.</p>  <p class="MsoNormal">Already there is a problem, since this implies that there are three types of distributed systems one can build: CA (consistent and available, but not tolerant of partitions), CP (consistent and tolerant of network partitions, but not available), and AP (available and tolerant of network partitions, but not consistent).<span style="">  </span>The definition of CP looks a little strange --- &#8220;consistent and tolerant of network partitions, but not available&#8221; --- the way that this is written makes it look like such as system is never available --- a clearly useless system. Of course, this is not really the case; rather, availability is only sacrificed when there is a network partition. In practice, this means that the roles of the A and C in CAP are asymmetric. Systems that sacrifice consistency (AP systems) tend to do so <b style="">all the time</b>, not just when there is a network partition (the reason for this will become clear by the end of this post). The potential confusion caused by the asymmetry of A and C is my first problem.</p>  <p class="MsoNormal">My second problem is that, as far as I can tell, there is no practical difference between CA systems and CP systems. As noted above, CP systems give up availability only when there is a network partition. CA systems are &#8220;<a href="http://cacm.acm.org/blogs/blog-cacm/83396-errors-in-database-systems-eventual-consistency-and-the-cap-theorem/fulltext">not tolerant of network partitions</a>&#8221;. But what if there is a network partition? What does &#8220;not tolerant&#8221; mean? In practice, it means that they lose availability if there is a partition. Hence CP and CA are essentially <span style=""> </span>identical. So in reality, there are only two types of systems: CP/CA and AP. I.e., if there is a partition, does the system give up availability or consistency? Having three letters in CAP and saying you can pick any two does nothing but confuse this point.</p>  <p class="MsoNormal">But my main problem with CAP is that it focuses everyone on a consistency/availability tradeoff, resulting in a perception that the reason why NoSQL systems give up consistency is to get availability. But this is far from the case. A good example of this is Yahoo&#8217;s little known NoSQL system called PNUTS (in the academic community) or Sherpa (to everyone else).</p>  <p class="MsoNormal"><span style=""> </span>(Note, readers from the academic community might wonder why I&#8217;m calling PNUTS &#8220;little known&#8221;. It turns out, however, that outside the academic community, PNUTS/Sherpa is almost never mentioned in the NoSQL discussion --- in fact, as of April 2010, it&#8217;s not even categorized in the list of 35+ NoSQL systems at the <a href="http://nosql-database.org/">nosql-database.org</a> Website).</p>  <p class="MsoNormal"><b style="">PNUTS and CAP<o:p></o:p></b></p>  <p class="MsoNormal">If you examine PNUTS through the lens of CAP, it would seem that the designers have no idea what they are doing (I assure you this is not the case). Rather than giving up just one of consistency or availability, the system gives up both! It relaxes consistency by only guaranteeing &#8220;timeline consistency&#8221; where replicas may not be consistent with each other but updates are guaranteed to be applied in the same order at all replicas. However, they also give up availability --- if the master replica for a particular data item is unreachable, that item becomes unavailable for updates (note, there are other configurations of the system with availability guarantees similar to Dynamo/Cassandra, I&#8217;m focusing in this post on the default system described in the <span style=""> </span>original PNUTS paper). Why would anyone want to give up both consistency and availability? CAP says you only have to give up just one!</p>  <p class="MsoNormal">The reason is that CAP is missing a very important letter: L. PNUTS gives up consistency not for the goal of improving availability. Instead, it is to lower latency. Keeping replicas consistent over a wide area network requires at least one message to be sent over the WAN in the critical path to perform the write (some think that 2PC is necessary, but my student Alex Thomson has some research showing that this is not the case --- more on this in a future post). Unfortunately, a message over a WAN significantly increases the latency of a transaction (on the order of hundreds of milliseconds), a cost too large for many Web applications that businesses like Amazon and Yahoo need to implement. Consequently, in order to reduce latency, replication must be performed asynchronously. This reduces consistency (<a href="http://portal.acm.org/citation.cfm?id=564585.564601">by definition</a>). In Yahoo&#8217;s case, their method of reducing consistency (timeline consistency) enables an application developer to rely on some guarantees when reasoning about how this consistency is reduced. But consistency is nonetheless reduced.</p>  <p class="MsoNormal"><b style="">Conclusion: Replace CAP with PACELC<o:p></o:p></b></p>  <p class="MsoNormal">In thinking about CAP the past few weeks, I feel that it has become overrated as a tool for explaining the design of modern scalable, distributed systems. Not only is the asymmetry of the contributions of C, A, and P confusing, but the lack of latency considerations in CAP significantly reduces its utility.</p>  <p class="MsoNormal">To me, CAP should really be PACELC --- if there is a partition (P) how does the system tradeoff between availability and consistency (A and C); else (E) when the system is running as normal in the absence of partitions, how does the system tradeoff between latency (L) and consistency (C)?</p>  <p class="MsoNormal">Systems that tend to give up consistency for availability when there is a partition also tend to give up consistency for latency when there is no partition. This is the source of the asymmetry of the C and A in CAP. <span style=""> </span>However, this confusion is not present in PACELC. </p><p class="MsoNormal">For example, Amazon&#8217;s Dynamo (and related systems like Cassandra and SimpleDB) are PA/EL in PACELC --- upon a partition, they give up consistency for availability; and under normal operation they give up consistency for lower latency. Giving up C in both parts of PACELC makes the design simpler --- once the application is configured to be able to handle inconsistencies, it makes sense to give up consistency for both availability and lower latency.</p>  <p class="MsoNormal">Fully ACID systems are PC/EC in PACELC. They refuse to give up consistency, and will pay the availability and latency costs to achieve it.</p>  <p class="MsoNormal">However, there are some interesting counterexamples where the C&#8217;s of PACELC are not correlated. One such example is PNUTS, which is PC/EL in PACELC. In normal operation they give up consistency for latency; however, upon a partition they don&#8217;t give up any additional consistency (rather they give up availability).</p>  <p class="MsoNormal">In conclusion, rewriting CAP as PACELC removes some confusing asymmetry in CAP, and, in my opinion, comes closer to explaining the design of NoSQL systems.<br /></p><p class="MsoNormal"><br /></p><p class="MsoNormal">(A quick plug to conclude this post: the PNUTS guys are presenting a new <a href="http://research.yahoo.com/files/ycsb.pdf">benchmark for cloud data serving</a> which compares PNUTS vs. other NoSQL systems at the first annual <a href="http://research.microsoft.com/en-us/um/redmond/events/socc2010/">ACM Symposium on Cloud Computing 2010</a> (ACM SOCC 2010) in Indianapolis on June 10th and 11th. SOCC 2010 is held in conjunction with SIGMOD 2010 and the <a href="http://research.microsoft.com/en-us/um/redmond/events/socc2010/program.htm">recently released program</a> looks amazing.)<br /></p>
+<div style='clear: both;'></div>
+</div>
+<div class='post-footer'>
+<div class='post-footer-line post-footer-line-1'>
+<span class='post-author vcard'>
+Posted by
+<span class='fn' itemprop='author' itemscope='itemscope' itemtype='http://schema.org/Person'>
+<meta content='https://www.blogger.com/profile/16753133043157018521' itemprop='url'/>
+<a class='g-profile' href='https://www.blogger.com/profile/16753133043157018521' rel='author' title='author profile'>
+<span itemprop='name'>Daniel Abadi</span>
+</a>
+</span>
+</span>
+<span class='post-timestamp'>
+at
+<meta content='http://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html' itemprop='url'/>
+<a class='timestamp-link' href='https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html' rel='bookmark' title='permanent link'><abbr class='published' itemprop='datePublished' title='2010-04-23T08:31:00-07:00'>8:31&#8239;AM</abbr></a>
+</span>
+<span class='post-comment-link'>
+</span>
+<span class='post-icons'>
+<span class='item-control blog-admin pid-2045359914'>
+<a href='https://www.blogger.com/post-edit.g?blogID=8899645800948009496&postID=5926754179729515588&from=pencil' title='Edit Post'>
+<img alt='' class='icon-action' height='18' src='https://resources.blogblog.com/img/icon18_edit_allbkg.gif' width='18'/>
+</a>
+</span>
+</span>
+<div class='post-share-buttons goog-inline-block'>
+<a class='goog-inline-block share-button sb-email' href='https://www.blogger.com/share-post.g?blogID=8899645800948009496&postID=5926754179729515588&target=email' target='_blank' title='Email This'><span class='share-button-link-text'>Email This</span></a><a class='goog-inline-block share-button sb-blog' href='https://www.blogger.com/share-post.g?blogID=8899645800948009496&postID=5926754179729515588&target=blog' onclick='window.open(this.href, "_blank", "height=270,width=475"); return false;' target='_blank' title='BlogThis!'><span class='share-button-link-text'>BlogThis!</span></a><a class='goog-inline-block share-button sb-twitter' href='https://www.blogger.com/share-post.g?blogID=8899645800948009496&postID=5926754179729515588&target=twitter' target='_blank' title='Share to X'><span class='share-button-link-text'>Share to X</span></a><a class='goog-inline-block share-button sb-facebook' href='https://www.blogger.com/share-post.g?blogID=8899645800948009496&postID=5926754179729515588&target=facebook' onclick='window.open(this.href, "_blank", "height=430,width=640"); return false;' target='_blank' title='Share to Facebook'><span class='share-button-link-text'>Share to Facebook</span></a><a class='goog-inline-block share-button sb-pinterest' href='https://www.blogger.com/share-post.g?blogID=8899645800948009496&postID=5926754179729515588&target=pinterest' target='_blank' title='Share to Pinterest'><span class='share-button-link-text'>Share to Pinterest</span></a>
+</div>
+</div>
+<div class='post-footer-line post-footer-line-2'>
+<span class='post-labels'>
+Labels:
+<a href='https://dbmsmusings.blogspot.com/search/label/CAP' rel='tag'>CAP</a>,
+<a href='https://dbmsmusings.blogspot.com/search/label/Cassandra' rel='tag'>Cassandra</a>,
+<a href='https://dbmsmusings.blogspot.com/search/label/Dynamo' rel='tag'>Dynamo</a>,
+<a href='https://dbmsmusings.blogspot.com/search/label/NoSQL' rel='tag'>NoSQL</a>,
+<a href='https://dbmsmusings.blogspot.com/search/label/PNUTS' rel='tag'>PNUTS</a>,
+<a href='https://dbmsmusings.blogspot.com/search/label/Sherpa' rel='tag'>Sherpa</a>,
+<a href='https://dbmsmusings.blogspot.com/search/label/SimpleDB' rel='tag'>SimpleDB</a>
+</span>
+</div>
+<div class='post-footer-line post-footer-line-3'>
+<span class='post-location'>
+</span>
+</div>
+</div>
+</div>
+<div class='comments' id='comments'>
+<a name='comments'></a>
+<h4>37 comments:</h4>
+<div class='comments-content'>
+<script async='async' src='' type='text/javascript'></script>
+<script type='text/javascript'>
+    (function() {
+      var items = null;
+      var msgs = null;
+      var config = {};
+
+// <![CDATA[
+      var cursor = null;
+      if (items && items.length > 0) {
+        cursor = parseInt(items[items.length - 1].timestamp) + 1;
+      }
+
+      var bodyFromEntry = function(entry) {
+        var text = (entry &&
+                    ((entry.content && entry.content.$t) ||
+                     (entry.summary && entry.summary.$t))) ||
+            '';
+        if (entry && entry.gd$extendedProperty) {
+          for (var k in entry.gd$extendedProperty) {
+            if (entry.gd$extendedProperty[k].name == 'blogger.contentRemoved') {
+              return '<span class="deleted-comment">' + text + '</span>';
+            }
+          }
+        }
+        return text;
+      }
+
+      var parse = function(data) {
+        cursor = null;
+        var comments = [];
+        if (data && data.feed && data.feed.entry) {
+          for (var i = 0, entry; entry = data.feed.entry[i]; i++) {
+            var comment = {};
+            // comment ID, parsed out of the original id format
+            var id = /blog-(\d+).post-(\d+)/.exec(entry.id.$t);
+            comment.id = id ? id[2] : null;
+            comment.body = bodyFromEntry(entry);
+            comment.timestamp = Date.parse(entry.published.$t) + '';
+            if (entry.author && entry.author.constructor === Array) {
+              var auth = entry.author[0];
+              if (auth) {
+                comment.author = {
+                  name: (auth.name ? auth.name.$t : undefined),
+                  profileUrl: (auth.uri ? auth.uri.$t : undefined),
+                  avatarUrl: (auth.gd$image ? auth.gd$image.src : undefined)
+                };
+              }
+            }
+            if (entry.link) {
+              if (entry.link[2]) {
+                comment.link = comment.permalink = entry.link[2].href;
+              }
+              if (entry.link[3]) {
+                var pid = /.*comments\/default\/(\d+)\?.*/.exec(entry.link[3].href);
+                if (pid && pid[1]) {
+                  comment.parentId = pid[1];
+                }
+              }
+            }
+            comment.deleteclass = 'item-control blog-admin';
+            if (entry.gd$extendedProperty) {
+              for (var k in entry.gd$extendedProperty) {
+                if (entry.gd$extendedProperty[k].name == 'blogger.itemClass') {
+                  comment.deleteclass += ' ' + entry.gd$extendedProperty[k].value;
+                } else if (entry.gd$extendedProperty[k].name == 'blogger.displayTime') {
+                  comment.displayTime = entry.gd$extendedProperty[k].value;
+                }
+              }
+            }
+            comments.push(comment);
+          }
+        }
+        return comments;
+      };
+
+      var paginator = function(callback) {
+        if (hasMore()) {
+          var url = config.feed + '?alt=json&v=2&orderby=published&reverse=false&max-results=50';
+          if (cursor) {
+            url += '&published-min=' + new Date(cursor).toISOString();
+          }
+          window.bloggercomments = function(data) {
+            var parsed = parse(data);
+            cursor = parsed.length < 50 ? null
+                : parseInt(parsed[parsed.length - 1].timestamp) + 1
+            callback(parsed);
+            window.bloggercomments = null;
+          }
+          url += '&callback=bloggercomments';
+          var script = document.createElement('script');
+          script.type = 'text/javascript';
+          script.src = url;
+          document.getElementsByTagName('head')[0].appendChild(script);
+        }
+      };
+      var hasMore = function() {
+        return !!cursor;
+      };
+      var getMeta = function(key, comment) {
+        if ('iswriter' == key) {
+          var matches = !!comment.author
+              && comment.author.name == config.authorName
+              && comment.author.profileUrl == config.authorUrl;
+          return matches ? 'true' : '';
+        } else if ('deletelink' == key) {
+          return config.baseUri + '/comment/delete/'
+               + config.blogId + '/' + comment.id;
+        } else if ('deleteclass' == key) {
+          return comment.deleteclass;
+        }
+        return '';
+      };
+
+      var replybox = null;
+      var replyUrlParts = null;
+      var replyParent = undefined;
+
+      var onReply = function(commentId, domId) {
+        if (replybox == null) {
+          // lazily cache replybox, and adjust to suit this style:
+          replybox = document.getElementById('comment-editor');
+          if (replybox != null) {
+            replybox.height = '250px';
+            replybox.style.display = 'block';
+            replyUrlParts = replybox.src.split('#');
+          }
+        }
+        if (replybox && (commentId !== replyParent)) {
+          replybox.src = '';
+          document.getElementById(domId).insertBefore(replybox, null);
+          replybox.src = replyUrlParts[0]
+              + (commentId ? '&parentID=' + commentId : '')
+              + '#' + replyUrlParts[1];
+          replyParent = commentId;
+        }
+      };
+
+      var hash = (window.location.hash || '#').substring(1);
+      var startThread, targetComment;
+      if (/^comment-form_/.test(hash)) {
+        startThread = hash.substring('comment-form_'.length);
+      } else if (/^c[0-9]+$/.test(hash)) {
+        targetComment = hash.substring(1);
+      }
+
+      // Configure commenting API:
+      var configJso = {
+        'maxDepth': config.maxThreadDepth
+      };
+      var provider = {
+        'id': config.postId,
+        'data': items,
+        'loadNext': paginator,
+        'hasMore': hasMore,
+        'getMeta': getMeta,
+        'onReply': onReply,
+        'rendered': true,
+        'initComment': targetComment,
+        'initReplyThread': startThread,
+        'config': configJso,
+        'messages': msgs
+      };
+
+      var render = function() {
+        if (window.goog && window.goog.comments) {
+          var holder = document.getElementById('comment-holder');
+          window.goog.comments.render(holder, provider);
+        }
+      };
+
+      // render now, or queue to render when library loads:
+      if (window.goog && window.goog.comments) {
+        render();
+      } else {
+        window.goog = window.goog || {};
+        window.goog.comments = window.goog.comments || {};
+        window.goog.comments.loadQueue = window.goog.comments.loadQueue || [];
+        window.goog.comments.loadQueue.push(render);
+      }
+    })();
+// ]]>
+  </script>
+<div id='comment-holder'>
+<div class="comment-thread toplevel-thread"><ol id="top-ra"><li class="comment" id="c3443457738582553998"><div class="avatar-image-container"><img src="//resources.blogblog.com/img/blank.gif" alt=""/></div><div class="comment-block"><div class="comment-header"><cite class="user">Anonymous</cite><span class="icon user "></span><span class="datetime secondary-text"><a rel="nofollow" href="https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html?showComment=1272305593399#c3443457738582553998">April 26, 2010 at 11:13&#8239;AM</a></span></div><p class="comment-content">Great point about asymmetry between A and C.  For such systems, which have lower utility cost of loosing transactions, PNUTS way of relaxing a fixed amount of consistency for latency makes absolute sense, at which point some incremental availability can be sacrificed.</p><span class="comment-actions secondary-text"><a class="comment-reply" target="_self" data-comment-id="3443457738582553998">Reply</a><span class="item-control blog-admin blog-admin pid-290883198"><a target="_self" href="https://www.blogger.com/comment/delete/8899645800948009496/3443457738582553998">Delete</a></span></span></div><div class="comment-replies"><div id="c3443457738582553998-rt" class="comment-thread inline-thread hidden"><span class="thread-toggle thread-expanded"><span class="thread-arrow"></span><span class="thread-count"><a target="_self">Replies</a></span></span><ol id="c3443457738582553998-ra" class="thread-chrome thread-expanded"><div></div><div id="c3443457738582553998-continue" class="continue"><a class="comment-reply" target="_self" data-comment-id="3443457738582553998">Reply</a></div></ol></div></div><div class="comment-replybox-single" id="c3443457738582553998-ce"></div></li><li class="comment" id="c3560032856719631115"><div class="avatar-image-container"><img src="//www.blogger.com/img/blogger_logo_round_35.png" alt=""/></div><div class="comment-block"><div class="comment-header"><cite class="user"><a href="https://www.blogger.com/profile/07702915403582319413" rel="nofollow">Brian Cooper</a></cite><span class="icon user "></span><span class="datetime secondary-text"><a rel="nofollow" href="https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html?showComment=1272305688421#c3560032856719631115">April 26, 2010 at 11:14&#8239;AM</a></span></div><p class="comment-content">Interesting post, Dan. Systems that are distributed across datacenters really have to tradeoff several different things. And some things (like consistency) really are more of a spectrum than a binary yes/no decision. Your classification seems to capture some of these issues quite well.</p><span class="comment-actions secondary-text"><a class="comment-reply" target="_self" data-comment-id="3560032856719631115">Reply</a><span class="item-control blog-admin blog-admin pid-1376509028"><a target="_self" href="https://www.blogger.com/comment/delete/8899645800948009496/3560032856719631115">Delete</a></span></span></div><div class="comment-replies"><div id="c3560032856719631115-rt" class="comment-thread inline-thread hidden"><span class="thread-toggle thread-expanded"><span class="thread-arrow"></span><span class="thread-count"><a target="_self">Replies</a></span></span><ol id="c3560032856719631115-ra" class="thread-chrome thread-expanded"><div></div><div id="c3560032856719631115-continue" class="continue"><a class="comment-reply" target="_self" data-comment-id="3560032856719631115">Reply</a></div></ol></div></div><div class="comment-replybox-single" id="c3560032856719631115-ce"></div></li><li class="comment" id="c6439467160834438875"><div class="avatar-image-container"><img src="//blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhrMnjHgHoJHDC9d9-E06MQ2oUFsqGmJ1-wUL-UDIquXLhuyo0ed3hehszNSmM5U7AP_idlcrubYzmTNKKHWoPjr3nehYIKScvTGyg3XqDQ4aau7ylfzJKHadcnabZq9g/s45-c/bbaracus1.jpg" alt=""/></div><div class="comment-block"><div class="comment-header"><cite class="user"><a href="https://www.blogger.com/profile/00237000467642673561" rel="nofollow">The Fake &quot;BA Baracus&quot;</a></cite><span class="icon user "></span><span class="datetime secondary-text"><a rel="nofollow" href="https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html?showComment=1272306574941#c6439467160834438875">April 26, 2010 at 11:29&#8239;AM</a></span></div><p class="comment-content">Great point on asymmetry of CAP. I think CAP is asymmetrical in the probabilities of different failures. Complete network partitioning is very very rare in current days system with redundant network switches. It would be nice to redefine PACELC with some of chances of failure information too.</p><span class="comment-actions secondary-text"><a class="comment-reply" target="_self" data-comment-id="6439467160834438875">Reply</a><span class="item-control blog-admin blog-admin pid-399953794"><a target="_self" href="https://www.blogger.com/comment/delete/8899645800948009496/6439467160834438875">Delete</a></span></span></div><div class="comment-replies"><div id="c6439467160834438875-rt" class="comment-thread inline-thread hidden"><span class="thread-toggle thread-expanded"><span class="thread-arrow"></span><span class="thread-count"><a target="_self">Replies</a></span></span><ol id="c6439467160834438875-ra" class="thread-chrome thread-expanded"><div></div><div id="c6439467160834438875-continue" class="continue"><a class="comment-reply" target="_self" data-comment-id="6439467160834438875">Reply</a></div></ol></div></div><div class="comment-replybox-single" id="c6439467160834438875-ce"></div></li><li class="comment" id="c4629733641871847626"><div class="avatar-image-container"><img src="//1.bp.blogspot.com/_qrMboPMYHRo/SaIWnX_PxRI/AAAAAAAAAAM/Rqjk9B9HuD0/S45-s35/m_hogan.jpg" alt=""/></div><div class="comment-block"><div class="comment-header"><cite class="user"><a href="https://www.blogger.com/profile/01845589449311132532" rel="nofollow">Mike Hogan</a></cite><span class="icon user "></span><span class="datetime secondary-text"><a rel="nofollow" href="https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html?showComment=1272308112625#c4629733641871847626">April 26, 2010 at 11:55&#8239;AM</a></span></div><p class="comment-content">Let me &#39;splain, no time for that, let me sum up: you can have CaP, where it is somewhat available, or AP....c where it is eventually consistent, but we&#39;re ignoring Latency. Adding latency results in the CLAP theory, as evidenced by PNUTS (versus CLAP as evidenced by peeing razor blades, after sleeping with some yahoo, which can be resolved with few doses of penicillin).</p><span class="comment-actions secondary-text"><a class="comment-reply" target="_self" data-comment-id="4629733641871847626">Reply</a><span class="item-control blog-admin blog-admin pid-1047939743"><a target="_self" href="https://www.blogger.com/comment/delete/8899645800948009496/4629733641871847626">Delete</a></span></span></div><div class="comment-replies"><div id="c4629733641871847626-rt" class="comment-thread inline-thread hidden"><span class="thread-toggle thread-expanded"><span class="thread-arrow"></span><span class="thread-count"><a target="_self">Replies</a></span></span><ol id="c4629733641871847626-ra" class="thread-chrome thread-expanded"><div></div><div id="c4629733641871847626-continue" class="continue"><a class="comment-reply" target="_self" data-comment-id="4629733641871847626">Reply</a></div></ol></div></div><div class="comment-replybox-single" id="c4629733641871847626-ce"></div></li><li class="comment" id="c230119442023870008"><div class="avatar-image-container"><img src="//www.blogger.com/img/blogger_logo_round_35.png" alt=""/></div><div class="comment-block"><div class="comment-header"><cite class="user"><a href="https://www.blogger.com/profile/01472055225510767527" rel="nofollow">Unknown</a></cite><span class="icon user "></span><span class="datetime secondary-text"><a rel="nofollow" href="https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html?showComment=1272308399656#c230119442023870008">April 26, 2010 at 11:59&#8239;AM</a></span></div><p class="comment-content">Great post Daniel. Have you had a chance to read about how MongoDB&#39;s design for distributing data? Their distribution model seems similar to PNUTS. MongoDB&#39;s auto-sharding / replicas are still in alpha, but I hear the team is shooting for a July production release.</p><span class="comment-actions secondary-text"><a class="comment-reply" target="_self" data-comment-id="230119442023870008">Reply</a><span class="item-control blog-admin blog-admin pid-1926461968"><a target="_self" href="https://www.blogger.com/comment/delete/8899645800948009496/230119442023870008">Delete</a></span></span></div><div class="comment-replies"><div id="c230119442023870008-rt" class="comment-thread inline-thread hidden"><span class="thread-toggle thread-expanded"><span class="thread-arrow"></span><span class="thread-count"><a target="_self">Replies</a></span></span><ol id="c230119442023870008-ra" class="thread-chrome thread-expanded"><div></div><div id="c230119442023870008-continue" class="continue"><a class="comment-reply" target="_self" data-comment-id="230119442023870008">Reply</a></div></ol></div></div><div class="comment-replybox-single" id="c230119442023870008-ce"></div></li><li class="comment" id="c8943017883479433580"><div class="avatar-image-container"><img src="//www.blogger.com/img/blogger_logo_round_35.png" alt=""/></div><div class="comment-block"><div class="comment-header"><cite class="user"><a href="https://www.blogger.com/profile/01988879957050547488" rel="nofollow">Toby</a></cite><span class="icon user "></span><span class="datetime secondary-text"><a rel="nofollow" href="https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html?showComment=1272309665305#c8943017883479433580">April 26, 2010 at 12:21&#8239;PM</a></span></div><p class="comment-content">Great article Daniel -- thanks for mentioning Sherpa.<br><br>It&#39;s worth pointing out that since the PNUTS paper was written, we&#39;ve added the ability to slide the consistency tradeoff even further down to get to more availability.<br><br>Our goal is be a general purpose distributed datastore, and as such we need to provide our users with the ability to make the right tradeoffs for their application.</p><span class="comment-actions secondary-text"><a class="comment-reply" target="_self" data-comment-id="8943017883479433580">Reply</a><span class="item-control blog-admin blog-admin pid-1041795702"><a target="_self" href="https://www.blogger.com/comment/delete/8899645800948009496/8943017883479433580">Delete</a></span></span></div><div class="comment-replies"><div id="c8943017883479433580-rt" class="comment-thread inline-thread hidden"><span class="thread-toggle thread-expanded"><span class="thread-arrow"></span><span class="thread-count"><a target="_self">Replies</a></span></span><ol id="c8943017883479433580-ra" class="thread-chrome thread-expanded"><div></div><div id="c8943017883479433580-continue" class="continue"><a class="comment-reply" target="_self" data-comment-id="8943017883479433580">Reply</a></div></ol></div></div><div class="comment-replybox-single" id="c8943017883479433580-ce"></div></li><li class="comment" id="c78387774893905797"><div class="avatar-image-container"><img src="//resources.blogblog.com/img/blank.gif" alt=""/></div><div class="comment-block"><div class="comment-header"><cite class="user">Anonymous</cite><span class="icon user "></span><span class="datetime secondary-text"><a rel="nofollow" href="https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html?showComment=1272311350559#c78387774893905797">April 26, 2010 at 12:49&#8239;PM</a></span></div><p class="comment-content">interesting that you bring latency into the game... it&#39;s surely a valid concern but I don&#39;t know too many people that are using the larger systems (hbase, vertica (although, I&#39;ve def. done 30-40k requests/second w/vertica) ) for live reporting like you&#39;d do for msyql, now some of the smaller systems using key-value storage such as redis out-perform against sql day in and day out..</p><span class="comment-actions secondary-text"><a class="comment-reply" target="_self" data-comment-id="78387774893905797">Reply</a><span class="item-control blog-admin blog-admin pid-290883198"><a target="_self" href="https://www.blogger.com/comment/delete/8899645800948009496/78387774893905797">Delete</a></span></span></div><div class="comment-replies"><div id="c78387774893905797-rt" class="comment-thread inline-thread hidden"><span class="thread-toggle thread-expanded"><span class="thread-arrow"></span><span class="thread-count"><a target="_self">Replies</a></span></span><ol id="c78387774893905797-ra" class="thread-chrome thread-expanded"><div></div><div id="c78387774893905797-continue" class="continue"><a class="comment-reply" target="_self" data-comment-id="78387774893905797">Reply</a></div></ol></div></div><div class="comment-replybox-single" id="c78387774893905797-ce"></div></li><li class="comment" id="c2730651562866417460"><div class="avatar-image-container"><img src="//www.blogger.com/img/blogger_logo_round_35.png" alt=""/></div><div class="comment-block"><div class="comment-header"><cite class="user"><a href="https://www.blogger.com/profile/16753133043157018521" rel="nofollow">Daniel Abadi</a></cite><span class="icon user blog-author"></span><span class="datetime secondary-text"><a rel="nofollow" href="https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html?showComment=1272311631977#c2730651562866417460">April 26, 2010 at 12:53&#8239;PM</a></span></div><p class="comment-content">Thanks for the feedback (to everyone who has commented above). Peter, I heard Mike Dirolf talk about MongoDB at New England Database Summit back in January, but I haven&#8217;t had a chance to play with it yet. MongoDB has been getting a lot of buzz recently though.<br><br>Toby, do you have a sense of what percentage of your users within Yahoo prefer the timeline consistency option, what percentage prefer to tradeoff additional consistency for availability?</p><span class="comment-actions secondary-text"><a class="comment-reply" target="_self" data-comment-id="2730651562866417460">Reply</a><span class="item-control blog-admin blog-admin pid-2045359914"><a target="_self" href="https://www.blogger.com/comment/delete/8899645800948009496/2730651562866417460">Delete</a></span></span></div><div class="comment-replies"><div id="c2730651562866417460-rt" class="comment-thread inline-thread hidden"><span class="thread-toggle thread-expanded"><span class="thread-arrow"></span><span class="thread-count"><a target="_self">Replies</a></span></span><ol id="c2730651562866417460-ra" class="thread-chrome thread-expanded"><div></div><div id="c2730651562866417460-continue" class="continue"><a class="comment-reply" target="_self" data-comment-id="2730651562866417460">Reply</a></div></ol></div></div><div class="comment-replybox-single" id="c2730651562866417460-ce"></div></li><li class="comment" id="c1364113206250781107"><div class="avatar-image-container"><img src="//www.blogger.com/img/blogger_logo_round_35.png" alt=""/></div><div class="comment-block"><div class="comment-header"><cite class="user"><a href="https://www.blogger.com/profile/13887011787167135588" rel="nofollow">Unknown</a></cite><span class="icon user "></span><span class="datetime secondary-text"><a rel="nofollow" href="https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html?showComment=1272311752027#c1364113206250781107">April 26, 2010 at 12:55&#8239;PM</a></span></div><p class="comment-content">Excellent! I guess that GenieDB is a PA/EC system - in a non-partitioned environment we&#39;re immediately consistent (although the intrepid yet latency-hungry can optionally turn that off on a per-operation basis to get PA/EL); yet if the network partitions, we drop the consistency to remain available (reads and writes can proceed, but writes may not show up for a while, and writes from the other side of the partition of course can&#39;t show up until communications are restored).<br><br>For more info, see our white paper on the matter at http://blog.geniedb.com/2010/04/17/whitepaper-beating-the-cap-thereom/</p><span class="comment-actions secondary-text"><a class="comment-reply" target="_self" data-comment-id="1364113206250781107">Reply</a><span class="item-control blog-admin blog-admin pid-103465063"><a target="_self" href="https://www.blogger.com/comment/delete/8899645800948009496/1364113206250781107">Delete</a></span></span></div><div class="comment-replies"><div id="c1364113206250781107-rt" class="comment-thread inline-thread hidden"><span class="thread-toggle thread-expanded"><span class="thread-arrow"></span><span class="thread-count"><a target="_self">Replies</a></span></span><ol id="c1364113206250781107-ra" class="thread-chrome thread-expanded"><div></div><div id="c1364113206250781107-continue" class="continue"><a class="comment-reply" target="_self" data-comment-id="1364113206250781107">Reply</a></div></ol></div></div><div class="comment-replybox-single" id="c1364113206250781107-ce"></div></li><li class="comment" id="c5996080465172933245"><div class="avatar-image-container"><img src="//resources.blogblog.com/img/blank.gif" alt=""/></div><div class="comment-block"><div class="comment-header"><cite class="user">Anonymous</cite><span class="icon user "></span><span class="datetime secondary-text"><a rel="nofollow" href="https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html?showComment=1272327366169#c5996080465172933245">April 26, 2010 at 5:16&#8239;PM</a></span></div><p class="comment-content">The price of even 2PC across 2 or more Yahoo-Google or MS data centers is not that high as the author thinks: it is the order of several ms - not hundreds ms. Usually, these data centers are connected by multiple GBs links with minimum number of intermediate routers - so the only limit is the speed of light.</p><span class="comment-actions secondary-text"><a class="comment-reply" target="_self" data-comment-id="5996080465172933245">Reply</a><span class="item-control blog-admin blog-admin pid-290883198"><a target="_self" href="https://www.blogger.com/comment/delete/8899645800948009496/5996080465172933245">Delete</a></span></span></div><div class="comment-replies"><div id="c5996080465172933245-rt" class="comment-thread inline-thread hidden"><span class="thread-toggle thread-expanded"><span class="thread-arrow"></span><span class="thread-count"><a target="_self">Replies</a></span></span><ol id="c5996080465172933245-ra" class="thread-chrome thread-expanded"><div></div><div id="c5996080465172933245-continue" class="continue"><a class="comment-reply" target="_self" data-comment-id="5996080465172933245">Reply</a></div></ol></div></div><div class="comment-replybox-single" id="c5996080465172933245-ce"></div></li><li class="comment" id="c6367433646647286392"><div class="avatar-image-container"><img src="//www.blogger.com/img/blogger_logo_round_35.png" alt=""/></div><div class="comment-block"><div class="comment-header"><cite class="user"><a href="https://www.blogger.com/profile/01988879957050547488" rel="nofollow">Toby</a></cite><span class="icon user "></span><span class="datetime secondary-text"><a rel="nofollow" href="https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html?showComment=1272328471208#c6367433646647286392">April 26, 2010 at 5:34&#8239;PM</a></span></div><p class="comment-content">Hi Daniel,<br><br>About 30% of our users choose consistency over availability -- this is definitely a surprise. <br><br>We suspect this might be skewed by people porting applications that were originally written for single-mastered mysql.<br><br>-Toby</p><span class="comment-actions secondary-text"><a class="comment-reply" target="_self" data-comment-id="6367433646647286392">Reply</a><span class="item-control blog-admin blog-admin pid-1041795702"><a target="_self" href="https://www.blogger.com/comment/delete/8899645800948009496/6367433646647286392">Delete</a></span></span></div><div class="comment-replies"><div id="c6367433646647286392-rt" class="comment-thread inline-thread hidden"><span class="thread-toggle thread-expanded"><span class="thread-arrow"></span><span class="thread-count"><a target="_self">Replies</a></span></span><ol id="c6367433646647286392-ra" class="thread-chrome thread-expanded"><div></div><div id="c6367433646647286392-continue" class="continue"><a class="comment-reply" target="_self" data-comment-id="6367433646647286392">Reply</a></div></ol></div></div><div class="comment-replybox-single" id="c6367433646647286392-ce"></div></li><li class="comment" id="c1147560505329286889"><div class="avatar-image-container"><img src="//2.bp.blogspot.com/-Zj3j5HaIl2E/ZQ4L6rIrPyI/AAAAAAAAt3E/2woSU7M8ImcOPEWVnPc3mYyWbtNeHyO-wCK4BGAYYCw/s35/1975067_10152057247028527_535202432_n%252B%2525281%252529.jpg" alt=""/></div><div class="comment-block"><div class="comment-header"><cite class="user"><a href="https://www.blogger.com/profile/09590445221922043181" rel="nofollow">Mark Callaghan</a></cite><span class="icon user "></span><span class="datetime secondary-text"><a rel="nofollow" href="https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html?showComment=1272333263511#c1147560505329286889">April 26, 2010 at 6:54&#8239;PM</a></span></div><p class="comment-content">CAP is a frequent source of confusion for me.<br><br>The CAP paper from Lynch et al provides definitions for availability and partition tolerance. Are you using the traditional meanings for these terms rather than what is defined in the paper? See http://mysqlha.blogspot.com/2010/04/cap-theorem.html.<br><br>I remember the difference between CA and CP using the content from Brewer&#39;s slides -- XA provides CA, majority protocol provides CP. But in that case, I then end up thinking that CP is a superset of CA, so my understanding is a work in progress.<br><br>A cross country round trip is much closer to 100ms than hundreds of ms. <br><br>Optimized Paxos can do commit in one round trip, not two (see http://en.wikipedia.org/wiki/Paxos_algorithm#Multi-Paxos). Many web services can tolerate that latency assuming transactions are structured with that in mind (VoltDB has similar constraints for high-performance OLTP).</p><span class="comment-actions secondary-text"><a class="comment-reply" target="_self" data-comment-id="1147560505329286889">Reply</a><span class="item-control blog-admin blog-admin pid-232741330"><a target="_self" href="https://www.blogger.com/comment/delete/8899645800948009496/1147560505329286889">Delete</a></span></span></div><div class="comment-replies"><div id="c1147560505329286889-rt" class="comment-thread inline-thread hidden"><span class="thread-toggle thread-expanded"><span class="thread-arrow"></span><span class="thread-count"><a target="_self">Replies</a></span></span><ol id="c1147560505329286889-ra" class="thread-chrome thread-expanded"><div></div><div id="c1147560505329286889-continue" class="continue"><a class="comment-reply" target="_self" data-comment-id="1147560505329286889">Reply</a></div></ol></div></div><div class="comment-replybox-single" id="c1147560505329286889-ce"></div></li><li class="comment" id="c9025875734716044831"><div class="avatar-image-container"><img src="//www.blogger.com/img/blogger_logo_round_35.png" alt=""/></div><div class="comment-block"><div class="comment-header"><cite class="user"><a href="https://www.blogger.com/profile/16753133043157018521" rel="nofollow">Daniel Abadi</a></cite><span class="icon user blog-author"></span><span class="datetime secondary-text"><a rel="nofollow" href="https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html?showComment=1272342022457#c9025875734716044831">April 26, 2010 at 9:20&#8239;PM</a></span></div><p class="comment-content">Alaric, I&#39;m pleased to see that PACELC can be applied to GenieDB :)<br><br>Toby, thanks for the data.<br><br>3a4ot, I think you overestimate the speed of light.<br><br>Mark,<br><br>Whether you use traditional definitions or the definitions from the Gilbert and Lynch paper (which I linked to when alluding to the definition of consistency in the PNUTS and CAP section), the difference between CA and CP are are either minor or nonexistent when it comes to building a distributed system. The difference between CA and CP hasn&#39;t affected the design of any system that I know of. All the action and decision making is regarding CA/CP vs AP.<br><br>I strongly agree that 2PC is not necessary for consistency in general (which I think I mentioned in the original post). I also agree that some systems would rather pay a single round trip latency rather than give up consistency in the absence of failures or partitions. PA/EC systems (and even PC/EC systems) certainly have practical applications in the real world.</p><span class="comment-actions secondary-text"><a class="comment-reply" target="_self" data-comment-id="9025875734716044831">Reply</a><span class="item-control blog-admin blog-admin pid-2045359914"><a target="_self" href="https://www.blogger.com/comment/delete/8899645800948009496/9025875734716044831">Delete</a></span></span></div><div class="comment-replies"><div id="c9025875734716044831-rt" class="comment-thread inline-thread hidden"><span class="thread-toggle thread-expanded"><span class="thread-arrow"></span><span class="thread-count"><a target="_self">Replies</a></span></span><ol id="c9025875734716044831-ra" class="thread-chrome thread-expanded"><div></div><div id="c9025875734716044831-continue" class="continue"><a class="comment-reply" target="_self" data-comment-id="9025875734716044831">Reply</a></div></ol></div></div><div class="comment-replybox-single" id="c9025875734716044831-ce"></div></li><li class="comment" id="c973143469684701750"><div class="avatar-image-container"><img src="//2.bp.blogspot.com/-Zj3j5HaIl2E/ZQ4L6rIrPyI/AAAAAAAAt3E/2woSU7M8ImcOPEWVnPc3mYyWbtNeHyO-wCK4BGAYYCw/s35/1975067_10152057247028527_535202432_n%252B%2525281%252529.jpg" alt=""/></div><div class="comment-block"><div class="comment-header"><cite class="user"><a href="https://www.blogger.com/profile/09590445221922043181" rel="nofollow">Mark Callaghan</a></cite><span class="icon user "></span><span class="datetime secondary-text"><a rel="nofollow" href="https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html?showComment=1272371661626#c973143469684701750">April 27, 2010 at 5:34&#8239;AM</a></span></div><p class="comment-content">The differences between CA and CP are significant to me. <br><br>Protocols like XA provide CA and protocols like Paxos provide CP. CP &amp; CA systems are running in production today but most of the R&amp;D is on CP.<br><br>See page 4 from Brewer&#39;s keynote for examples of each - http://www.cs.berkeley.edu/~brewer/cs262b-2004/PODC-keynote.pdf</p><span class="comment-actions secondary-text"><a class="comment-reply" target="_self" data-comment-id="973143469684701750">Reply</a><span class="item-control blog-admin blog-admin pid-232741330"><a target="_self" href="https://www.blogger.com/comment/delete/8899645800948009496/973143469684701750">Delete</a></span></span></div><div class="comment-replies"><div id="c973143469684701750-rt" class="comment-thread inline-thread hidden"><span class="thread-toggle thread-expanded"><span class="thread-arrow"></span><span class="thread-count"><a target="_self">Replies</a></span></span><ol id="c973143469684701750-ra" class="thread-chrome thread-expanded"><div></div><div id="c973143469684701750-continue" class="continue"><a class="comment-reply" target="_self" data-comment-id="973143469684701750">Reply</a></div></ol></div></div><div class="comment-replybox-single" id="c973143469684701750-ce"></div></li><li class="comment" id="c8036357726004651264"><div class="avatar-image-container"><img src="//blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiKeLKQU_diWTlHu3hr9YG4qmXqYInTR0sbRvcQrBDBJbkyUaMMRnVGCuvjE_cSrMlRZ5gUVyAzXieRFDaRiXOmbxfvDlSs5kZWhuAxLCC0hSa6Y1n1APUZa2fIQvWoYA/s45-c/IMG_2050.JPG.jpg" alt=""/></div><div class="comment-block"><div class="comment-header"><cite class="user"><a href="https://www.blogger.com/profile/07193759050963768511" rel="nofollow">Taylor</a></cite><span class="icon user "></span><span class="datetime secondary-text"><a rel="nofollow" href="https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html?showComment=1272416110543#c8036357726004651264">April 27, 2010 at 5:55&#8239;PM</a></span></div><p class="comment-content">Excellent.  I had the same feeling when I blogged about classifying systems by CAP. I too found myself struggling to understand the true difference between a CA and a CP system. It always felt like the difference boiled down to the system itself - how it handled the partition so I introduced a fudge factor I called recovery - how does the system recover from the missing CAP.   Your solution is better. <br><br>However I think there may be a missing dimension - causal vs non causal C. It sounds like PNUTS provides ordered C but there are ways to provide causaul updates while relaxing L.</p><span class="comment-actions secondary-text"><a class="comment-reply" target="_self" data-comment-id="8036357726004651264">Reply</a><span class="item-control blog-admin blog-admin pid-1873227330"><a target="_self" href="https://www.blogger.com/comment/delete/8899645800948009496/8036357726004651264">Delete</a></span></span></div><div class="comment-replies"><div id="c8036357726004651264-rt" class="comment-thread inline-thread hidden"><span class="thread-toggle thread-expanded"><span class="thread-arrow"></span><span class="thread-count"><a target="_self">Replies</a></span></span><ol id="c8036357726004651264-ra" class="thread-chrome thread-expanded"><div></div><div id="c8036357726004651264-continue" class="continue"><a class="comment-reply" target="_self" data-comment-id="8036357726004651264">Reply</a></div></ol></div></div><div class="comment-replybox-single" id="c8036357726004651264-ce"></div></li><li class="comment" id="c993411357831541660"><div class="avatar-image-container"><img src="//www.blogger.com/img/blogger_logo_round_35.png" alt=""/></div><div class="comment-block"><div class="comment-header"><cite class="user"><a href="https://www.blogger.com/profile/13468811705676599388" rel="nofollow">Agoglife</a></cite><span class="icon user "></span><span class="datetime secondary-text"><a rel="nofollow" href="https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html?showComment=1272506648636#c993411357831541660">April 28, 2010 at 7:04&#8239;PM</a></span></div><p class="comment-content">Well written, and good post. For the lesser intellects like me, this smoothly presents why developing the current buzz nosql dbs easy</p><span class="comment-actions secondary-text"><a class="comment-reply" target="_self" data-comment-id="993411357831541660">Reply</a><span class="item-control blog-admin blog-admin pid-1485739672"><a target="_self" href="https://www.blogger.com/comment/delete/8899645800948009496/993411357831541660">Delete</a></span></span></div><div class="comment-replies"><div id="c993411357831541660-rt" class="comment-thread inline-thread hidden"><span class="thread-toggle thread-expanded"><span class="thread-arrow"></span><span class="thread-count"><a target="_self">Replies</a></span></span><ol id="c993411357831541660-ra" class="thread-chrome thread-expanded"><div></div><div id="c993411357831541660-continue" class="continue"><a class="comment-reply" target="_self" data-comment-id="993411357831541660">Reply</a></div></ol></div></div><div class="comment-replybox-single" id="c993411357831541660-ce"></div></li><li class="comment" id="c915597062657818479"><div class="avatar-image-container"><img src="//www.blogger.com/img/blogger_logo_round_35.png" alt=""/></div><div class="comment-block"><div class="comment-header"><cite class="user"><a href="https://www.blogger.com/profile/07741401713418002168" rel="nofollow">Mike McCartney</a></cite><span class="icon user "></span><span class="datetime secondary-text"><a rel="nofollow" href="https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html?showComment=1272519579579#c915597062657818479">April 28, 2010 at 10:39&#8239;PM</a></span></div><p class="comment-content">Hmmm... PACELC has an E for &quot;else&quot; but no I for &quot;if&quot; which makes me have to re-interpret the abbreviation every time i look at it.  Perhaps this would be more immediately interpretable if it was <br><br>   P?(A|C):(L|C)<br><br>;-)</p><span class="comment-actions secondary-text"><a class="comment-reply" target="_self" data-comment-id="915597062657818479">Reply</a><span class="item-control blog-admin blog-admin pid-786106252"><a target="_self" href="https://www.blogger.com/comment/delete/8899645800948009496/915597062657818479">Delete</a></span></span></div><div class="comment-replies"><div id="c915597062657818479-rt" class="comment-thread inline-thread hidden"><span class="thread-toggle thread-expanded"><span class="thread-arrow"></span><span class="thread-count"><a target="_self">Replies</a></span></span><ol id="c915597062657818479-ra" class="thread-chrome thread-expanded"><div></div><div id="c915597062657818479-continue" class="continue"><a class="comment-reply" target="_self" data-comment-id="915597062657818479">Reply</a></div></ol></div></div><div class="comment-replybox-single" id="c915597062657818479-ce"></div></li><li class="comment" id="c8160775765567407178"><div class="avatar-image-container"><img src="//www.blogger.com/img/blogger_logo_round_35.png" alt=""/></div><div class="comment-block"><div class="comment-header"><cite class="user"><a href="https://www.blogger.com/profile/16532680122488153560" rel="nofollow">vgb</a></cite><span class="icon user "></span><span class="datetime secondary-text"><a rel="nofollow" href="https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html?showComment=1272912662374#c8160775765567407178">May 3, 2010 at 11:51&#8239;AM</a></span></div><p class="comment-content">---<br>The difference between CA and CP hasn&#39;t affected the design of any system that I know of.<br>---<br><br>I agree with pretty much everything else you said, but I don&#39;t agree with this one. If you assume that the network link never partitions, there are simplified system designs you can choose. For example: most EMC storage arrays I know of are 2 node systems at the frontend with a shared SAS network at the backend to get to the actual data on disk, with an extra link between them for private communication. But the 2 nodes don&#39;t really worry so much about partition (presumably because it&#39;s the same chassis etc). To me, this is a distributed system that chose CA, and not worry about P at all, and I can see how the array design is simplified because of that.<br><br>But your point is valid, and you can teach a CP system to be CA system with a bit of extra work and no semantic difference w.r.t the client of the system.</p><span class="comment-actions secondary-text"><a class="comment-reply" target="_self" data-comment-id="8160775765567407178">Reply</a><span class="item-control blog-admin blog-admin pid-575447959"><a target="_self" href="https://www.blogger.com/comment/delete/8899645800948009496/8160775765567407178">Delete</a></span></span></div><div class="comment-replies"><div id="c8160775765567407178-rt" class="comment-thread inline-thread hidden"><span class="thread-toggle thread-expanded"><span class="thread-arrow"></span><span class="thread-count"><a target="_self">Replies</a></span></span><ol id="c8160775765567407178-ra" class="thread-chrome thread-expanded"><div></div><div id="c8160775765567407178-continue" class="continue"><a class="comment-reply" target="_self" data-comment-id="8160775765567407178">Reply</a></div></ol></div></div><div class="comment-replybox-single" id="c8160775765567407178-ce"></div></li><li class="comment" id="c8230067397657056220"><div class="avatar-image-container"><img src="//www.blogger.com/img/blogger_logo_round_35.png" alt=""/></div><div class="comment-block"><div class="comment-header"><cite class="user"><a href="https://www.blogger.com/profile/05813723076139741714" rel="nofollow">Simon Griffiths</a></cite><span class="icon user "></span><span class="datetime secondary-text"><a rel="nofollow" href="https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html?showComment=1272962750789#c8230067397657056220">May 4, 2010 at 1:45&#8239;AM</a></span></div><p class="comment-content">One approach in a split-brain situation is (assuming at least three datacentres) to use a quorum approach where the service can continue as long as one of the service partitions holds a majority (defined as more than half) of the service. Increasing numbers of data-centres and maintaining an odd number increases the availability to the point where availability would only be compromised in an extremely improbable circumstance.<br><br>Only where the largest group of service-partitions cannot form a quorum would the service become unavailable. With large (five or more) globally distributed data-centres then if there is no group of three that can communicate then this would suggest some sort of extreme failure that perhaps it&#39;s best that the service does not continue.<br><br>So, it would seem to me that the trade-off in this scenario is one of performance - i.e. in all likely scenarios there will be no loss of consistency nor availability, but simply one of the aggregate performance of the service.</p><span class="comment-actions secondary-text"><a class="comment-reply" target="_self" data-comment-id="8230067397657056220">Reply</a><span class="item-control blog-admin blog-admin pid-1905672522"><a target="_self" href="https://www.blogger.com/comment/delete/8899645800948009496/8230067397657056220">Delete</a></span></span></div><div class="comment-replies"><div id="c8230067397657056220-rt" class="comment-thread inline-thread hidden"><span class="thread-toggle thread-expanded"><span class="thread-arrow"></span><span class="thread-count"><a target="_self">Replies</a></span></span><ol id="c8230067397657056220-ra" class="thread-chrome thread-expanded"><div></div><div id="c8230067397657056220-continue" class="continue"><a class="comment-reply" target="_self" data-comment-id="8230067397657056220">Reply</a></div></ol></div></div><div class="comment-replybox-single" id="c8230067397657056220-ce"></div></li><li class="comment" id="c2811607598029544040"><div class="avatar-image-container"><img src="//www.blogger.com/img/blogger_logo_round_35.png" alt=""/></div><div class="comment-block"><div class="comment-header"><cite class="user"><a href="https://www.blogger.com/profile/05396525237916588223" rel="nofollow">Unknown DBA</a></cite><span class="icon user "></span><span class="datetime secondary-text"><a rel="nofollow" href="https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html?showComment=1285794793931#c2811607598029544040">September 29, 2010 at 2:13&#8239;PM</a></span></div><p class="comment-content">Good post.  I think CAP, like ACID and BASE, is a bit contrived.  It seems to me that there&#39;s a bit of stretch to make the acronyms pronounceable and &quot;catchy&quot;.  I think it confuses people (self included) because of that.  IMHO, CAP, ACID, BASE are all still good for providing context and shouldn&#39;t be taken quite so literally.  However, I am starting to like PACELC now as well.  :-)</p><span class="comment-actions secondary-text"><a class="comment-reply" target="_self" data-comment-id="2811607598029544040">Reply</a><span class="item-control blog-admin blog-admin pid-286436091"><a target="_self" href="https://www.blogger.com/comment/delete/8899645800948009496/2811607598029544040">Delete</a></span></span></div><div class="comment-replies"><div id="c2811607598029544040-rt" class="comment-thread inline-thread hidden"><span class="thread-toggle thread-expanded"><span class="thread-arrow"></span><span class="thread-count"><a target="_self">Replies</a></span></span><ol id="c2811607598029544040-ra" class="thread-chrome thread-expanded"><div></div><div id="c2811607598029544040-continue" class="continue"><a class="comment-reply" target="_self" data-comment-id="2811607598029544040">Reply</a></div></ol></div></div><div class="comment-replybox-single" id="c2811607598029544040-ce"></div></li><li class="comment" id="c5471739085167793783"><div class="avatar-image-container"><img src="//blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiDN6iQY3cDk3yC-v-NE7HQjBbEdjnDlTHC32elAmYbr-TmPAWeM2vaYgPJZwUju9UjXNMfiG7bh-sbV4TA01Kvcj-bcDJee2nZSOGKESy2yJU5bD_NsfbtWCg_LZUA00sgGnhFehwckjE2dTi4ngQohMKoov4wER7v7OgamYafHjMiRzU/s45/jpXj7wdW_400x400.jpg" alt=""/></div><div class="comment-block"><div class="comment-header"><cite class="user"><a href="https://www.blogger.com/profile/07842046940394980130" rel="nofollow">Murat</a></cite><span class="icon user "></span><span class="datetime secondary-text"><a rel="nofollow" href="https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html?showComment=1287503594170#c5471739085167793783">October 19, 2010 at 8:53&#8239;AM</a></span></div><p class="comment-content">I really liked the PACELC model much better than the CAP explanations I have seen so far. I used it in my recent summary of a Paxos variant for WANs. http://muratbuffalo.blogspot.com/2010/10/mencius-building-efficient-replicated.html<br><br>Thanks Dan. Great post.</p><span class="comment-actions secondary-text"><a class="comment-reply" target="_self" data-comment-id="5471739085167793783">Reply</a><span class="item-control blog-admin blog-admin pid-1680302806"><a target="_self" href="https://www.blogger.com/comment/delete/8899645800948009496/5471739085167793783">Delete</a></span></span></div><div class="comment-replies"><div id="c5471739085167793783-rt" class="comment-thread inline-thread hidden"><span class="thread-toggle thread-expanded"><span class="thread-arrow"></span><span class="thread-count"><a target="_self">Replies</a></span></span><ol id="c5471739085167793783-ra" class="thread-chrome thread-expanded"><div></div><div id="c5471739085167793783-continue" class="continue"><a class="comment-reply" target="_self" data-comment-id="5471739085167793783">Reply</a></div></ol></div></div><div class="comment-replybox-single" id="c5471739085167793783-ce"></div></li><li class="comment" id="c6707621803690783157"><div class="avatar-image-container"><img src="//4.bp.blogspot.com/_52ysiS4RTp0/Saud_v9wyOI/AAAAAAAAAEU/tx3n1BoHRWQ/S45-s35/375252015_9f07ff733f_m.jpg" alt=""/></div><div class="comment-block"><div class="comment-header"><cite class="user"><a href="https://www.blogger.com/profile/08360285774352781059" rel="nofollow">Masood Mortazavi</a></cite><span class="icon user "></span><span class="datetime secondary-text"><a rel="nofollow" href="https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html?showComment=1292750140439#c6707621803690783157">December 19, 2010 at 1:15&#8239;AM</a></span></div><p class="comment-content">CAP seems, to me, to mean that you need to trade-off the three dimensions, not that you need to only choose two of the three. The latter view is too simplistic. In reality, each pair of the three can be traded off against each other. (In the triangle model, approaching any of the vertices makes you more distant from the other two.)</p><span class="comment-actions secondary-text"><a class="comment-reply" target="_self" data-comment-id="6707621803690783157">Reply</a><span class="item-control blog-admin blog-admin pid-1168580513"><a target="_self" href="https://www.blogger.com/comment/delete/8899645800948009496/6707621803690783157">Delete</a></span></span></div><div class="comment-replies"><div id="c6707621803690783157-rt" class="comment-thread inline-thread hidden"><span class="thread-toggle thread-expanded"><span class="thread-arrow"></span><span class="thread-count"><a target="_self">Replies</a></span></span><ol id="c6707621803690783157-ra" class="thread-chrome thread-expanded"><div></div><div id="c6707621803690783157-continue" class="continue"><a class="comment-reply" target="_self" data-comment-id="6707621803690783157">Reply</a></div></ol></div></div><div class="comment-replybox-single" id="c6707621803690783157-ce"></div></li><li class="comment" id="c1140751229924770321"><div class="avatar-image-container"><img src="//4.bp.blogspot.com/_52ysiS4RTp0/Saud_v9wyOI/AAAAAAAAAEU/tx3n1BoHRWQ/S45-s35/375252015_9f07ff733f_m.jpg" alt=""/></div><div class="comment-block"><div class="comment-header"><cite class="user"><a href="https://www.blogger.com/profile/08360285774352781059" rel="nofollow">Masood Mortazavi</a></cite><span class="icon user "></span><span class="datetime secondary-text"><a rel="nofollow" href="https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html?showComment=1292750755376#c1140751229924770321">December 19, 2010 at 1:25&#8239;AM</a></span></div><p class="comment-content">More generally, &quot;A&quot; in CAP stands for operational availability, which can subsume how well (according to latency, throughput, etc. metrics) a system is available for operations.</p><span class="comment-actions secondary-text"><a class="comment-reply" target="_self" data-comment-id="1140751229924770321">Reply</a><span class="item-control blog-admin blog-admin pid-1168580513"><a target="_self" href="https://www.blogger.com/comment/delete/8899645800948009496/1140751229924770321">Delete</a></span></span></div><div class="comment-replies"><div id="c1140751229924770321-rt" class="comment-thread inline-thread hidden"><span class="thread-toggle thread-expanded"><span class="thread-arrow"></span><span class="thread-count"><a target="_self">Replies</a></span></span><ol id="c1140751229924770321-ra" class="thread-chrome thread-expanded"><div></div><div id="c1140751229924770321-continue" class="continue"><a class="comment-reply" target="_self" data-comment-id="1140751229924770321">Reply</a></div></ol></div></div><div class="comment-replybox-single" id="c1140751229924770321-ce"></div></li><li class="comment" id="c7995726397884532630"><div class="avatar-image-container"><img src="//www.blogger.com/img/blogger_logo_round_35.png" alt=""/></div><div class="comment-block"><div class="comment-header"><cite class="user"><a href="https://www.blogger.com/profile/03248680368129494096" rel="nofollow">Markus</a></cite><span class="icon user "></span><span class="datetime secondary-text"><a rel="nofollow" href="https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html?showComment=1294735408938#c7995726397884532630">January 11, 2011 at 12:43&#8239;AM</a></span></div><p class="comment-content">Hi Daniel,<br><br>I just found out about your blog post. I think you are right. I guess that part of the confusion around the CAP theorem comes from an unclear understanding of what C, A, and P actually mean.<br><br>Imho, it does not make much sense to talk about consistency without a specific application or system architecture in mind. For example, in the case of a relational database, consistency usually equals integrity constraints &amp; atomic transactions; in the case of Dynamo/Cassandra it is specified by the N,R,W configuration of the quorum protocol (or hard-wired consistency level); et cetera.<br><br>In a similar sense, when defining availability, there should be a time constraint (e.g. if the ping does not return after 2 secs, the app is down). Everything in between [0, 2] is the &quot;availability spectrum&quot;, aka latency. Apparently, it is again application specific what the upper bound should be and when we talk about latency as opposed to availability.<br><br>I agree that from a client perspective there is no difference between unavailability due to server failure and unavailability due to network partition. However, different repair mechanisms will be used in either case so it might make sense to differentiate when looking from a system perspective (?)<br><br>Thoughts?<br><br>Thank you,<br><br>Markus</p><span class="comment-actions secondary-text"><a class="comment-reply" target="_self" data-comment-id="7995726397884532630">Reply</a><span class="item-control blog-admin blog-admin pid-1243222653"><a target="_self" href="https://www.blogger.com/comment/delete/8899645800948009496/7995726397884532630">Delete</a></span></span></div><div class="comment-replies"><div id="c7995726397884532630-rt" class="comment-thread inline-thread hidden"><span class="thread-toggle thread-expanded"><span class="thread-arrow"></span><span class="thread-count"><a target="_self">Replies</a></span></span><ol id="c7995726397884532630-ra" class="thread-chrome thread-expanded"><div></div><div id="c7995726397884532630-continue" class="continue"><a class="comment-reply" target="_self" data-comment-id="7995726397884532630">Reply</a></div></ol></div></div><div class="comment-replybox-single" id="c7995726397884532630-ce"></div></li><li class="comment" id="c3666352910376154292"><div class="avatar-image-container"><img src="//resources.blogblog.com/img/blank.gif" alt=""/></div><div class="comment-block"><div class="comment-header"><cite class="user">Anonymous</cite><span class="icon user "></span><span class="datetime secondary-text"><a rel="nofollow" href="https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html?showComment=1294865754968#c3666352910376154292">January 12, 2011 at 12:55&#8239;PM</a></span></div><p class="comment-content">This was so interesting that I wrote a blog entry about it.  See http://danweinreb.org/blog/improving-the-pacelc-taxonomy<br><br>Markus, using integrity constraints is not the right way to think of it.  Just because the DBMS&#39;s integrity constraints are met does not mean that the data is correct.</p><span class="comment-actions secondary-text"><a class="comment-reply" target="_self" data-comment-id="3666352910376154292">Reply</a><span class="item-control blog-admin blog-admin pid-290883198"><a target="_self" href="https://www.blogger.com/comment/delete/8899645800948009496/3666352910376154292">Delete</a></span></span></div><div class="comment-replies"><div id="c3666352910376154292-rt" class="comment-thread inline-thread hidden"><span class="thread-toggle thread-expanded"><span class="thread-arrow"></span><span class="thread-count"><a target="_self">Replies</a></span></span><ol id="c3666352910376154292-ra" class="thread-chrome thread-expanded"><div></div><div id="c3666352910376154292-continue" class="continue"><a class="comment-reply" target="_self" data-comment-id="3666352910376154292">Reply</a></div></ol></div></div><div class="comment-replybox-single" id="c3666352910376154292-ce"></div></li><li class="comment" id="c1685358182575451894"><div class="avatar-image-container"><img src="//www.blogger.com/img/blogger_logo_round_35.png" alt=""/></div><div class="comment-block"><div class="comment-header"><cite class="user"><a href="https://www.blogger.com/profile/11452247999156925669" rel="nofollow">John Cowan</a></cite><span class="icon user "></span><span class="datetime secondary-text"><a rel="nofollow" href="https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html?showComment=1294869411739#c1685358182575451894">January 12, 2011 at 1:56&#8239;PM</a></span></div><p class="comment-content">On integrity vs. correctness: at a former employer of mine, an internal study estimated that about 50% of all non-financial entries in the company&#39;s various data sources (conventional and relational DBMSs, spreadsheets, etc.) were incorrect: misspelled names, obsolete addresses, etc.</p><span class="comment-actions secondary-text"><a class="comment-reply" target="_self" data-comment-id="1685358182575451894">Reply</a><span class="item-control blog-admin blog-admin pid-245764950"><a target="_self" href="https://www.blogger.com/comment/delete/8899645800948009496/1685358182575451894">Delete</a></span></span></div><div class="comment-replies"><div id="c1685358182575451894-rt" class="comment-thread inline-thread hidden"><span class="thread-toggle thread-expanded"><span class="thread-arrow"></span><span class="thread-count"><a target="_self">Replies</a></span></span><ol id="c1685358182575451894-ra" class="thread-chrome thread-expanded"><div></div><div id="c1685358182575451894-continue" class="continue"><a class="comment-reply" target="_self" data-comment-id="1685358182575451894">Reply</a></div></ol></div></div><div class="comment-replybox-single" id="c1685358182575451894-ce"></div></li><li class="comment" id="c5910323627094554468"><div class="avatar-image-container"><img src="//www.blogger.com/img/blogger_logo_round_35.png" alt=""/></div><div class="comment-block"><div class="comment-header"><cite class="user"><a href="https://www.blogger.com/profile/16753133043157018521" rel="nofollow">Daniel Abadi</a></cite><span class="icon user blog-author"></span><span class="datetime secondary-text"><a rel="nofollow" href="https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html?showComment=1294895834716#c5910323627094554468">January 12, 2011 at 9:17&#8239;PM</a></span></div><p class="comment-content">It&#39;s good to see the discussion pick up again. Markus, I agree that consistency can mean different things for different applications, and this can cause confusion. Dan, I added a comment to your post.</p><span class="comment-actions secondary-text"><a class="comment-reply" target="_self" data-comment-id="5910323627094554468">Reply</a><span class="item-control blog-admin blog-admin pid-2045359914"><a target="_self" href="https://www.blogger.com/comment/delete/8899645800948009496/5910323627094554468">Delete</a></span></span></div><div class="comment-replies"><div id="c5910323627094554468-rt" class="comment-thread inline-thread hidden"><span class="thread-toggle thread-expanded"><span class="thread-arrow"></span><span class="thread-count"><a target="_self">Replies</a></span></span><ol id="c5910323627094554468-ra" class="thread-chrome thread-expanded"><div></div><div id="c5910323627094554468-continue" class="continue"><a class="comment-reply" target="_self" data-comment-id="5910323627094554468">Reply</a></div></ol></div></div><div class="comment-replybox-single" id="c5910323627094554468-ce"></div></li><li class="comment" id="c6826301109327497040"><div class="avatar-image-container"><img src="//blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiDN6iQY3cDk3yC-v-NE7HQjBbEdjnDlTHC32elAmYbr-TmPAWeM2vaYgPJZwUju9UjXNMfiG7bh-sbV4TA01Kvcj-bcDJee2nZSOGKESy2yJU5bD_NsfbtWCg_LZUA00sgGnhFehwckjE2dTi4ngQohMKoov4wER7v7OgamYafHjMiRzU/s45/jpXj7wdW_400x400.jpg" alt=""/></div><div class="comment-block"><div class="comment-header"><cite class="user"><a href="https://www.blogger.com/profile/07842046940394980130" rel="nofollow">Murat</a></cite><span class="icon user "></span><span class="datetime secondary-text"><a rel="nofollow" href="https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html?showComment=1296243919203#c6826301109327497040">January 28, 2011 at 11:45&#8239;AM</a></span></div><p class="comment-content">Yet another paper summary/review where I had to resort to the PACELC model.<br>http://muratbuffalo.blogspot.com/2011/01/lessons-from-giant-scale-services.html</p><span class="comment-actions secondary-text"><a class="comment-reply" target="_self" data-comment-id="6826301109327497040">Reply</a><span class="item-control blog-admin blog-admin pid-1680302806"><a target="_self" href="https://www.blogger.com/comment/delete/8899645800948009496/6826301109327497040">Delete</a></span></span></div><div class="comment-replies"><div id="c6826301109327497040-rt" class="comment-thread inline-thread hidden"><span class="thread-toggle thread-expanded"><span class="thread-arrow"></span><span class="thread-count"><a target="_self">Replies</a></span></span><ol id="c6826301109327497040-ra" class="thread-chrome thread-expanded"><div></div><div id="c6826301109327497040-continue" class="continue"><a class="comment-reply" target="_self" data-comment-id="6826301109327497040">Reply</a></div></ol></div></div><div class="comment-replybox-single" id="c6826301109327497040-ce"></div></li><li class="comment" id="c1747952790502112440"><div class="avatar-image-container"><img src="//www.blogger.com/img/blogger_logo_round_35.png" alt=""/></div><div class="comment-block"><div class="comment-header"><cite class="user"><a href="https://www.blogger.com/profile/02147975079574069135" rel="nofollow">maha</a></cite><span class="icon user "></span><span class="datetime secondary-text"><a rel="nofollow" href="https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html?showComment=1303016843407#c1747952790502112440">April 16, 2011 at 10:07&#8239;PM</a></span></div><p class="comment-content">I&#39;ll never stop to learn from you Dr.Abadi. Thanks,</p><span class="comment-actions secondary-text"><a class="comment-reply" target="_self" data-comment-id="1747952790502112440">Reply</a><span class="item-control blog-admin blog-admin pid-1152676677"><a target="_self" href="https://www.blogger.com/comment/delete/8899645800948009496/1747952790502112440">Delete</a></span></span></div><div class="comment-replies"><div id="c1747952790502112440-rt" class="comment-thread inline-thread hidden"><span class="thread-toggle thread-expanded"><span class="thread-arrow"></span><span class="thread-count"><a target="_self">Replies</a></span></span><ol id="c1747952790502112440-ra" class="thread-chrome thread-expanded"><div></div><div id="c1747952790502112440-continue" class="continue"><a class="comment-reply" target="_self" data-comment-id="1747952790502112440">Reply</a></div></ol></div></div><div class="comment-replybox-single" id="c1747952790502112440-ce"></div></li><li class="comment" id="c851834930976034899"><div class="avatar-image-container"><img src="//www.blogger.com/img/blogger_logo_round_35.png" alt=""/></div><div class="comment-block"><div class="comment-header"><cite class="user"><a href="https://www.blogger.com/profile/15656196494721168483" rel="nofollow">Unknown</a></cite><span class="icon user "></span><span class="datetime secondary-text"><a rel="nofollow" href="https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html?showComment=1303868401748#c851834930976034899">April 26, 2011 at 6:40&#8239;PM</a></span></div><p class="comment-content">Great post. However, latency and availability are also correlated. One could argue that loss of availability is merely high latency. Thus, PACELC can be reduced to PACEAC. This new formulation calls out what I see as the central contribution in your argument, which is that systems do not have to mindlessly couple the behavior they exhibit when the network is partitioned with the behavior they exhibit when it is not partitioned. The trade off made by PNUTS in decoupling the two is interesting, but what I would most like to see is PAEC - a system that provides consistency when the network is not partitioned, and only relaxes consistency when and as needed to deal with network partition. In other words, I would like a system that makes an effort to achieve consistency at the expense of some latency, but then falls back when it detects that the network is down and deals with any inconsistencies introduced through conflict resolution later on. With this behavior, the system takes advantage of the opportunity to avoid inconsistency whenever possible, and only pays the price of inconsistency when forced to do so to provide availability, i.e., to provide reasonable latency.</p><span class="comment-actions secondary-text"><a class="comment-reply" target="_self" data-comment-id="851834930976034899">Reply</a><span class="item-control blog-admin blog-admin pid-794691641"><a target="_self" href="https://www.blogger.com/comment/delete/8899645800948009496/851834930976034899">Delete</a></span></span></div><div class="comment-replies"><div id="c851834930976034899-rt" class="comment-thread inline-thread hidden"><span class="thread-toggle thread-expanded"><span class="thread-arrow"></span><span class="thread-count"><a target="_self">Replies</a></span></span><ol id="c851834930976034899-ra" class="thread-chrome thread-expanded"><div></div><div id="c851834930976034899-continue" class="continue"><a class="comment-reply" target="_self" data-comment-id="851834930976034899">Reply</a></div></ol></div></div><div class="comment-replybox-single" id="c851834930976034899-ce"></div></li><li class="comment" id="c7145870157044382342"><div class="avatar-image-container"><img src="//www.blogger.com/img/blogger_logo_round_35.png" alt=""/></div><div class="comment-block"><div class="comment-header"><cite class="user"><a href="https://www.blogger.com/profile/11749751465694238954" rel="nofollow">Abdulla Faraz</a></cite><span class="icon user "></span><span class="datetime secondary-text"><a rel="nofollow" href="https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html?showComment=1315739654226#c7145870157044382342">September 11, 2011 at 4:14&#8239;AM</a></span></div><p class="comment-content">I must&#39;ve misunderstood the point, but isn&#39;t latency the reason why we need distributed systems in the first place?</p><span class="comment-actions secondary-text"><a class="comment-reply" target="_self" data-comment-id="7145870157044382342">Reply</a><span class="item-control blog-admin blog-admin pid-214562019"><a target="_self" href="https://www.blogger.com/comment/delete/8899645800948009496/7145870157044382342">Delete</a></span></span></div><div class="comment-replies"><div id="c7145870157044382342-rt" class="comment-thread inline-thread hidden"><span class="thread-toggle thread-expanded"><span class="thread-arrow"></span><span class="thread-count"><a target="_self">Replies</a></span></span><ol id="c7145870157044382342-ra" class="thread-chrome thread-expanded"><div></div><div id="c7145870157044382342-continue" class="continue"><a class="comment-reply" target="_self" data-comment-id="7145870157044382342">Reply</a></div></ol></div></div><div class="comment-replybox-single" id="c7145870157044382342-ce"></div></li><li class="comment" id="c2056383000884014361"><div class="avatar-image-container"><img src="//resources.blogblog.com/img/blank.gif" alt=""/></div><div class="comment-block"><div class="comment-header"><cite class="user">Anonymous</cite><span class="icon user "></span><span class="datetime secondary-text"><a rel="nofollow" href="https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html?showComment=1319649253744#c2056383000884014361">October 26, 2011 at 10:14&#8239;AM</a></span></div><p class="comment-content">&#8220;consistent and tolerant of network partitions, but not available&#8221; is not strange at all. When there is strict consistency, your data is not available unless your data is replicated in a distributed system. This is the case. There is nothing strange about it and several entities are using this model, take banks and financial industry. Amazon used to favor this as well. Perhaps, you have a misunderstanding of this model.</p><span class="comment-actions secondary-text"><a class="comment-reply" target="_self" data-comment-id="2056383000884014361">Reply</a><span class="item-control blog-admin blog-admin pid-290883198"><a target="_self" href="https://www.blogger.com/comment/delete/8899645800948009496/2056383000884014361">Delete</a></span></span></div><div class="comment-replies"><div id="c2056383000884014361-rt" class="comment-thread inline-thread hidden"><span class="thread-toggle thread-expanded"><span class="thread-arrow"></span><span class="thread-count"><a target="_self">Replies</a></span></span><ol id="c2056383000884014361-ra" class="thread-chrome thread-expanded"><div></div><div id="c2056383000884014361-continue" class="continue"><a class="comment-reply" target="_self" data-comment-id="2056383000884014361">Reply</a></div></ol></div></div><div class="comment-replybox-single" id="c2056383000884014361-ce"></div></li><li class="comment" id="c8936440582095578641"><div class="avatar-image-container"><img src="//www.blogger.com/img/blogger_logo_round_35.png" alt=""/></div><div class="comment-block"><div class="comment-header"><cite class="user"><a href="https://www.blogger.com/profile/17608709029549888584" rel="nofollow">Christopher</a></cite><span class="icon user "></span><span class="datetime secondary-text"><a rel="nofollow" href="https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html?showComment=1327582128531#c8936440582095578641">January 26, 2012 at 4:48&#8239;AM</a></span></div><p class="comment-content">As I understand it, you&#39;re saying PNUTS is PA/EL for reading, but PC/EC for writing?<br><br>Thus, going back to CP or AP,  it&#39;s AP for reading and CP for writing. (with the implication that dropping C can give L - as is done for reading).  <br><br>Am I right in thinking that PNUTS can give low latency reads when partitioned?  That&#39;s not obvious from saying it&#39;s PA/EL, which suggests low latency is only achieved when not partitioned, as it&#39;s only in the Else clause.</p><span class="comment-actions secondary-text"><a class="comment-reply" target="_self" data-comment-id="8936440582095578641">Reply</a><span class="item-control blog-admin blog-admin pid-1807331174"><a target="_self" href="https://www.blogger.com/comment/delete/8899645800948009496/8936440582095578641">Delete</a></span></span></div><div class="comment-replies"><div id="c8936440582095578641-rt" class="comment-thread inline-thread hidden"><span class="thread-toggle thread-expanded"><span class="thread-arrow"></span><span class="thread-count"><a target="_self">Replies</a></span></span><ol id="c8936440582095578641-ra" class="thread-chrome thread-expanded"><div></div><div id="c8936440582095578641-continue" class="continue"><a class="comment-reply" target="_self" data-comment-id="8936440582095578641">Reply</a></div></ol></div></div><div class="comment-replybox-single" id="c8936440582095578641-ce"></div></li><li class="comment" id="c1469950035498816652"><div class="avatar-image-container"><img src="//www.blogger.com/img/blogger_logo_round_35.png" alt=""/></div><div class="comment-block"><div class="comment-header"><cite class="user"><a href="https://www.blogger.com/profile/13140567555148625255" rel="nofollow">Unknown</a></cite><span class="icon user "></span><span class="datetime secondary-text"><a rel="nofollow" href="https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html?showComment=1356262245793#c1469950035498816652">December 23, 2012 at 3:30&#8239;AM</a></span></div><p class="comment-content">I really liked this post. It made me reflect more about the CAP theorem which I always saw as something with a restricted practical usefulness. That&#39;s because the tradeoff points in any solution, or more specifically their consequences, depend on the required usage scenarios and on the concrete system design. Still it was great food for thought, and it is true that this is about a pattern, which has a  predefined set of tradeoffs that need to be considered. I posted myself on this subject:<br>http://architectedsystems.blogspot.de/2012/12/cap-and-other-tradeoffs.html<br></p><span class="comment-actions secondary-text"><a class="comment-reply" target="_self" data-comment-id="1469950035498816652">Reply</a><span class="item-control blog-admin blog-admin pid-83563757"><a target="_self" href="https://www.blogger.com/comment/delete/8899645800948009496/1469950035498816652">Delete</a></span></span></div><div class="comment-replies"><div id="c1469950035498816652-rt" class="comment-thread inline-thread hidden"><span class="thread-toggle thread-expanded"><span class="thread-arrow"></span><span class="thread-count"><a target="_self">Replies</a></span></span><ol id="c1469950035498816652-ra" class="thread-chrome thread-expanded"><div></div><div id="c1469950035498816652-continue" class="continue"><a class="comment-reply" target="_self" data-comment-id="1469950035498816652">Reply</a></div></ol></div></div><div class="comment-replybox-single" id="c1469950035498816652-ce"></div></li><li class="comment" id="c3151198229911897202"><div class="avatar-image-container"><img src="//www.blogger.com/img/blogger_logo_round_35.png" alt=""/></div><div class="comment-block"><div class="comment-header"><cite class="user"><a href="https://www.blogger.com/profile/13123052099912825525" rel="nofollow">A_flj_</a></cite><span class="icon user "></span><span class="datetime secondary-text"><a rel="nofollow" href="https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html?showComment=1366197564450#c3151198229911897202">April 17, 2013 at 4:19&#8239;AM</a></span></div><p class="comment-content">PNUTS doesn&#39;t even have a homepage, with downloads, docs, a forum or a mailing list, or anything like it. Small wonder, then, that it&#39;s almost unknown.<br></p><span class="comment-actions secondary-text"><a class="comment-reply" target="_self" data-comment-id="3151198229911897202">Reply</a><span class="item-control blog-admin blog-admin pid-534303332"><a target="_self" href="https://www.blogger.com/comment/delete/8899645800948009496/3151198229911897202">Delete</a></span></span></div><div class="comment-replies"><div id="c3151198229911897202-rt" class="comment-thread inline-thread hidden"><span class="thread-toggle thread-expanded"><span class="thread-arrow"></span><span class="thread-count"><a target="_self">Replies</a></span></span><ol id="c3151198229911897202-ra" class="thread-chrome thread-expanded"><div></div><div id="c3151198229911897202-continue" class="continue"><a class="comment-reply" target="_self" data-comment-id="3151198229911897202">Reply</a></div></ol></div></div><div class="comment-replybox-single" id="c3151198229911897202-ce"></div></li><li class="comment" id="c3804325263478825864"><div class="avatar-image-container"><img src="//www.blogger.com/img/blogger_logo_round_35.png" alt=""/></div><div class="comment-block"><div class="comment-header"><cite class="user"><a href="https://www.blogger.com/profile/01029851101914367025" rel="nofollow">David Stewart Zink</a></cite><span class="icon user "></span><span class="datetime secondary-text"><a rel="nofollow" href="https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html?showComment=1402069200758#c3804325263478825864">June 6, 2014 at 8:40&#8239;AM</a></span></div><p class="comment-content">True Network Partitions are a joke problem, but the P in the CAP theorem really stands for &quot;Bad networking&quot;, i.e. &quot;arbitrary message loss or failure&quot; or unreliable latency, etc.<br><br>True partitions are a joke because:<br><br>If clients are partitioned from your servers, then CAP will not help you; you have no service for those clients. If clients are partitioned from some servers they should use the ones they can access (but access protocol needs to enforce that).<br><br>The first soluble problem case is when servers are partitioned in two (Quorum/SubQuorum) classes, but clients can see all servers. If sub-quorum servers refuse service, and clients try multiple servers before giving up, then CAP (but not L) is maintained.<br><br>And so it goes. But my point is that unreliable messaging is the actual meaning of P in Brewer&#39;s theorem, and by my standards two server clusters communicating over WAN between continents are in a Permanent state of Partition.<br><br>Which means that in a way I agree with Mr Abadi, though I conceptualize it more like this:<br><br>There is a more fundamental theorem(^*) that two databases cannot be reliably synchronized across an unreliable messaging network (aka IP). In practice this means that any DB-network can be rendered non-C through (malicious, generally) P. I.e. the entire CAP theorem is a sick joke.<br><br>However, all is not lost, because we ignore the &quot;proof&quot; case and recall Stephen J Gould&#39;s definition of Scientific Fact. It is in fact possible to factually synchronize DBs to any level of certainty by trading in latency (except in the face of malicious P).<br><br>Not to go all real-world on you, but if you are selling the Mona-Lisa online, you have no choice but to have a single point of failure for completing the final transaction. There are strategies to move that single point, but doing so automatically without human intervention will have at least one failure mode. (with human intervention doesn&#39;t guarantee success, but does make it not-analyzable).<br><br>(*) [ IIRC: given DBs A &amp; B, both known to be in state S0: A transitions to S1; A&amp;B communicate with unreliable messages (either unknown arrival or unknown latency) in order for B to transition to S1. It is impossible for B to &quot;know&quot; that A knows that B has transitioned to S1 (i.e. knowledge of synchrony is actually forbidden).<br><br>Imagine a (two-phase commit) protocol such that A&amp;B serve S only so long as they are synchronized; when unsynchronized they queue requests and await synchronization. A receives update, begins queueing requests, communicates update to B; when they are synchronized again, they process their queues. Such a protocol can never be &quot;honestly&quot; implemented. ]</p><span class="comment-actions secondary-text"><a class="comment-reply" target="_self" data-comment-id="3804325263478825864">Reply</a><span class="item-control blog-admin blog-admin pid-969553914"><a target="_self" href="https://www.blogger.com/comment/delete/8899645800948009496/3804325263478825864">Delete</a></span></span></div><div class="comment-replies"><div id="c3804325263478825864-rt" class="comment-thread inline-thread hidden"><span class="thread-toggle thread-expanded"><span class="thread-arrow"></span><span class="thread-count"><a target="_self">Replies</a></span></span><ol id="c3804325263478825864-ra" class="thread-chrome thread-expanded"><div></div><div id="c3804325263478825864-continue" class="continue"><a class="comment-reply" target="_self" data-comment-id="3804325263478825864">Reply</a></div></ol></div></div><div class="comment-replybox-single" id="c3804325263478825864-ce"></div></li><li class="comment" id="c6080488421370235298"><div class="avatar-image-container"><img src="//blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgetFp3tT-Ldc1pk142SF4kelBw6rrWqaEje26AmgwZA-CnBmeeFtSYb8Lg-bJSUYA4tnaG62sraU_Krv1FBf3opHON4W8kXdeVDLXrCfmkltqcjnU-T-zL51sK8BD72UE/s45-c/Lloyd.jpg" alt=""/></div><div class="comment-block"><div class="comment-header"><cite class="user"><a href="https://www.blogger.com/profile/16916110515875732512" rel="nofollow">Lloyd</a></cite><span class="icon user "></span><span class="datetime secondary-text"><a rel="nofollow" href="https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html?showComment=1410055533687#c6080488421370235298">September 6, 2014 at 7:05&#8239;PM</a></span></div><p class="comment-content">This article and comments are very interesting. You are discussing synching Distributed DBs using the PACELC protocol theory.  This is all understandable when the DB nodes are all interconnected by very high speed transmission lines directly connected  and you have maybe 50 to 100 nodes. But is this scalable to 100,000 nodes? Some how I am not sure.<br><br>What I am curious about is a completely Decentralized Network Database that uses a common Internet Wi-Fi connection speed of 15 to 20 MB/s. Does the theory work with say 500 million nodes?<br><br>Just wondering...<br><br>Lloyd</p><span class="comment-actions secondary-text"><a class="comment-reply" target="_self" data-comment-id="6080488421370235298">Reply</a><span class="item-control blog-admin blog-admin pid-1031230491"><a target="_self" href="https://www.blogger.com/comment/delete/8899645800948009496/6080488421370235298">Delete</a></span></span></div><div class="comment-replies"><div id="c6080488421370235298-rt" class="comment-thread inline-thread hidden"><span class="thread-toggle thread-expanded"><span class="thread-arrow"></span><span class="thread-count"><a target="_self">Replies</a></span></span><ol id="c6080488421370235298-ra" class="thread-chrome thread-expanded"><div></div><div id="c6080488421370235298-continue" class="continue"><a class="comment-reply" target="_self" data-comment-id="6080488421370235298">Reply</a></div></ol></div></div><div class="comment-replybox-single" id="c6080488421370235298-ce"></div></li></ol><div id="top-continue" class="continue"><a class="comment-reply" target="_self">Add comment</a></div><div class="comment-replybox-thread" id="top-ce"></div><div class="loadmore hidden" data-post-id="5926754179729515588"><a target="_self">Load more...</a></div></div>
+</div>
+</div>
+<p class='comment-footer'>
+<div class='comment-form'>
+<a name='comment-form'></a>
+<p>
+</p>
+<a href='https://www.blogger.com/comment/frame/8899645800948009496?po=5926754179729515588&hl=en&saa=85391&origin=https://dbmsmusings.blogspot.com' id='comment-editor-src'></a>
+<iframe allowtransparency='true' class='blogger-iframe-colorize blogger-comment-from-post' frameborder='0' height='410px' id='comment-editor' name='comment-editor' src='' width='100%'></iframe>
+<script src='https://www.blogger.com/static/v1/jsbin/1345082660-comment_from_post_iframe.js' type='text/javascript'></script>
+<script type='text/javascript'>
+      BLOG_CMT_createIframe('https://www.blogger.com/rpc_relay.html');
+    </script>
+</div>
+</p>
+<div id='backlinks-container'>
+<div id='Blog1_backlinks-container'>
+</div>
+</div>
+</div>
+</div>
+
+        </div></div>
+      
+</div>
+<div class='blog-pager' id='blog-pager'>
+<span id='blog-pager-newer-link'>
+<a class='blog-pager-newer-link' href='https://dbmsmusings.blogspot.com/2010/07/quick-thoughts-on-emc-acquiring.html' id='Blog1_blog-pager-newer-link' title='Newer Post'>Newer Post</a>
+</span>
+<span id='blog-pager-older-link'>
+<a class='blog-pager-older-link' href='https://dbmsmusings.blogspot.com/2010/03/distinguishing-two-major-types-of_29.html' id='Blog1_blog-pager-older-link' title='Older Post'>Older Post</a>
+</span>
+<a class='home-link' href='https://dbmsmusings.blogspot.com/'>Home</a>
+</div>
+<div class='clear'></div>
+<div class='post-feeds'>
+<div class='feed-links'>
+Subscribe to:
+<a class='feed-link' href='https://dbmsmusings.blogspot.com/feeds/5926754179729515588/comments/default' target='_blank' type='application/atom+xml'>Post Comments (Atom)</a>
+</div>
+</div>
+</div></div>
+</div>
+</div>
+<div class='column-left-outer'>
+<div class='column-left-inner'>
+<aside>
+</aside>
+</div>
+</div>
+<div class='column-right-outer'>
+<div class='column-right-inner'>
+<aside>
+<div class='sidebar section' id='sidebar-right-1'><div class='widget Image' data-version='1' id='Image1'>
+<h2>Daniel Abadi</h2>
+<div class='widget-content'>
+<img alt='Daniel Abadi' height='449' id='Image1_img' src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhjq7IZ-b9X74S5hxbSo0XZg6tWgFnU-Tkkg2SrZbH0sRSvLi37d5oAaTx5gj3DQG6jxEcvzmQIyduk9EiMPxzlvHVgl33-67YLUpDn-ns_DrXBNbQxKRAx1EDfjo5kmrW1qGIhnxdJgZw/s1600/dan_2019.jpg' width='315'/>
+<br/>
+</div>
+<div class='clear'></div>
+</div><div class='widget Profile' data-version='1' id='Profile1'>
+<h2>About Me</h2>
+<div class='widget-content'>
+<dl class='profile-datablock'>
+<dt class='profile-data'>
+<a class='profile-name-link g-profile' href='https://www.blogger.com/profile/16753133043157018521' rel='author' style='background-image: url(//www.blogger.com/img/logo-16.png);'>
+Daniel Abadi
+</a>
+</dt>
+<dd class='profile-textblock'>Daniel Abadi is the Darnell-Kanal Professor of Computer Science at University of Maryland, College Park.  He is best-known for the development of the storage and query execution engines of the C-Store (column-oriented database) prototype, which was commercialized by Vertica and eventually acquired by Hewlett-Packard in 2011, for his HadoopDB research on fault tolerant scalable analytical database systems which was commercialized by Hadapt and acquired by Teradata in 2014, and deterministic, scalable, transactional, distributed systems such as Calvin which is currently being commercialized by <a href="https://fauna.com/">Fauna</a>. Abadi has been a recipient of a
+Churchill Scholarship, a NSF CAREER Award, a Sloan Research Fellowship, a VLDB Best Paper Award, two VLDB <b>10 year</b> Best Paper Awards, the 2008 SIGMOD Jim Gray Doctoral Dissertation Award, the 2013-2014 Yale Provost's Teaching Prize, and the 2013 VLDB Early Career Researcher Award. He received his PhD in 2008 from MIT.
+He blogs at <a href="http://dbmsmusings.blogspot.com">DBMS Musings</a> and tweets at <a href="http://www.twitter.com/daniel_abadi">@daniel_abadi</a>.</dd>
+</dl>
+<a class='profile-link' href='https://www.blogger.com/profile/16753133043157018521' rel='author'>View my complete profile</a>
+<div class='clear'></div>
+</div>
+</div></div>
+<table border='0' cellpadding='0' cellspacing='0' class='section-columns columns-2'>
+<tbody>
+<tr>
+<td class='first columns-cell'>
+<div class='sidebar section' id='sidebar-right-2-1'><div class='widget BlogArchive' data-version='1' id='BlogArchive1'>
+<h2>Blog Archive</h2>
+<div class='widget-content'>
+<div id='ArchiveList'>
+<div id='BlogArchive1_ArchiveList'>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2021/'>
+2021
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2021/03/'>
+March
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2019/'>
+2019
+</a>
+<span class='post-count' dir='ltr'>(8)</span>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2019/12/'>
+December
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2019/10/'>
+October
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2019/08/'>
+August
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2019/07/'>
+July
+</a>
+<span class='post-count' dir='ltr'>(2)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2019/06/'>
+June
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2019/05/'>
+May
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2019/01/'>
+January
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2018/'>
+2018
+</a>
+<span class='post-count' dir='ltr'>(3)</span>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2018/12/'>
+December
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2018/09/'>
+September
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2018/03/'>
+March
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2017/'>
+2017
+</a>
+<span class='post-count' dir='ltr'>(3)</span>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2017/10/'>
+October
+</a>
+<span class='post-count' dir='ltr'>(2)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2017/04/'>
+April
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2015/'>
+2015
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2015/10/'>
+October
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2012/'>
+2012
+</a>
+<span class='post-count' dir='ltr'>(4)</span>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2012/11/'>
+November
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2012/10/'>
+October
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2012/06/'>
+June
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2012/05/'>
+May
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2011/'>
+2011
+</a>
+<span class='post-count' dir='ltr'>(6)</span>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2011/12/'>
+December
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2011/10/'>
+October
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2011/07/'>
+July
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2011/05/'>
+May
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2011/03/'>
+March
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2011/02/'>
+February
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate expanded'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy toggle-open'>
+
+        &#9660;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2010/'>
+2010
+</a>
+<span class='post-count' dir='ltr'>(8)</span>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2010/12/'>
+December
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2010/08/'>
+August
+</a>
+<span class='post-count' dir='ltr'>(2)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2010/07/'>
+July
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate expanded'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy toggle-open'>
+
+        &#9660;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2010/04/'>
+April
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+<ul class='posts'>
+<li><a href='https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html'>Problems with CAP, and Yahoo&#8217;s little known NoSQL ...</a></li>
+</ul>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2010/03/'>
+March
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2010/01/'>
+January
+</a>
+<span class='post-count' dir='ltr'>(2)</span>
+</li>
+</ul>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2009/'>
+2009
+</a>
+<span class='post-count' dir='ltr'>(21)</span>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2009/12/'>
+December
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2009/11/'>
+November
+</a>
+<span class='post-count' dir='ltr'>(1)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2009/10/'>
+October
+</a>
+<span class='post-count' dir='ltr'>(2)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2009/09/'>
+September
+</a>
+<span class='post-count' dir='ltr'>(2)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2009/08/'>
+August
+</a>
+<span class='post-count' dir='ltr'>(2)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2009/07/'>
+July
+</a>
+<span class='post-count' dir='ltr'>(5)</span>
+</li>
+</ul>
+<ul class='hierarchy'>
+<li class='archivedate collapsed'>
+<a class='toggle' href='javascript:void(0)'>
+<span class='zippy'>
+
+        &#9658;&#160;
+      
+</span>
+</a>
+<a class='post-count-link' href='https://dbmsmusings.blogspot.com/2009/06/'>
+June
+</a>
+<span class='post-count' dir='ltr'>(8)</span>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div class='clear'></div>
+</div>
+</div></div>
+</td>
+<td class='columns-cell'>
+<div class='sidebar section' id='sidebar-right-2-2'><div class='widget Followers' data-version='1' id='Followers1'>
+<h2 class='title'>Followers</h2>
+<div class='widget-content'>
+<div id='Followers1-wrapper'>
+<div style='margin-right:2px;'>
+<div><script type="text/javascript" src="https://apis.google.com/js/platform.js"></script>
+<div id="followers-iframe-container"></div>
+<script type="text/javascript">
+    window.followersIframe = null;
+    function followersIframeOpen(url) {
+      gapi.load("gapi.iframes", function() {
+        if (gapi.iframes && gapi.iframes.getContext) {
+          window.followersIframe = gapi.iframes.getContext().openChild({
+            url: url,
+            where: document.getElementById("followers-iframe-container"),
+            messageHandlersFilter: gapi.iframes.CROSS_ORIGIN_IFRAMES_FILTER,
+            messageHandlers: {
+              '_ready': function(obj) {
+                window.followersIframe.getIframeEl().height = obj.height;
+              },
+              'reset': function() {
+                window.followersIframe.close();
+                followersIframeOpen("https://www.blogger.com/followers/frame/8899645800948009496?colors\x3dCgt0cmFuc3BhcmVudBILdHJhbnNwYXJlbnQaByM2NjY2NjYiByMyMTk4YTYqByNmZmZmZmYyByM2NjY2NjY6ByM2NjY2NjZCByMyMTk4YTZKByNjY2NjY2NSByMyMTk4YTZaC3RyYW5zcGFyZW50\x26pageSize\x3d21\x26hl\x3den\x26origin\x3dhttps://dbmsmusings.blogspot.com");
+              },
+              'open': function(url) {
+                window.followersIframe.close();
+                followersIframeOpen(url);
+              }
+            }
+          });
+        }
+      });
+    }
+    followersIframeOpen("https://www.blogger.com/followers/frame/8899645800948009496?colors\x3dCgt0cmFuc3BhcmVudBILdHJhbnNwYXJlbnQaByM2NjY2NjYiByMyMTk4YTYqByNmZmZmZmYyByM2NjY2NjY6ByM2NjY2NjZCByMyMTk4YTZKByNjY2NjY2NSByMyMTk4YTZaC3RyYW5zcGFyZW50\x26pageSize\x3d21\x26hl\x3den\x26origin\x3dhttps://dbmsmusings.blogspot.com");
+  </script></div>
+</div>
+</div>
+<div class='clear'></div>
+</div>
+</div></div>
+</td>
+</tr>
+</tbody>
+</table>
+<div class='sidebar no-items section' id='sidebar-right-3'></div>
+</aside>
+</div>
+</div>
+</div>
+<div style='clear: both'></div>
+<!-- columns -->
+</div>
+<!-- main -->
+</div>
+</div>
+<div class='main-cap-bottom cap-bottom'>
+<div class='cap-left'></div>
+<div class='cap-right'></div>
+</div>
+</div>
+<footer>
+<div class='footer-outer'>
+<div class='footer-cap-top cap-top'>
+<div class='cap-left'></div>
+<div class='cap-right'></div>
+</div>
+<div class='fauxborder-left footer-fauxborder-left'>
+<div class='fauxborder-right footer-fauxborder-right'></div>
+<div class='region-inner footer-inner'>
+<div class='foot no-items section' id='footer-1'></div>
+<table border='0' cellpadding='0' cellspacing='0' class='section-columns columns-2'>
+<tbody>
+<tr>
+<td class='first columns-cell'>
+<div class='foot no-items section' id='footer-2-1'></div>
+</td>
+<td class='columns-cell'>
+<div class='foot no-items section' id='footer-2-2'></div>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- outside of the include in order to lock Attribution widget -->
+<div class='foot section' id='footer-3' name='Footer'><div class='widget Attribution' data-version='1' id='Attribution1'>
+<div class='widget-content' style='text-align: center;'>
+Ethereal theme. Powered by <a href='https://www.blogger.com' target='_blank'>Blogger</a>.
+</div>
+<div class='clear'></div>
+</div></div>
+</div>
+</div>
+<div class='footer-cap-bottom cap-bottom'>
+<div class='cap-left'></div>
+<div class='cap-right'></div>
+</div>
+</div>
+</footer>
+<!-- content -->
+</div>
+</div>
+<div class='content-cap-bottom cap-bottom'>
+<div class='cap-left'></div>
+<div class='cap-right'></div>
+</div>
+</div>
+</div>
+<script type='text/javascript'>
+    window.setTimeout(function() {
+        document.body.className = document.body.className.replace('loading', '');
+      }, 10);
+  </script>
+
+<script type="text/javascript" src="https://www.blogger.com/static/v1/widgets/2792570969-widgets.js"></script>
+<script type='text/javascript'>
+window['__wavt'] = 'AOuZoY44-APTHfyTSIYx7rXp_fqeK_k8_Q:1764020059801';_WidgetManager._Init('//www.blogger.com/rearrange?blogID\x3d8899645800948009496','//dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html','8899645800948009496');
+_WidgetManager._SetDataContext([{'name': 'blog', 'data': {'blogId': '8899645800948009496', 'title': 'DBMS Musings', 'url': 'https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html', 'canonicalUrl': 'http://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html', 'homepageUrl': 'https://dbmsmusings.blogspot.com/', 'searchUrl': 'https://dbmsmusings.blogspot.com/search', 'canonicalHomepageUrl': 'http://dbmsmusings.blogspot.com/', 'blogspotFaviconUrl': 'https://dbmsmusings.blogspot.com/favicon.ico', 'bloggerUrl': 'https://www.blogger.com', 'hasCustomDomain': false, 'httpsEnabled': true, 'enabledCommentProfileImages': true, 'gPlusViewType': 'FILTERED_POSTMOD', 'adultContent': false, 'analyticsAccountNumber': 'G-WPSPKTZ8VQ', 'analytics4': true, 'encoding': 'UTF-8', 'locale': 'en', 'localeUnderscoreDelimited': 'en', 'languageDirection': 'ltr', 'isPrivate': false, 'isMobile': false, 'isMobileRequest': false, 'mobileClass': '', 'isPrivateBlog': false, 'isDynamicViewsAvailable': true, 'feedLinks': '\x3clink rel\x3d\x22alternate\x22 type\x3d\x22application/atom+xml\x22 title\x3d\x22DBMS Musings - Atom\x22 href\x3d\x22https://dbmsmusings.blogspot.com/feeds/posts/default\x22 /\x3e\n\x3clink rel\x3d\x22alternate\x22 type\x3d\x22application/rss+xml\x22 title\x3d\x22DBMS Musings - RSS\x22 href\x3d\x22https://dbmsmusings.blogspot.com/feeds/posts/default?alt\x3drss\x22 /\x3e\n\x3clink rel\x3d\x22service.post\x22 type\x3d\x22application/atom+xml\x22 title\x3d\x22DBMS Musings - Atom\x22 href\x3d\x22https://www.blogger.com/feeds/8899645800948009496/posts/default\x22 /\x3e\n\n\x3clink rel\x3d\x22alternate\x22 type\x3d\x22application/atom+xml\x22 title\x3d\x22DBMS Musings - Atom\x22 href\x3d\x22https://dbmsmusings.blogspot.com/feeds/5926754179729515588/comments/default\x22 /\x3e\n', 'meTag': '', 'adsenseHostId': 'ca-host-pub-1556223355139109', 'adsenseHasAds': false, 'adsenseAutoAds': false, 'boqCommentIframeForm': true, 'loginRedirectParam': '', 'view': '', 'dynamicViewsCommentsSrc': '//www.blogblog.com/dynamicviews/4224c15c4e7c9321/js/comments.js', 'dynamicViewsScriptSrc': '//www.blogblog.com/dynamicviews/48d454be0db742d2', 'plusOneApiSrc': 'https://apis.google.com/js/platform.js', 'disableGComments': true, 'interstitialAccepted': false, 'sharing': {'platforms': [{'name': 'Get link', 'key': 'link', 'shareMessage': 'Get link', 'target': ''}, {'name': 'Facebook', 'key': 'facebook', 'shareMessage': 'Share to Facebook', 'target': 'facebook'}, {'name': 'BlogThis!', 'key': 'blogThis', 'shareMessage': 'BlogThis!', 'target': 'blog'}, {'name': 'X', 'key': 'twitter', 'shareMessage': 'Share to X', 'target': 'twitter'}, {'name': 'Pinterest', 'key': 'pinterest', 'shareMessage': 'Share to Pinterest', 'target': 'pinterest'}, {'name': 'Email', 'key': 'email', 'shareMessage': 'Email', 'target': 'email'}], 'disableGooglePlus': true, 'googlePlusShareButtonWidth': 0, 'googlePlusBootstrap': '\x3cscript type\x3d\x22text/javascript\x22\x3ewindow.___gcfg \x3d {\x27lang\x27: \x27en\x27};\x3c/script\x3e'}, 'hasCustomJumpLinkMessage': false, 'jumpLinkMessage': 'Read more', 'pageType': 'item', 'postId': '5926754179729515588', 'pageName': 'Problems with CAP, and Yahoo\u2019s little known NoSQL system', 'pageTitle': 'DBMS Musings: Problems with CAP, and Yahoo\u2019s little known NoSQL system'}}, {'name': 'features', 'data': {}}, {'name': 'messages', 'data': {'edit': 'Edit', 'linkCopiedToClipboard': 'Link copied to clipboard!', 'ok': 'Ok', 'postLink': 'Post Link'}}, {'name': 'template', 'data': {'name': 'Ethereal', 'localizedName': 'Ethereal', 'isResponsive': false, 'isAlternateRendering': false, 'isCustom': false, 'variant': 'hummingBirds2', 'variantId': 'hummingBirds2'}}, {'name': 'view', 'data': {'classic': {'name': 'classic', 'url': '?view\x3dclassic'}, 'flipcard': {'name': 'flipcard', 'url': '?view\x3dflipcard'}, 'magazine': {'name': 'magazine', 'url': '?view\x3dmagazine'}, 'mosaic': {'name': 'mosaic', 'url': '?view\x3dmosaic'}, 'sidebar': {'name': 'sidebar', 'url': '?view\x3dsidebar'}, 'snapshot': {'name': 'snapshot', 'url': '?view\x3dsnapshot'}, 'timeslide': {'name': 'timeslide', 'url': '?view\x3dtimeslide'}, 'isMobile': false, 'title': 'Problems with CAP, and Yahoo\u2019s little known NoSQL system', 'description': 'Over the past few weeks, in my advanced database system implementation class I teach at Yale, I\u2019ve been covering the CAP theorem, its implic...', 'url': 'https://dbmsmusings.blogspot.com/2010/04/problems-with-cap-and-yahoos-little.html', 'type': 'item', 'isSingleItem': true, 'isMultipleItems': false, 'isError': false, 'isPage': false, 'isPost': true, 'isHomepage': false, 'isArchive': false, 'isLabelSearch': false, 'postId': 5926754179729515588}}]);
+_WidgetManager._RegisterWidget('_NavbarView', new _WidgetInfo('Navbar1', 'navbar', document.getElementById('Navbar1'), {}, 'displayModeFull'));
+_WidgetManager._RegisterWidget('_HeaderView', new _WidgetInfo('Header1', 'header', document.getElementById('Header1'), {}, 'displayModeFull'));
+_WidgetManager._RegisterWidget('_BlogView', new _WidgetInfo('Blog1', 'main', document.getElementById('Blog1'), {'cmtInteractionsEnabled': false, 'lightboxEnabled': true, 'lightboxModuleUrl': 'https://www.blogger.com/static/v1/jsbin/1990058615-lbx.js', 'lightboxCssUrl': 'https://www.blogger.com/static/v1/v-css/828616780-lightbox_bundle.css'}, 'displayModeFull'));
+_WidgetManager._RegisterWidget('_ImageView', new _WidgetInfo('Image1', 'sidebar-right-1', document.getElementById('Image1'), {'resize': true}, 'displayModeFull'));
+_WidgetManager._RegisterWidget('_ProfileView', new _WidgetInfo('Profile1', 'sidebar-right-1', document.getElementById('Profile1'), {}, 'displayModeFull'));
+_WidgetManager._RegisterWidget('_BlogArchiveView', new _WidgetInfo('BlogArchive1', 'sidebar-right-2-1', document.getElementById('BlogArchive1'), {'languageDirection': 'ltr', 'loadingMessage': 'Loading\x26hellip;'}, 'displayModeFull'));
+_WidgetManager._RegisterWidget('_FollowersView', new _WidgetInfo('Followers1', 'sidebar-right-2-2', document.getElementById('Followers1'), {}, 'displayModeFull'));
+_WidgetManager._RegisterWidget('_AttributionView', new _WidgetInfo('Attribution1', 'footer-3', document.getElementById('Attribution1'), {}, 'displayModeFull'));
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "timestamp": "2025-11-27T16:06:24",
+  "domains": [
+    "23_Mathematics"
+  ],
+  "updated_resources": 358,
+  "verified_resources": 358,
+  "reindex": {
+    "success": 24,
+    "failures": 0
+  },
+  "warnings": [
+    "Missing sources for domain '23_Mathematics' at C:\\Users\\Movin\\OneDrive\\Desktop\\TechLibrary\\_META\\sources\\23_Mathematics.json"
+  ]
+}

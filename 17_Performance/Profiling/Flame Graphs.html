@@ -1,0 +1,663 @@
+<html>
+<head>
+<title>Flame Graphs</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="Author" content="Brendan Gregg">
+<meta name="GENERATOR" content="Vim">
+<meta name="keywords" content="Flame Graphs,flamegraphs,performance visualization">
+<meta name="description" content="Homepage for Flame Graphs: a visualization for stack traces.">
+<meta name="viewport" content="">
+<link rel="stylesheet" href="page.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SYD11KXST1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-SYD11KXST1');
+</script>
+
+</head>
+<body>
+
+<div class="page">
+<div class="nav">
+<p class="navhdr">Brendan's site:</p>
+<a href="/overview.html">Start Here</a><br>
+<a href="/index.html">Homepage</a><br>
+<a href="/blog/index.html">Blog</a><br>
+<!-- <a href="/sitemap.html">Full Site Map</a><br> -->
+<a href="/systems-performance-2nd-edition-book.html">Sys Perf book</a><br>
+<a href="/bpf-performance-tools-book.html">BPF Perf book</a><br>
+<a href="/linuxperf.html">Linux Perf</a><br>
+<a href="/ebpf.html">eBPF Tools</a><br>
+<a href="/perf.html">perf Examples</a><br>
+<a href="/methodology.html">Perf Methods</a><br>
+<a href="/usemethod.html">USE Method</a><br>
+<a href="/tsamethod.html">TSA Method</a><br>
+<a href="/offcpuanalysis.html">Off-CPU Analysis</a><br>
+<a href="/activebenchmarking.html">Active Bench.</a><br>
+<a href="/wss.html">WSS Estimation</a><br>
+<a href="/flamegraphs.html">Flame Graphs</a><br>
+<a href="/flamescope.html">Flame Scope</a><br>
+<a href="/heatmaps.html">Heat Maps</a><br>
+<a href="/frequencytrails.html">Frequency Trails</a><br>
+<a href="/colonygraphs.html">Colony Graphs</a><br>
+<a href="/dtrace.html">DTrace Tools</a><br>
+<a href="/dtracetoolkit.html">DTraceToolkit</a><br>
+<a href="/dtkshdemos.html">DtkshDemos</a><br>
+<a href="/guessinggame.html">Guessing Game</a><br>
+<a href="/specials.html">Specials</a><br>
+<a href="/books.html">Books</a><br>
+<a href="/sites.html">Other Sites</a><br>
+
+<br>
+<p class="navhdr">This Page:</p>
+<a href="flamegraphs.html">Flame Graphs</a><br>
+&nbsp; <a href="#Summary">Summary</a><br>
+&nbsp; <a href="#Presentation">Presentation</a><br>
+&nbsp; <a href="#OperatingSystems">OSes</a><br>
+&nbsp; <a href="#Variations">Variations</a><br>
+&nbsp; <a href="#Origin">Origin</a><br>
+&nbsp; <a href="#Updates">Updates</a><br>
+<p class="navhdr2">Flame Graphs:</p>
+<a href="FlameGraphs/cpuflamegraphs.html">CPU</a><br> 
+<a href="/blog/2024-10-29/ai-flame-graphs.html">AI/GPU</a><br> 
+<a href="FlameGraphs/memoryflamegraphs.html">Memory</a><br> 
+<a href="FlameGraphs/offcpuflamegraphs.html">Off-CPU</a><br> 
+<a href="FlameGraphs/hotcoldflamegraphs.html">Hot/Cold</a><br> 
+<a href="/blog/2014-11-09/differential-flame-graphs.html">Differential</a><br> 
+</div>
+
+<div class="recent">
+<!-- (this is for /index.html etc) recent books: -->
+<!-- <center><a href="https://informit.com/sale/booksgiving"><img border=0 width=180 src="/Images/booksgiving2021.jpg"></center><br><b>Book sale until Dec 1, 2021: 55% off for 2 or more</b></a><br><br> -->
+<center><a href="/systems-performance-2nd-edition-book.html"><img src="/Images/sysperf2nd_bookcover_360.jpg" width=180></a><br><font size=-2><i><a href="/systems-performance-2nd-edition-book.html">Systems Performance 2nd Ed.</a></i></font></center><br><br>
+
+<center><a href="/bpf-performance-tools-book.html"><img src="/Images/bpfperftools_bookcover_360.jpg" width=180></a><br><font size=-2><i><a href="/bpf-performance-tools-book.html">BPF Performance Tools book</a></i></font></center>
+<!--
+<br><center><a href="https://www.portal.reinvent.awsevents.com/connect/search.ww?#loadSearch-searchPhrase=OPN303&searchType=session&tc=0&sortBy=abbreviationSort&p="><img src="/Images/Speaker/reInvent2019_200.jpg" width=180" border=0></a><br><font size=-2><i>I'm speaking at <a href="https://www.portal.reinvent.awsevents.com/connect/search.ww?#loadSearch-searchPhrase=OPN303&searchType=session&tc=0&sortBy=abbreviationSort&p=">AWS re:Invent 2019</a></i></font></center>
+-->
+<br>
+
+Recent posts:<br>
+<ul style="padding-left:18px">
+  
+	   <li class="recent">22 Nov 2025 &raquo;<br>
+	   <a href="/blog/2025-11-22/intel-is-listening.html">  
+	   Intel is listening, don't waste your shot</a></li>
+  
+	   <li class="recent">17 Nov 2025 &raquo;<br>
+	   <a href="/blog/2025-11-17/third-stage-engineering.html">  
+	   Third Stage Engineering</a></li>
+  
+	   <li class="recent">04 Aug 2025 &raquo;<br>
+	   <a href="/blog/2025-08-04/when-to-hire-a-computer-performance-engineering-team-2025-part1.html">  
+	   When to Hire a Computer Performance Engineering Team (2025) part 1 of 2</a></li>
+  
+	   <li class="recent">22 May 2025 &raquo;<br>
+	   <a href="/blog/2025-05-22/3-years-of-extremely-remote-work.html">  
+	   3 Years of Extremely Remote Work</a></li>
+  
+	   <li class="recent">01 May 2025 &raquo;<br>
+	   <a href="/blog/2025-05-01/doom-gpu-flame-graphs.html">  
+	   Doom GPU Flame Graphs</a></li>
+  
+	   <li class="recent">29 Oct 2024 &raquo;<br>
+	   <a href="/blog/2024-10-29/ai-flame-graphs.html">  
+	   AI Flame Graphs</a></li>
+  
+	   <li class="recent">22 Jul 2024 &raquo;<br>
+	   <a href="/blog/2024-07-22/no-more-blue-fridays.html">  
+	   No More Blue Fridays</a></li>
+  
+	   <li class="recent">24 Mar 2024 &raquo;<br>
+	   <a href="/blog/2024-03-24/linux-crisis-tools.html">  
+	   Linux Crisis Tools</a></li>
+  
+	   <li class="recent">17 Mar 2024 &raquo;<br>
+	   <a href="/blog/2024-03-17/the-return-of-the-frame-pointers.html">  
+	   The Return of the Frame Pointers</a></li>
+  
+	   <li class="recent">10 Mar 2024 &raquo;<br>
+	   <a href="/blog/2024-03-10/ebpf-documentary.html">  
+	   eBPF Documentary</a></li>
+  
+	   <li class="recent">28 Apr 2023 &raquo;<br>
+	   <a href="/blog/2023-04-28/ebpf-security-issues.html">  
+	   eBPF Observability Tools Are Not Security Tools</a></li>
+  
+	   <li class="recent">01 Mar 2023 &raquo;<br>
+	   <a href="/blog/2023-03-01/computer-performance-future-2022.html">  
+	   USENIX SREcon APAC 2022: Computing Performance: What's on the Horizon</a></li>
+  
+	   <li class="recent">17 Feb 2023 &raquo;<br>
+	   <a href="/blog/2023-02-17/srecon-apac-2023.html">  
+	   USENIX SREcon APAC 2023: CFP</a></li>
+  
+	   <li class="recent">02 May 2022 &raquo;<br>
+	   <a href="/blog/2022-05-02/brendan-at-intel.html">  
+	   Brendan@Intel.com</a></li>
+  
+	   <li class="recent">15 Apr 2022 &raquo;<br>
+	   <a href="/blog/2022-04-15/netflix-farewell-1.html">  
+	   Netflix End of Series 1</a></li>
+  
+	   <li class="recent">09 Apr 2022 &raquo;<br>
+	   <a href="/blog/2022-04-09/tensorflow-library-performance.html">  
+	   TensorFlow Library Performance</a></li>
+  
+	   <li class="recent">19 Mar 2022 &raquo;<br>
+	   <a href="/blog/2022-03-19/why-dont-you-use.html">  
+	   Why Don't You Use ...</a></li>
+  
+	   <li class="recent">26 Sep 2021 &raquo;<br>
+	   <a href="/blog/2021-09-26/the-speed-of-time.html">  
+	   The Speed of Time</a></li>
+  
+	   <li class="recent">06 Sep 2021 &raquo;<br>
+	   <a href="/blog/2021-09-06/zfs-is-mysteriously-eating-my-cpu.html">  
+	   ZFS Is Mysteriously Eating My CPU</a></li>
+  
+	   <li class="recent">30 Aug 2021 &raquo;<br>
+	   <a href="/blog/2021-08-30/high-rate-of-paging.html">  
+	   Analyzing a High Rate of Paging</a></li>
+  
+</ul>
+<a href="/blog/index.html">Blog index</a><br>
+<a href="/blog/about.html">About</a><br>
+<a href="/blog/rss.xml">RSS</a><br>
+<!-- also edit _layouts/default.html -->
+<!--
+<br><a href="https://www.usenix.org/conference/lisa18"><img src="https://www.usenix.org/sites/default/files/lisa18_banner_join-me.png" width=180></a><br><font size=-2><i>I am program co-chair for LISA 2018</i></font>
+-->
+
+</div>
+
+<div class="content">
+<h1>Flame Graphs</h1>
+<div style="float:right;padding-left:30px;padding-right:10px;padding-bottom:3px"><a href="FlameGraphs/cpu-mysql-updated.svg"><img src="FlameGraphs/cpu-mysql-crop-500.png" width="250" height="254" style="padding-bottom:3px"/></a><br><center><font size=-1><i>CPU Flame Graph</i></font></center></div>
+<p>This is the official website for flame graphs: a visualization of hierarchical data that I created to visualize stack traces of profiled software so that the most frequent code-paths can be identified quickly and accurately. They can be generated using my open source programs on <a href="https://github.com/brendangregg/FlameGraph">github.com/brendangregg/FlameGraph</a> which create interactive SVGs. There are now over 100 other implementations, many open source (see the <a href="#Updates">Updates</a> section) and they are also now available in most commercial profilers. My colleague on the Netflix performance engineering team, Martin Spier, created a more interactive d3 version, also widely used: <a href="https://github.com/spiermar/d3-flame-graph">d3-flame-graph</a>.
+
+<p>These pages (or posts) introduce different types of flame graphs:</p>
+
+<ol>
+<li><a href="FlameGraphs/cpuflamegraphs.html">CPU</a></li>
+<li><a href="/blog/2024-10-29/ai-flame-graphs.html">AI/GPU</a></li>
+<li><a href="FlameGraphs/memoryflamegraphs.html">Memory</a></li>
+<li><a href="FlameGraphs/offcpuflamegraphs.html">Off-CPU</a></li>
+<li><a href="FlameGraphs/hotcoldflamegraphs.html">Hot/Cold</a></li>
+<li><a href="/blog/2014-11-09/differential-flame-graphs.html">Differential</a></li>
+</ol>
+
+<p>The example on the right is a portion of a CPU flame graph, showing MySQL codepaths that are consuming CPU cycles, and by how much.</p>
+
+<p>Flame graphs can also be used for any hierarchical data. E.g., file system contents (see <a href="/blog/2017-02-05/file-system-flame-graph.html">instructions</a>; <a href="/blog/2017-02-06/flamegraphs-vs-treemaps-vs-sunburst.html">comparisons with treemaps and sunbursts</a>). To generate them for custom time ranges for the study of variation, perturbations, and periodic activity, see <a href=
+"flamescope.html">FlameScope</a>.</p>
+
+<p>On this page: <a href="#Summary">Summary</a>,
+<a href="#OperatingSystems">OSes</a>,
+<a href="#Presentation">Presentation</a>,
+<a href="#Variations">Variations</a>,
+<a href="#Origin">Origin</a>,
+<a href="#Updates">Updates</a>.
+</p>
+
+<a name="Summary"></a>
+<h2>Summary</h2>
+
+<p>The x-axis shows the stack profile population, sorted alphabetically (it is not the passage of time), and the y-axis shows stack depth, counting from zero at the bottom. Each rectangle represents a stack frame. The wider a frame is is, the more often it was present in the stacks. The top edge shows what is on-CPU, and beneath it is its ancestry. Original flame graphs use random colors to help visually differentiate adjacent frames. Variations include inverting the y-axis (an "icicle graph"), changing the hue to indicate code type, and using a color spectrum to convey an additional dimension.</p>
+
+<p>Flame graphs are both a static and dynamic visualization. As a static visualization, a flame graph can be saved as an image, included in print (books), and will still convey the "big picture" as only the most frequent frames have enough width for labels. A dynamic visualization allows interactive features to aid navigation and comprehension, including:</p>
+
+<ul>
+<li>Mouse hover shows additional frame details in a status bar.</li>
+<li>Mouse click zooms the visualization horizontally, revealing function names previously elided.</li>
+<li>Search matches and highlights a given term and shows the "cumulative percentage" of stacks including the search term.</li>
+</ul>
+
+<p>This visualization is fully explained in my ACMQ article <a href="http://queue.acm.org/detail.cfm?id=2927301">The Flame Graph</a>, also published in <a href="http://cacm.acm.org/magazines/2016/6/202665-the-flame-graph/abstract">Communications of the ACM, Vol. 59 No. 6</a>.</p><p>Also see my <a href="FlameGraphs/cpuflamegraphs.html">CPU Flame Graphs</a> page, and the <a href="#Presentation">presentation</a> below.</p>
+
+<a name="Presentation"></a>
+<h2>Presentation</h2>
+
+<p>I gave an updated talk explaining flame graphs at USENIX ATC 2017 titled <a href="https://www.usenix.org/conference/atc17/program/presentation/gregg-flame">Visualizing Performance with Flame Graphs</a>, which is on <a href="https://www.youtube.com/watch?v=D53T1Ejig1Q">youtube</a> and <a href="https://www.slideshare.net/brendangregg/usenix-atc-2017-visualizing-performance-with-flame-graphs">slideshare</a> (<a href="Slides/USENIX_ATC2017_flamegraphs.pdf">PDF</a>)</p>
+
+<p><iframe src="https://www.slideshare.net/slideshow/embed_code/key/ixUlz4P62v42j7" width="450" height="291" frameborder="0" marginwidth="0" marginheight="0" scrolling="no" style="border:1px solid #CCC; border-width:1px; margin-bottom:0px; max-width: 100%;" allowfullscreen> </iframe>
+<a href="https://www.youtube.com/watch?v=D53T1Ejig1Q"><img src="Images/youtube-USENIXATC17.png" border=0></a>
+<!-- <iframe width="520" height="291" src="https://www.youtube.com/embed/D53T1Ejig1Q" frameborder="0" gesture="media" allow="encrypted-media" allowfullscreen></iframe> -->
+</p>
+
+<!--
+<p><iframe src="http://www.slideshare.net/slideshow/embed_code/28010650" width="375" height="311" frameborder="0" marginwidth="0" marginheight="0" scrolling="no" style="border:0px solid #CCC;border-width:1px 1px 0;margin-bottom:0px" allowfullscreen> </iframe>
+<iframe width="520" height="291" src="http://www.youtube.com/embed/nZfNehCzGdw?rel=0" frameborder="0" marginwidth="0" allowfullscreen></iframe></p>
+-->
+
+<p>My first talk on flame graphs was at <a href="https://www.usenix.org/conference/lisa13/technical-sessions/plenary/gregg">USENIX LISA 2013</a>, which ended up as a plenary talk (<a href="http://www.youtube.com/watch?v=nZfNehCzGdw">youtube</a>, <a href="http://www.slideshare.net/brendangregg/blazing-performance-with-flame-graphs">slideshare</a>, <a href="Slides/LISA13_Flame_Graphs.pdf">PDF</a>):</p>
+
+<a name="OperatingSystems"></a>
+<h2>Operating Systems</h2>
+
+<p>Some operating system profilers now have built-in support for flame graphs:</p>
+
+<ul>
+<li>Linux: perf (<tt>perf script report flamegraph</tt>)</li>
+<li>Windows: WPA, PerfView</li>
+</ul>
+
+<p>Flame graphs can also be generated from any profile data that contains stack traces, including from the following profiling tools:</p>
+
+<ul>
+<li>Linux: perf, eBPF, SystemTap, and ktap</li>
+<li>FreeBSD: DTrace</li>
+<li>Mac OS X: Instruments</li>
+<li>Windows: Xperf.exe</li>
+</ul>
+
+<p>Once you have a profiler that can generate meaningful stacks, converting them into a flame graph is usually the easy step.</p>
+
+<p>There are also numerous profiling products and companies that now support flame graphs. See the Updates section below.</p>
+
+<a name="Variations"></a>
+<h2>Variations</h2>
+
+<p><b>Icicle charts</b> are flame graphs upside down. Some people prefer it that way. My flamegraph.pl creates them using --inverted. I prefer the standard "flame" layout, where the y-axis is counting stack depth upwards from zero at the bottom. I'm also used to scanning them top-down to look for plateaus. But for very deep stacks the flame graph layout (with a GUI that starts at the top) often means the initial view may be mostly empty (a few thin interrupt stacks) forcing the developer to scroll down to find the bulk of the profile. For developers who prefer reading root-to-leaf anyway, an icicle layout instead means that the starting point is always on screen without needing to scroll. For that reason, many flame graph implementations use the icicle layout by default instead. Others use the flame graph layout but begin showing the bottom so that the root frames are on screen. I don't have a strong opinion about this, do whichever you prefer! Preferably include a toggle so that the end user can pick their preferred layout.</p>
+
+<p><b>Flame charts</b> were first added by Google Chrome's WebKit Web Inspector (<a href="https://bugs.webkit.org/show_bug.cgi?id=111162">bug</a>). While inspired by flame graphs, flame charts put the passage of time on the x-axis instead of the alphabet. This means that time-based patterns can studied. Flame graphs reorder the x-axis samples alphabetically, which maximizes frame merging, and better shows the big picture of the profile. Multi-threaded applications can't be shown sensibly by a single flame chart, whereas they can with a flame graphs (a problem flame charts didn't need to deal with, since it was initially used for single-threaded JavaScript analysis). Both visualizations are useful, and tools should make both available if possible (e.g., TraceCompass does). Some analysis tools have implemented flame charts and mistakingly called them flame graphs.</p>
+
+<p><b>Sunburst layout</b> using radial coordinates for the x-axis, a flame graph can be turned into a hierarchical pie chart. The Google Web Inspector team <a href="https://bugs.chromium.org/p/chromium/issues/detail?id=452624">prototyped</a> them. I also discussed them vs flame graphs in my <a href="/blog/2017-02-06/flamegraphs-vs-treemaps-vs-sunburst.html">comparison</a> post.</p>
+
+<a name="Origin"></a>
+<h2>Origin</h2>
+
+<p>I invented flame graphs when working on a MySQL performance issue and needed to understand CPU usage quickly and in depth. The regular profilers/tracers had produced walls of text, so I was exploring visualizations. I first traced CPU function calls and visualized it using Neelakanth Nadgir's time-ordered visualization for callstacks, which itself was inspired by Roch Bourbonnais's CallStackAnalyzer and Jan Boerhout's vftrace. These look similar to flame graphs, but have the passage of time on the x-axis. But there were two problems: the overhead of function tracing was too high, perturbing the target, and the final visualization was too dense to read when spanning multiple seconds. I switched to timed sampling (profiling) to solve the overhead problem, but since the function flow is no longer known (sampling has gaps) I ditched time on the x-axis and reordered samples to maximize frame merging. It worked, the final visualization was much more readable. Neelakanth and Roch's visualizations used completely random colors to differentiate frames. I thought it looked nicer to narrow the color palette, and picked just warm colors initially as it explained why the CPUs were "hot" (busy). Since it resembled flames, it quickly became known as flame graphs.</p>
+
+<p>I described more detail of the original performance problem that led to flame graphs in my ACMQ/CACM article (link above). The flame graph visualization is really an adjacency diagram with an inverted icicle layout, which I used to visualize profiled stack traces.</p>
+
+<a name="Updates"></a>
+<h2>Updates</h2>
+
+<p>Flame graphs were released in Dec 2011. Not long afterwards (updated in 2012):</p>
+
+<ul>
+<li>Alan Coopersmith generated flame graphs of the <a href="http://blogs.oracle.com/alanc/entry/flame_on_graphing_hot_paths">X server</a>.</li>
+<li>Dave Pacheco created them with <a href="http://dtrace.org/blogs/dap/2012/01/05/where-does-your-node-program-spend-its-time/">node.js</a> functions.</li>
+<li>Max Bruning has also shown how he used it to solve an <a href="http://smartos.org/2012/02/28/using-flamegraph-to-solve-ip-scaling-issue-dce/">IP scaling issue</a>.</li>
+<li>Dave Pacheco has also created <a href="https://www.npmjs.com/package/stackvis">stackvis</a>, a Node.js implementation, available on npm.</li>
+<li>Zoltan Farkas was inspired by flame graphs to create <a href="http://zolyfarkas.github.io/spf4j/#">Spf4j (Simple performance framework for java)</a>, which includes them in a GUI.</li>
+</ul>
+
+<p>More Flame Graph news (updated Apr 2013):</p>
+
+<ul>
+<li>I wrote some documentation for <a href="FlameGraphs/cpuflamegraphs.html#perf">Linux Kernel Flame Graphs</a>, generated using either perf and SystemTap for the profile data.</li>
+<li>Mark Probst developed <a href="http://schani.wordpress.com/2012/11/16/flame-graphs-for-instruments/">Flame Graphs for Instruments</a> on Mac OS X.</li>
+<li>Sam Saffron has developed <a href="http://samsaffron.com/archive/2013/03/19/flame-graphs-in-ruby-miniprofiler">Flame graphs in Ruby MiniProfiler</a>, and shows examples of amazingly deep stacks.</li>
+<li>Bruce Dawson has an excellent post on <a href="http://randomascii.wordpress.com/2013/03/26/summarizing-xperf-cpu-usage-with-flame-graphs/">Summarizing Xperf CPU Usage with Flame Graphs</a> on Microsoft Windows. It includes examples for Visual Studio and Outlook, and a stack folding script to process the Xperf output.</li>
+<li>Google Chrome's performance analysis tool, WebKit Web Inspector, introduced "<a href="https://bugs.webkit.org/show_bug.cgi?id=111162">Flame Charts</a>", inspired by flame graphs. These are a similar visualization, but the x-axis is time, instead of the alphabet. Check out the <a href="https://bug-113052-attachments.webkit.org/attachment.cgi?id=194532">screenshot</a>, which includes a mouse-over popup that links to the source code. (Update: there is a bug to add flame graphs to Chrome, in addition to flame charts: <a href="https://code.google.com/p/chromium/issues/detail?id=452624">Chromium 452624</a>.)</li>
+<li>Tim Bunce has been improving and adding features to Flame Graphs, and has included them in Perl's best profiler, Devel:::NYTProf, for profiling Perl. See his post on <a href="http://blog.timbunce.org/2013/04/08/nytprof-v5-flaming-precision/">NYTProf v5 &ndash; Flaming Precision</a>.</li>
+</ul>
+
+<p>More Flame Graph news (updated Aug 2013):</p>
+
+<ul>
+<li>I wrote a document summarizing four techniques for generating <a href="FlameGraphs/memoryflamegraphs.html">Memory Leak (and Growth) Flame Graphs</a>, which visualize stacks with byte counts, instead of the traditional CPU sample Flame Graphs. I also colored them green to indicate that they are a different type.</li>
+<li>John Graham-Cumming showed how CloudFlare was using SystemTap-generated flame graphs for optimizing their <a href="http://blog.cloudflare.com/cloudflares-new-waf-compiling-to-lua">Lua WAF</a>.</li>
+<li>Yichun Zhang showed how <a href="http://t.co/tusuJkqKXF">Off-CPU Time Flame Graphs</a> (PDF) can solve issues of blocking time. See <a href="offcpuanalysis.html">Off-CPU Analysis</a> for why this is important.</li>
+<li>Igor Soarez wrote <a href="http://blog.crowdprocess.com/post/58797416513/how-to-make-flame-graphs">How To Make Flame Graphs</a> for node.js analysis, showing all steps involved.</li>
+<li><a href="https://plus.google.com/+PaulIrish/posts/3nqbozQF3VN">Paul Irish</a> and <a href="https://plus.google.com/111696301786817020074/posts/7PjohGxGECZ">Umar Hansa</a> posted an awesome demo of using FlameCharts to investigate time in V8, which includes zooming in and clicking on functions to go to code, and Addy Osmani posted a longer <a href="http://addyosmani.com/blog/devtools-flame-charts/">video tutorial</a>. While these aren't Flame Graphs, they show developments in a related visualization: a time-series version that retains sequence and ordering.</li>
+</ul>
+
+<p>More Flame Graph news (updated Jun 2014):</p>
+
+<ul>
+<li>I gave a talk at USENIX/LISA13 titled <a href="https://www.usenix.org/conference/lisa13/technical-sessions/plenary/gregg">Blazing Performance with Flame Graphs</a>, which covered them in enormous detail. See the <a href="http://www.slideshare.net/brendangregg/blazing-performance-with-flame-graphs">slides</a> and <a href="http://www.youtube.com/watch?v=nZfNehCzGdw">video</a>. At the last minute this talk became a Plenary when another speaker became ill and had to cancel.</li>
+<li>Joab Jackson wrote an article about flame graphs for <a href="http://www.pcworld.com/article/2062160/usenix-flame-graph-shows-system-performance-in-a-new-light.html">PCWorld</a>, <a href="http://www.infoworld.com/d/business-intelligence/flame-graph-shows-system-performance-in-new-light-230520?page=0,1">InfoWorld</a>, and <a href="http://www.cio.com/article/742883/USENIX_Flame_Graph_Shows_System_Performance_in_a_New_Light?page=2&taxonomyId=600010">CIO</a>.</li>
+<li>I wrote documents on <a href="FlameGraphs/offcpuflamegraphs.html">Off-CPU Flame Graphs</a>, and <a href="FlameGraphs/hotcoldflamegraphs.html">Hot/Cold Flame Graphs</a>, based on what I had documented earlier for my USENIX talk.</li>
+<li>I wrote a post showing how the Google lightweight-java-profiler can be used to create <a href="http://www.brendangregg.com/blog/2014-06-12/java-flame-graphs.html">Java Flame Graphs</a>. This is only Java code time, and not other CPU consumers. See my later work with Java (-XX:+PreserveFramePointer) for a different and more complete profile.</li>
+<li><a href="https://twitter.com/darkproger">Vladimir Kirillov</a> has developed <a href="https://github.com/proger/eflame">eflame</a> (github), a Flame Graph profiler for Erlang. Blocking calls are in blue, see the screenshot.</li>
+<li><a href="https://twitter.com/trevnorris">Trevor Norris</a> posted instructions for creating <a href="https://gist.github.com/trevnorris/9616784">Linux Node.js</a> CPU flame graphs, by using <a href="perf.html">perf_events</a> and --perf-basic-prof. See the <a href="https://twitter.com/trevnorris/status/445720118207606784">example</a>.</li>
+<li><a href="https://twitter.com/LucaCanaliDB">Luca Canali</a> provides many examples of <a href="http://externaltable.blogspot.com/2014/05/flame-graphs-for-oracle.html">Flame Graphs for Oracle</a> databases, and explains what they mean.</li>
+<li>Julien Charbon posted some CPU flame graphs on FreeBSD, to analyze <a href="https://lists.freebsd.org/pipermail/freebsd-net/2014-May/038810.html">TCP stack lock contention with short-lived connections</a>.</li>
+<li>Gabriel posted <a href="http://www.gabriel.urdhr.fr/2014/05/23/flamegraph/">Profiling and optimising with Flamegraph</a>, explaining all the steps with some really good examples.</li>
+</ul>
+
+<p>More Flame Graph news (updated Dec 2014):</p>
+
+<ul>
+<li>Facebook's Strobelight uses an inverted flame graph for perf analysis. See the slide in Yannick Brosseau's <a href="http://tracingsummit.org/w/images/6/6f/TracingSummit2014-Tracing-at-Facebook-Scale.pdf">Using tracing at Facebook scale</a> (PDF) talk. <! https://twitter.com/greenscientist/status/521564625439961088></li>
+<li>The post on <a href="https://meteorhacks.com/profiling-a-meteor-app-telescope.html">Profiling a Meteor app: Telescope</a> includes flame graphs.</li>
+<li>Adrien Mahieux added the <a href="https://github.com/brendangregg/FlameGraph/pull/35">Click to Zoom</a> feature to the original <a href="https://github.com/brendangregg/FlameGraph">FlameGraph</a> software. This is really awesome!</li>
+<li>I wrote a post on <a href="/blog/2014-11-09/differential-flame-graphs.html">Differential Flame Graphs</a>, showing new features I added to flame graphs for performance regression testing.</li>
+<li>I came up with an unusual but useful use for differential flame graphs: <a href="/blog/2014-10-31/cpi-flame-graphs.html">CPI Flame Graphs</a>, to highlight memory stall cycles.</li>
+<li>I gave a talk at the 2014 FreeBSD Developer and Vendor Summit on <a href="http://www.brendangregg.com/blog/2015-03-10/freebsd-flame-graphs.html">Flame Graphs on FreeBSD</a>.</li>
+<li>I wrote a post on <a href="http://www.brendangregg.com/blog/2014-09-17/node-flame-graphs-on-linux.html">Node.js Flame Graphs on Linux</a> using Linux perf_events and v8's --perf-basic-prof option.</li>
+<li>Yunong Xiao showed how flame graphs helped solve an important production performance issue for Netflix in the post <a href="http://techblog.netflix.com/2014/11/nodejs-in-flames.html">Node.js in Flames</a>.</li>
+<li>Oozou developed and published <a href="https://github.com/oozou/ruby-prof-flamegraph">RubyProf::FlameGraphPrinter</a> for ruby-prof, to generate folded stacks for flame graph generation.</li>
+<li>Thorsten Lorenz developed a <a href="https://github.com/thlorenz/flamegraph">web flamegraph interface</a> that can load new profiles, and perform a regexp search. See his <a href="http://thlorenz.com/flamegraph/web/">example</a>.</li>
+</ul>
+
+<p>More Flame Graph news (updated Jun 2015):</p>
+
+<ul>
+<li>Shawn Sterling posted about his excellent talk at Linuxfest Northwest 2014: <a href="http://systemtemplar.org/blog/2015/04/07/getting-started-with-flamegraph/">Getting Started With Flamegraph</a>, which includes both the slides and video (turn the volume up).</li>
+<li>Scott Lystig Fritchie gave a great talk on <a href="http://www.snookles.com/erlang/ef2015/">profiling Erlang code</a> including flame graphs at Erlang Factory San Francisco 2015.</li>
+<li>I submitted tickets for a flame graph / flame chart toggle for <a href="https://code.google.com/p/chromium/issues/detail?id=452624">Google Chrome (Issue 452624)</a> and <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1123495">Firefox (bug 1123495)</a>. I'd love to see both implemented. The chromium ticket prompted interesting discussion and prototypes.</li>
+<li>In my SCALE13x talk (2015), I previewed <a href="http://www.slideshare.net/brendangregg/scale2015-linux-perfprofiling/57">mixed-mode Java flame graphs</a> using Linux perf_events ("perf"). This uses a JVM frame pointer patch that has become the -XX:+PreserveFramePointer option in both JDK9 (<a href="https://bugs.openjdk.java.net/browse/JDK-8068945">JDK-8068945</a>) and JDK8u60 (<a href="https://bugs.openjdk.java.net/browse/JDK-8072465">JDK-8072465</a>). For the first time, we can see all CPU consumers in one visualization! See slides 40 to 57 for more details, and my post about it (when I write it!).</li>
+<li>Francesco Mazzoli post about <a href="https://www.fpcomplete.com/blog/2015/04/ghc-prof-flamegraph">Flame graphs for GHC time profiles with ghc-prof-flamegraph</a>, including a tutorial for making flame graphs from the existing GHC (Haskell) profiler output.</li>
+<li>Robin Moffatt posted about <a href="http://www.rittmanmead.com/2015/04/analysing-odi-performance-with-flame-graphs/">Analysing ODI performance with Flame Graphs</a>, for understanding load plans in the Oracle Data Integrator.</li>
+<li>Flame graphs were <a href="https://twitter.com/bleen18/status/589886547262058499">demoed</a> at d3NYC (Drupal) 2015, but I haven't found slides online yet.</li>
+<li>Cor-Paul Bezemer has been investigating flame graph differentials with his <a href="http://corpaul.github.io/flamegraphdiff/">Flamegraphdiff</a> software, which shows the difference from A to B using three flame graphs simultaneously. This was also the subject of a SANER2015 <a href="http://ieeexplore.ieee.org/xpl/login.jsp?tp=&arnumber=7081872&url=http%3A%2F%2Fieeexplore.ieee.org%2Fiel7%2F7066219%2F7081802%2F07081872.pdf%3Farnumber%3D7081872">paper</a> ($), and <a href="http://www.slideshare.net/corpaulbezemer/saner-2015-era-track">talk</a>.</li>
+<li>M. Isuru Tharanga Chrishantha Perera wrote a translator for <a href="https://github.com/chrishantha/jfr-flame-graph">Java Flight Recorder</a> profiles, for making flame graphs.</li>
+<li>Jan St&#281;pie&#324; developed <a href="https://github.com/jstepien/flames/">Pluggable Flame Graphs for Clojure</a> (<a href="https://stepien.cc/~jan/flames-01.svg">example</a>).</li>
+<li>Evan Hempel has created a <a href="https://github.com/evanhempel/python-flamegraph">python-flamegraph</a> profiler for Python, which generates the folded stack output suitable for making into flame graphs. See the README on github for instructions.</li>
+<li>Franck Pachot posted another example of using CPU flame graphs for identification of an <a href="http://www.dbi-services.com/index.php/blog/entry/flame-graph-for-quick-identification-of-oracle-bug">Oracle database bug</a>.</li>
+<li>Strongloop have included a nice looking <a href="https://strongloop.com/strongblog/transaction-tracing-node-js-root-cause">Node.js flame graphs module</a> for their Arc Profiler.</li>
+<li><a href="https://twitter.com/yoheia">@yoheia</a> posted a detailed flame graph post showing <a href="http://d.hatena.ne.jp/yohei-a/20150706/1436208007">Linux kernel profiling (in Japanese)</a>.</li>
+<li>Zoltan Majo fixed <a href="https://bugs.openjdk.java.net/browse/JDK-8068945">JDK-8068945</a> for Java 9 and <a href="https://bugs.openjdk.java.net/browse/JDK-8072465">JDK-8072465</a> for Java 8 update 60 build 19 (or later, download as early access <a href="https://jdk8.java.net/download.html">here</a>). This adds -XX:+PreserveFramePointer, which allows Linux perf_events to sample full stacks for making flame graphs. This began with a prototype patch I developed and submitted: (<a href="http://mail.openjdk.java.net/pipermail/hotspot-compiler-dev/2014-December/016477.html">A hotspot patch for stack profiling</a>). Great to see this functionality make it into the JVM!</li>
+<li>Min Zhou has developed <a href="https://github.com/coderplay/perfj">PerfJ</a>, for automating the collection of Java flame graphs, using the frame pointer patch (see previous item).</li>
+</ul>
+
+<p>More Flame Graph news (updated Dec 2015):</p>
+
+<ul>
+<li>Myself and Martin Spier posted about <a href="http://techblog.netflix.com/2015/07/java-in-flames.html">Java in Flames</a> (<a href="/Articles/Netflix_Java_in_Flames.pdf">PDF</a>) for the Netflix Tech Blog, showing Java mixed-mode flame graphs using the new -XX:+PreserveFramePointer JVM option.</li>
+<li>Jonathan Perkin used memory flame graphs for <a href="http://www.perkin.org.uk/posts/reducing-ram-usage-in-pkgin.html">Reducing RAM usage in pkgin</a>.</li>
+<li>Isuru Perera postabout about <a href="http://isuru-perera.blogspot.com/2015/07/java-cpu-flame-graphs.html">Java CPU Flame Graphs</a> with an example making use of Min's PerfJ.</li>
+<li>Ben Sandler from Uber has posted <a href="https://github.com/uber/go-torch">go-torch</a>, a flame graph profiler for go-lang programs.</li>
+<li>Andi Kleen demonstrated <a href="http://halobates.de/blog/p/329">Generating flame graphs with Processor Trace</a>, a feature from modern Intel CPUs for very high frequency sampling.</li>
+<li>I wrote about the new <a href="http://www.brendangregg.com/blog/2015-08-11/flame-graph-search.html">flame graph search</a> feature. The matched percentage is very handy, so I don't have to mouse over many tiny frames and add them up manually.</li>
+<li>Eben Freeman posted about <a href="https://nylas.com/blog/performance/">Profiling Python in Production</a>, which includes a python profiler and basic d3 flame graphs.</li>
+<li>Will Sewell mentioned flame graphs in his <a href="https://blog.pusher.com/top-tips-and-tools-for-optimising-haskell/">Top tips and tools for optimising Haskell</a> post, and linked to the work for <a href="https://www.fpcomplete.com/blog/2015/04/ghc-prof-flamegraph#flame-graphs-for-ghc-time-profiles">GHC flame graphs</a> by Francesco Mazzoli.</li>
+<li>Bo Lopker created <a href="https://github.com/23andMe/djdt-flamegraph">djdt-flamegraph</a> (github) for getting a flame graph of current requests in the Django Python web framework.</li>
+<li>NodeSource have flamegraphs in their <a href="https://nodesource.com/products/nsolid">NSolid</a> Node.js analysis product. The graphics look very nice, and they also have treemaps and sunbursts (both of which I think are usually less effective than flame graphs, but I don't mind having the option).</li>
+<li>Alex Ciminian has been developing a <a href="https://github.com/cimi/d3-flame-graphs">d3-flame-graphs</a> library (github) for d3, implemented in CoffeeScript. Check out the demo, it looks really nice so far.</li>
+<li>Martin Spier (a colleague at Netflix) has been developing <a href="https://github.com/spiermar/d3-flame-graph">d3-flame-graph</a>, as a d3 library implemented in JavaScript. This will be integrated into our open source <a href="http://techblog.netflix.com/2015/04/introducing-vector-netflixs-on-host.html">Vector</a> instance analysis tool. It has zoom transitions!</li>
+<! I recently discovered a <a href="FlameGraphs/brendansd3flamegraph.svg"!d3flamegraph.svg</a! file I had created many months ago, and forgotten about. Looks like I began work on d3 transitions but never finished it, resulting in this amusing mess. !>
+<li>I gave a <a href="http://www.brendangregg.com/blog/2015-11-06/java-mixed-mode-flame-graphs.html">Java Mixed-Mode Flame Graphs</a> talk at JavaOne 2015, including all the latest updates.</li>
+<li>David Calavera wrote about <a href="https://medium.com/@calavera/docker-flame-graphs-f9523e98d57d#.m2xz1vl18">Docker flame graphs for Go</a>.</li>
+<li>Carol Nichols wrote detailed instructions for <a href="http://carol-nichols.com/2015/12/09/rust-profiling-on-osx-cpu-time/">Rust Profiling with Instruments and FlameGraph on OSX: CPU/Time</a>.
+</ul>
+<! background of http://eng.localytics.com/performance-in-big-data-land-every-cpu-cycle-matters-part-1/ >
+
+<p>More Flame Graph news (updated Jun 2016):</p>
+
+<ul>
+<li>Apekshit Sharma wrote a post about <a href="https://blogs.apache.org/hbase/entry/saving_cpu_using_native_hadoop">Saving CPU! Using Native Hadoop Libraries for CRC computation in HBase</a>.</li>
+<li>Mike Huang wrote a Netflx tech blog post to show how he helped with <a href="http://techblog.netflix.com/2016/04/saving-13-million-computational-minutes.html">Saving 13 Million Computational Minutes per Day with Flame Graphs</a>.</li>
+<li>Srdjan Marinovic and Ryan Day created <a href="https://github.com/wirelessregistry/goprofui">goprofui</a> includes a cpu.go profiler for golang and flame graphs.</li>
+<li>I wrote an article for ACMQ, <a href="http://queue.acm.org/detail.cfm?id=2927301">The Flame Graph</a>, which defines flame graphs, describes their origin, explains how to interpret them, and discusses possible future developments.</li>
+<li>David Mark Clements has developed <a href="https://github.com/davidmarkclements/0x">0x</a>, a new interactive flame graph profiler for Node.js processes on both Linux and OS X. See the <a href="http://davidmarkclements.github.io/0x-demo/">demo</a>.</li>
+<li><a href="https://blog.qt.io/blog/2016/05/11/qt-creator-4-0-0-released/?utm_content=32276554&utm_medium=social&utm_source=twitter">Qt Creator 4.0.0</a> now includes <a href="https://doc.qt.io/qtcreator/creator-qml-performance-monitor.html#visualizing-statistics-as-flame-graphs">flame graphs</a> along with timeline and statistical views. That's how it should be done: different views of the same data you can switch between.</li>
+<li>Antonio P&eacute;rez developed <a href="https://github.com/skarcha/4gl-flamegraph">4gl-flamegraph</a> for processing the profiler output of Genero by 4Js (Four Js).</li>
+<li>Ty Overby published a <a href="https://github.com/TyOverby/flame">flamegraph profiling tool for rust</a>.</li>
+<li>The <a href="https://github.com/nvdv/vprof">vprof Python package</a> provides interactive visualizations for profiling, including flame graphs.</li>
+<li>Alastair Butler and Kei Yoshimoto published the paper <a href="http://www.anlp.jp/proceedings/annual_meeting/2015/pdf_dir/C1-5.pdf">Large scale semantic representation with flame graphs</a> (PDF), where they used them to visualize semantically annotated corpora, which has been parsed into a hierarchy.</li>
+<li>Jonathan Newbrough developed the <a href="https://github.com/dcm-oss/gumshoe">Gumshoe Load Investigator</a> for Java analysis, initially for internal use in the Dell Cloud Manager, which makes good use of flame graphs.</li>
+<li>Mahesh Dathrika published <a href="http://www.ebaytechblog.com/2016/06/15/igniting-node-js-flames/">Igniting Node.js Flame</a>, showing how they use the v8-profiler at eBPF to create Node.js flame graphs.</li>
+<li>Maciek Lesiczka is building an ASP.NET profiler that includes flame graphs, and introduced it in <a href="http://macieklesiczka.github.io/2016/06/29/netric_io/">netric.io - lightweight ASP.NET profiler</a>.</li>
+<li>Nitsan Wakart covered Java flame graphs and various Java profiling challenges in his Devoxx UK talk <a href="https://www.youtube.com/watch?v=7PkkxDaFDj8">Extreme Profiling: Digging Into Hotspots by Nitsan Wakart</a> (youtube).</li>
+<li>Maciek Lesiczka has been developing <a href="http://macieklesiczka.github.io/2016/06/29/netric_io/">netric.io - lightweight ASP.NET profiler</a>, an ASP.NET profiler that includes flame graphs.</li>
+<li>My article <a href="http://cacm.acm.org/magazines/2016/6/202665-the-flame-graph/abstract">The Flame Graph</a> was published in CACM.</li>
+</ul>
+
+<p>More Flame Graph news (updated Dec 2016):</p>
+
+<ul>
+<li>Rhys Hiltner from Twitch blogged about <a href="https://blog.twitch.tv/gos-march-to-low-latency-gc-a6fa96f06eb7#.yit1viugb">Go's march to low-latency GC</a>, which included flame graph analysis of GC time.</li>
+<li>Dmytro Semenov on the ebay tech blog posted <a href="http://www.ebaytechblog.com/2016/07/14/mastering-the-fire/">Mastering the Fire</a>, about how they can create flame graphs on production servers at any time with one click of a button.</li>
+<li>Olivier Cano posted about <a href="https://medium.com/intel-sdi/measuring-snap-performance-7cde2b315a62#.m8t6nxb8i">Measuring Snap performance</a> which includes flame graphs for golang.</li>
+<li>Kay Ousterhout wrote about <a href="https://gist.github.com/kayousterhout/7008a8ebf2babeedc7ce6f8723fd1bf4">Generating Flame Graphs for Apache Spark</a> using Java Flight Recorder.</li>
+<li>Adam Perry published <a href="http://blog.adamperry.me/rust/2016/07/24/profiling-rust-perf-flamegraph/">Rust Performance: A story featuring perf and flamegraph on Linux</a>, which also has great examples of using perf.</li>
+<li>Bruce Dawson published a post on <a href="https://randomascii.wordpress.com/2016/09/05/etw-flame-graphs-made-easy/">ETW Flame Graphs Made Easy</a> and the new support in Windows Performance Analyzer (<a href="https://msdn.microsoft.com/en-us/windows/hardware/commercialize/test/wpt/graphs#flame_graphs">WPA</a>).</li>
+<li>Aviem Zur from PayPal engineering wrote about <a href="https://www.paypal-engineering.com/2016/09/08/spark-in-flames-profiling-spark-applications-using-flame-graphs/">Spark in Flames - Profiling Spark Applications Using Flame Graphs</a>.</li>
+<li>C&eacute;dric Champeau (I think) has added automatic Flame graph generation for <a href="https://twitter.com/gradle/status/773836017677795328">Gradle's perf tests</a>. Makes a lot of sense, as does auto generation for software versions and builds (given a load generator).</li>
+<li>Bill Smith from indeed engineering posted <a href="http://engineering.indeedblog.com/blog/2016/09/job-search-web-app-java-8-migration/">A Funny Thing Happened on the Way to Java 8</a>, where code cache issues are investigated with flame graphs (I've also found a code cache issue this way!).</li>
+<li>Bert Hubert included flame graphs in his detailed analysis <a href="https://hackernoon.com/optimizing-optimizing-some-insights-that-led-to-a-400-speedup-of-powerdns-5e1a44b58f1c#.wnny5y5fc">Optimizing optimizing: some insights that led to a 400% speedup of PowerDNS</a>.</li>
+<li>Luca Canali has posted more flame graphs, this time <a href="http://db-blog.web.cern.ch/blog/luca-canali/2016-09-spark-20-performance-improvements-investigated-flame-graphs">Apache Spark 2.0 Performance Improvements Investigated With Flame Graphs</a>, and even includes some perf stat analysis.</li>
+<li>Mahmoud Hatem posted about <a href="https://mahmoudhatem.wordpress.com/2016/09/23/perf_events-offonmixed-cpu-flamegraph-extended-with-oracle-wait-events/">perf_events : Off/On/Mixed CPU flamegraph extended with oracle wait events</a>, showing both on- and off-CPU flame graphs for an Oracle workload.</li>
+<li>Evan Klitzke posted <a href="https://eng.uber.com/pyflame/">pyflame: Uber enginering's ptracing profiler for python</a>, as well as the source on <a href="https://github.com/uber/pyflame">github</a>. Python is tricky to profile as it's interpreted only, so basic frame pointer-based stack walking only identifies interpreter frames.</li>
+<li>I posted about <a href="/blog/2016-10-21/linux-efficient-profiler.html">Linux 4.9's Efficient BPF-based Profiler</a>, an important feature that will make flame graph profiling much more efficient.</li>
+<li>Jerome Terry posted instructions for <a href="http://blog.jerometerry.com/2016/12/generating-java-mixed-mode-flame-graphs.html">Generating Java Mixed Mode Flame Graphs</a> summarizing all the latest steps.</li>
+<li>Joel Fernandes posted <a href="http://www.linuxinternals.org/blog/2016/12/31/nmi-perf-armv8/">ARMv8: Flamegraph and NMI Support</a>.</li>
+</ul>
+
+<p>More Flame Graph news (updated Jun 2017):</p>
+
+<ul>
+<li>Linkedin have done some great work with flame graphs: <a href="https://engineering.linkedin.com/blog/2017/01/odp--an-infrastructure-for-on-demand-service-profiling">ODP: An Infrastructure for On-Demand Service Profiling</a>, including searching and comparison (differential) capabilities.</li>
+<li>Alice Goldfuss posted about <a href="http://blog.alicegoldfuss.com/making-flamegraphs-with-containerized-java/">Making FlameGraphs with Containerized Java</a>, figuring out how to get perf to work in a container environment.</li>
+<li>Nitsan Wakart wrote a great post on <a href="http://psy-lob-saw.blogspot.co.za/2017/02/flamegraphs-intro-fire-for-everyone.html">Java Flame Graphs Introduction: Fire For Everyone!</a>, that explains different Java profilers in depth.</li>
+<li>Benoit Bernard posted <a href="https://benbernardblog.com/using-ubers-pyflame-and-logs-to-tackle-scaling-issues/">Using Uber's Pyflame and Logs to Tackle Scaling Issues</a> showing all steps.</li>
+<li>I posted <a href="/blog/2017-02-05/file-system-flame-graph.html">Where has my disk space gone? Flame graphs for file systems</a>, with a follow up <a href="/blog/2017-02-06/flamegraphs-vs-treemaps-vs-sunburst.html">Flame Graphs vs Tree Maps vs Sunburst</a>.</li>
+<li>Sasha Goldshtein posted <a href="http://blogs.microsoft.co.il/sasha/2017/02/27/profiling-a-net-core-application-on-linux/">Profiling a .NET Core Application on Linux</a> where he solves problems and discusses next challenges with profiling Windows .NET on Linux.</li>
+<li>Steve Robinson posted <a href="https://hackernoon.com/making-sense-out-of-flamegraphs-f25e1a0eb760#.6v25aac4s">Making sense out of flamegraphs (Ruby on Rails)</a> with an introduction to stack sampling profilers.</li>
+<li>Ross Schlaikjer posted <a href="https://blog.rhye.org/post/android-profiling-flamegraphs/">Profiling Android apps with Flamegraphs</a>, and has an online <a href="https://aflame.rhye.org/">Android Trace file to flamegraph converter</a>.</li>
+<li>Claes Redestad posted <a href="http://cr.openjdk.java.net/~redestad/bytestacks/bytecode-startup-analysis.html">Bytestacks</a> visualizing the output of -XX:+TraceBytecodes</li>
+<li>Lari Hotari has created <a href="https://github.com/lhotari/jfr-report-tool">jfr-report-tool</a> to turn a Java Flight Recorder (JFR) dump into either CPU flame graphs or allocation flame graphs.</li>
+<li>Nan Xiao posted <a href="http://nanxiao.me/en/use-perf-and-flamegraph-to-profile-program-on-linux/">Use perf and FlameGraph to profile program on Linux</a>, including a sample C++ program to analyze.</li>
+<li>Michael Malis at Heap posted <a href="http://heap.engineering/basic-performance-analysis-saved-us-millions/">How Basic Performance Analysis Saved Us Millions</a>, with flame graph analysis of Postgres.</li>
+<li>I posted <a href="http://www.brendangregg.com/blog/2017-06-30/package-flame-graph.html">Java Package Flame Graph</a>, showing this new way to inspect Java CPU usage.</li>
+</ul>
+
+<p>More Flame Graph news (updated Dec 2017):</p>
+<ul>
+<li>My USENIX ATC 2017 talk was posted: <a href="https://www.youtube.com/watch?v=D53T1Ejig1Q">Visualizing Performance with Flame Graphs (youtube)</a> (<a href="https://www.slideshare.net/brendangregg/usenix-atc-2017-visualizing-performance-with-flame-graphs">sildes</a>): this is my updated flame graphs talk.</li>
+<li>I posted <a href="http://www.brendangregg.com/blog/2017-07-30/coloring-flamegraphs-code-type.html">Coloring Flame Graphs: Code Hues</a>, explaining how I've been improving them</li>
+<li>Oracle added flame graphs to <a href="http://www.oracle.com/technetwork/server-storage/solarisstudio/documentation/o11-151-perf-analyzer-brief-1405338.pdf">Oracle Developer Studio Performance Analyzer</a> (PDF).</li>
+<li>Mark Price wrote about <a href="https://medium.com/linode-cube/using-flame-graphs-to-analyze-determine-cassandra-performance-under-stress-part-2-of-3-b2f9eebd9c5">Using Flame Graphs to Analyze & Determine Cassandra Performance Under Stress</a> (Part 2 of 3), which includes Java thread pool names from jstack to group towers.</li>
+<li>LinkedIn has enhanced flame graphs to do <a href="https://engineering.linkedin.com/blog/2017/09/common-issue-detection-for-cpu-profiling?utm_content=buffer21674&utm_medium=social&utm_source=twitter.com&utm_campaign=buffer">Common Issue Detection for CPU Profiling</a>, and applied it to several common JVM issue. This is a good idea.</li>
+<li>Alexey Ivanov wrote <a href="https://blogs.dropbox.com/tech/2017/09/optimizing-web-servers-for-high-throughput-and-low-latency/">Optimizing web servers for high throughput and low latency</a>, which is a grand tour of many Linux performance tools including flame graphs and bcc/BPF. Check it out.</li>
+<li>Nitsan Wakart gave an excellent talk <a href="https://2017.javazone.no/program/56179b136b91458a843383e13fd2efa1">Exploring Java Perf Flamegraphs</a> at JavaZone 2017.</li>
+<li>Mark Price added <a href="https://epickrram.blogspot.co.uk/2017/09/heap-allocation-flamegraphs.html">Java Heap Allocation Flamegraphs</a> to grav toolkit, by using the USDT object-alloc probe.</li>
+<li>I included flame graphs in my Kernel Recipes 2017 talk: <a href="https://www.youtube.com/watch?v=UVM3WX8Lq2k">Using Linux perf at Netflix (youtube)</a> (<a href="https://www.slideshare.net/brendangregg/kernel-recipes-2017-using-linux-perf-at-netflix">slides</a>).</li>
+<li>Miel Donkers posted <a href="https://blog.codecentric.de/en/2017/09/jvm-fire-using-flame-graphs-analyse-performance/">The JVM on Fire &ndash; Using Flame Graphs to Analyse Performance</a>, and compared a flame graph to JProfiler tree view.</li>
+<li>Nudge APM appear to have included flame graphs in their <a href="https://www.nudge-apm.com/features/#profiling">profiling</a> section of their analyzer (for Java, PHP, .NET).</li>
+<li>Adam Sitnik developed flame graphs for <a href="https://github.com/Microsoft/perfview/pull/440">Windows PerfView</a>, which has been <a href="https://twitter.com/SitnikAdam/status/950729146627391489">merged</a> (yay).</li>
+<li>Martin Spier added flame graphs to <a href="https://github.com/google/pprof/issues/166">pprof's web UI</a>.</li>
+<li>Konrad Malawski posted <a href="http://kto.so/2017/12/10/automatic-flamegraph-generation-from-jmh-benchmarks-using-sbt-jmh-extras-plain-java-too/">Automatic FlameGraph generation from JMH Benchmarks using (SBT) JMH Extras (plain Java too)</a>.</li>
+<li>Alexander Yakushev posted <a href="http://clojure-goes-fast.com/blog/profiling-tool-async-profiler/">Profiling tool: async-profiler</a>, showing how it can be used to generate flame graphs for Clojure apps on the JVM.</li>
+<li>Ruth Grace Wong gave the talk <a href="https://www.youtube.com/watch?v=smW9VXOdAIg">FlameGraph That: Self-Service Profiling with SaltStack and Rundeck</a> at Salt Conf 17 (thanks!).</li>
+<li>Milian Wolff's <a href="https://github.com/KDAB/hotspot">Hotspot - the Linux perf GUI for performance analysis</a> tool has flame graphs (I'm not sure exactly when it merged.)</li>
+</ul>
+
+<p>More Flame Graph news (updated Dec 2018):</p>
+
+<ul>
+<li>Jon Hadad wrote about <a href="http://thelastpickle.com/blog/2018/01/16/cassandra-flame-graphs.html">Analyzing Cassandra Performance with Flame Graphs</a>.</li>
+<li>Amir Langer gave a talk (in Hebrew) about <a href="https://www.youtube.com/watch?v=Hw3G272Ztb0">Flame Graphs and the JVM at eBay</a> (youtube).</li>
+<li>Datadog say they added flame graphs for <a href="https://www.datadoghq.com/dg/apm/java-performance">Java performance</a> but they look like flame charts. I'm not sure yet.</li>
+<li>Brendan Ryan wrote about <a href="http://brendanjryan.com/golang/profiling/2018/02/28/profiling-go-applications.html">Profiling Go Applications with Flamegraphs</a> using Uber's go-torch library.</li>
+<li>Kiran posted <a href="http://techunravel.blogspot.com/2018/03/how-to-use-flame-graph.html">How to use linux perf tools and save dollars - Part 2</a>, including flame graphs of perf samples.</li>
+<li>Vladimir Agafonkin developed <a href="https://twitter.com/mourner/status/980828722692489218">Flamebearer</a>, for lightweight responsive graphs for Node.js and v8.</li>
+<li>Trace Compass added <a href="https://twitter.com/DavisTurlis/status/978449942200102912">flame graphs as well as flame charts</a>, the first tool to support both (yay).</li>
+<li>Myself and my Netflix colleague Martin Spier published <a href="https://medium.com/netflix-techblog/netflix-flamescope-a57ca19d47bb">FlameScope</a>, a new performance analysis tool that allows profiles to be visualized as subsecond-offset heat maps, and then time ranges to be selected and then visualized as a flame graph. It's also on github <a href="https://github.com/Netflix/flamescope">Netflix/flamescope</a>.</li>
+<li>Sadiq Jaffer, Richard Warburton wrote about <a href="https://www.opsian.com/blog/always-on-production-flame-graphs/">Always-on production Flame Graphs for Java</a>.</li>
+<li>Alexandru Olaru posted <a href="https://www.alxolr.com/articles/squeeze-node-js-performance-with-flame-graphs">Squeeze node.js performance with flame graphs</a>.</li>
+<li>Ivan Babrou posted a case study of <a href="Tracing System CPU on Debian Stretch">https://blog.cloudflare.com/tracing-system-cpu-on-debian-stretch/</a>, including flame graphs (and bcc/eBPF tools).</li>
+<li>Marcus Hirt developed <a href="https://github.com/thegreystone/jmc-flame-view">jmc-flame-view</a> and posted <a href="http://hirt.se/blog/?p=989">instructions</a> for getting it going: this adds flame graphs to Java Mission Control.</li>
+<li>Jamie Wong has developed <a href="http://jamie-wong.com/post/speedscope/">SpeedScope - Interactive Flamegraph Explorer</a>, which supports "time order" (flame charts), "left heavy", which are flame graphs with an additional sort so the largest frames move left, and "sandwich" ("middle-out" merge). Great to see all three types in one GUI.</li>
+<li>Sebasti&aacute;n Reca (Muun) showed at at Kaizen how flame graphs helped with <a href="https://www.youtube.com/watch?v=nwSuctrzV7Y&t=2913s">Scaling Bitcoin</a> (youtube video).</li>
+</ul>
+
+<p>More Flame Graph news (updated Oct 2019):</p>
+
+<ul>
+<li>Nina Li posted <a href="https://blogs.sap.com/2019/04/22/visualizing-olap-requests-on-sap-hana-system-with-concurrency-flame-graph-using-sap-hana-dump-analyzer/">Visualizing OLAP Requests on SAP HANA System with Concurrency Flame Graph using SAP HANA Dump Analyzer</a>.</li>
+<li>The <a href="https://developer.amd.com/amd-uprof/?sf215410082=1">AMD uProf</a> performance analysis tool now includes <a href="https://developer.amd.com/wordpress/media/2019/07/image-03.png">flame graphs</a>.</li>
+<li>The <a href="https://www.yourkit.com/eap/">YourKit</a> Java profiler has added <a href="https://www.yourkit.com/docs/java/help/cpu_flame_graph.jsp">flame graphs</a> for its 2019.8 release (currently EAP).</li>
+<li>The <a href="https://blog.jetbrains.com/idea/2019/06/intellij-idea-2019-2-eap-4-profiling-tools-structural-search-preview-and-more/">IntelliJ IDE</a> now has <a href="https://d3nmt5vlzunoa1.cloudfront.net/idea/files/2019/06/Profiler2.png">flame graphs</a> to visualize stacks from Java Flight Recorder or Async profiler.</li>
+<li>Michael Hunger wrote a post <a href="https://medium.com/97-things/firing-on-all-engines-f33e340c3374">Firing on All Engines: Flame graphs for Java Programs</a> for the 97 Things from O'Reilly Media blog.</li>
+<li>Agustin Gallego wrote the post <a href="https://www.percona.com/blog/2019/11/20/profiling-software-using-perf-and-flame-graphs">Profiling Software Using perf and Flame Graphs</a> showing MySQL server as a target (the same use case that led me to first create flame graphs.)</li>
+<!-- add https://jiffyclub.github.io/snakeviz/ -->
+</ul>
+
+<p>More Flame Graph news (updated Oct 2020):</p>
+
+<ul>
+<li>Amazon launched the <a href="https://aws.amazon.com/codeguru/features/"><!--https://docs.aws.amazon.com/codeguru/latest/profiler-ug/working-with-visualizations-visualization-types.html-->AWS CodeGuru</a> profiler that includes flame graphs. Also see the flame graph examples in <a href="https://aws.amazon.com/blogs/machine-learning/optimizing-application-performance-with-amazon-codeguru-profiler/">Optimizing application performance with Amazon CodeGuru Profiler</a>.</li>
+<li>Google added flame graphs to <a href=="https://cloud.google.com/profiler/docs/focusing-profiles">Google Cloud Profiler</a>. By default these use a largest-frame-left sort (I'd rather alphabetic so that towers don't switch positions when comparing two profiles from the same system). There are flame graph examples in <a href="https://cloud.google.com/blog/products/management-tools/mercari-uses-cloud-profiler-to-reduce-service-latency">How Mercari reduced request latency by 15% with Cloud Profiler</a>.</li>
+</ul>
+
+<p>More Flame Graph news (updated Nov 2021):</p>
+
+<ul>
+<li>Intel added <a href="https://www.intel.com/content/www/us/en/develop/documentation/vtune-cookbook/top/configuration-recipes/analyzing-hot-code-paths-using-flame-graphs.html">Flame Graphs to Intel vTune</a>.</li>
+<li><i>There was more news, I'm getting behind adding links here. Will catch up.</i></li>
+</ul>
+
+<!--
+https://mysqlentomologist.blogspot.com/2022/02/how-to-summarize-gdb-backtrace-with-pt.html
+https://middleware.io/blog/flame-graphs/
+-->
+
+<p>Thanks to everyone who has written about flame graphs, developed them further, and shared their results! I'll update this page from time to time with more news.</p>
+</div>
+
+<div class="navmobile">
+<hr><center>Site Navigation</center><br><ul>
+<p class="navhdr">Brendan's site:</p>
+<a href="/overview.html">Start Here</a><br>
+<a href="/index.html">Homepage</a><br>
+<a href="/blog/index.html">Blog</a><br>
+<!-- <a href="/sitemap.html">Full Site Map</a><br> -->
+<a href="/systems-performance-2nd-edition-book.html">Sys Perf book</a><br>
+<a href="/bpf-performance-tools-book.html">BPF Perf book</a><br>
+<a href="/linuxperf.html">Linux Perf</a><br>
+<a href="/ebpf.html">eBPF Tools</a><br>
+<a href="/perf.html">perf Examples</a><br>
+<a href="/methodology.html">Perf Methods</a><br>
+<a href="/usemethod.html">USE Method</a><br>
+<a href="/tsamethod.html">TSA Method</a><br>
+<a href="/offcpuanalysis.html">Off-CPU Analysis</a><br>
+<a href="/activebenchmarking.html">Active Bench.</a><br>
+<a href="/wss.html">WSS Estimation</a><br>
+<a href="/flamegraphs.html">Flame Graphs</a><br>
+<a href="/flamescope.html">Flame Scope</a><br>
+<a href="/heatmaps.html">Heat Maps</a><br>
+<a href="/frequencytrails.html">Frequency Trails</a><br>
+<a href="/colonygraphs.html">Colony Graphs</a><br>
+<a href="/dtrace.html">DTrace Tools</a><br>
+<a href="/dtracetoolkit.html">DTraceToolkit</a><br>
+<a href="/dtkshdemos.html">DtkshDemos</a><br>
+<a href="/guessinggame.html">Guessing Game</a><br>
+<a href="/specials.html">Specials</a><br>
+<a href="/books.html">Books</a><br>
+<a href="/sites.html">Other Sites</a><br>
+
+</ul><hr>
+</div>
+<div class="recentmobile">
+<ul>
+<!-- (this is for /index.html etc) recent books: -->
+<!-- <center><a href="https://informit.com/sale/booksgiving"><img border=0 width=180 src="/Images/booksgiving2021.jpg"></center><br><b>Book sale until Dec 1, 2021: 55% off for 2 or more</b></a><br><br> -->
+<center><a href="/systems-performance-2nd-edition-book.html"><img src="/Images/sysperf2nd_bookcover_360.jpg" width=180></a><br><font size=-2><i><a href="/systems-performance-2nd-edition-book.html">Systems Performance 2nd Ed.</a></i></font></center><br><br>
+
+<center><a href="/bpf-performance-tools-book.html"><img src="/Images/bpfperftools_bookcover_360.jpg" width=180></a><br><font size=-2><i><a href="/bpf-performance-tools-book.html">BPF Performance Tools book</a></i></font></center>
+<!--
+<br><center><a href="https://www.portal.reinvent.awsevents.com/connect/search.ww?#loadSearch-searchPhrase=OPN303&searchType=session&tc=0&sortBy=abbreviationSort&p="><img src="/Images/Speaker/reInvent2019_200.jpg" width=180" border=0></a><br><font size=-2><i>I'm speaking at <a href="https://www.portal.reinvent.awsevents.com/connect/search.ww?#loadSearch-searchPhrase=OPN303&searchType=session&tc=0&sortBy=abbreviationSort&p=">AWS re:Invent 2019</a></i></font></center>
+-->
+<br>
+
+Recent posts:<br>
+<ul style="padding-left:18px">
+  
+	   <li class="recent">22 Nov 2025 &raquo;<br>
+	   <a href="/blog/2025-11-22/intel-is-listening.html">  
+	   Intel is listening, don't waste your shot</a></li>
+  
+	   <li class="recent">17 Nov 2025 &raquo;<br>
+	   <a href="/blog/2025-11-17/third-stage-engineering.html">  
+	   Third Stage Engineering</a></li>
+  
+	   <li class="recent">04 Aug 2025 &raquo;<br>
+	   <a href="/blog/2025-08-04/when-to-hire-a-computer-performance-engineering-team-2025-part1.html">  
+	   When to Hire a Computer Performance Engineering Team (2025) part 1 of 2</a></li>
+  
+	   <li class="recent">22 May 2025 &raquo;<br>
+	   <a href="/blog/2025-05-22/3-years-of-extremely-remote-work.html">  
+	   3 Years of Extremely Remote Work</a></li>
+  
+	   <li class="recent">01 May 2025 &raquo;<br>
+	   <a href="/blog/2025-05-01/doom-gpu-flame-graphs.html">  
+	   Doom GPU Flame Graphs</a></li>
+  
+	   <li class="recent">29 Oct 2024 &raquo;<br>
+	   <a href="/blog/2024-10-29/ai-flame-graphs.html">  
+	   AI Flame Graphs</a></li>
+  
+	   <li class="recent">22 Jul 2024 &raquo;<br>
+	   <a href="/blog/2024-07-22/no-more-blue-fridays.html">  
+	   No More Blue Fridays</a></li>
+  
+	   <li class="recent">24 Mar 2024 &raquo;<br>
+	   <a href="/blog/2024-03-24/linux-crisis-tools.html">  
+	   Linux Crisis Tools</a></li>
+  
+	   <li class="recent">17 Mar 2024 &raquo;<br>
+	   <a href="/blog/2024-03-17/the-return-of-the-frame-pointers.html">  
+	   The Return of the Frame Pointers</a></li>
+  
+	   <li class="recent">10 Mar 2024 &raquo;<br>
+	   <a href="/blog/2024-03-10/ebpf-documentary.html">  
+	   eBPF Documentary</a></li>
+  
+	   <li class="recent">28 Apr 2023 &raquo;<br>
+	   <a href="/blog/2023-04-28/ebpf-security-issues.html">  
+	   eBPF Observability Tools Are Not Security Tools</a></li>
+  
+	   <li class="recent">01 Mar 2023 &raquo;<br>
+	   <a href="/blog/2023-03-01/computer-performance-future-2022.html">  
+	   USENIX SREcon APAC 2022: Computing Performance: What's on the Horizon</a></li>
+  
+	   <li class="recent">17 Feb 2023 &raquo;<br>
+	   <a href="/blog/2023-02-17/srecon-apac-2023.html">  
+	   USENIX SREcon APAC 2023: CFP</a></li>
+  
+	   <li class="recent">02 May 2022 &raquo;<br>
+	   <a href="/blog/2022-05-02/brendan-at-intel.html">  
+	   Brendan@Intel.com</a></li>
+  
+	   <li class="recent">15 Apr 2022 &raquo;<br>
+	   <a href="/blog/2022-04-15/netflix-farewell-1.html">  
+	   Netflix End of Series 1</a></li>
+  
+	   <li class="recent">09 Apr 2022 &raquo;<br>
+	   <a href="/blog/2022-04-09/tensorflow-library-performance.html">  
+	   TensorFlow Library Performance</a></li>
+  
+	   <li class="recent">19 Mar 2022 &raquo;<br>
+	   <a href="/blog/2022-03-19/why-dont-you-use.html">  
+	   Why Don't You Use ...</a></li>
+  
+	   <li class="recent">26 Sep 2021 &raquo;<br>
+	   <a href="/blog/2021-09-26/the-speed-of-time.html">  
+	   The Speed of Time</a></li>
+  
+	   <li class="recent">06 Sep 2021 &raquo;<br>
+	   <a href="/blog/2021-09-06/zfs-is-mysteriously-eating-my-cpu.html">  
+	   ZFS Is Mysteriously Eating My CPU</a></li>
+  
+	   <li class="recent">30 Aug 2021 &raquo;<br>
+	   <a href="/blog/2021-08-30/high-rate-of-paging.html">  
+	   Analyzing a High Rate of Paging</a></li>
+  
+</ul>
+<a href="/blog/index.html">Blog index</a><br>
+<a href="/blog/about.html">About</a><br>
+<a href="/blog/rss.xml">RSS</a><br>
+<!-- also edit _layouts/default.html -->
+<!--
+<br><a href="https://www.usenix.org/conference/lisa18"><img src="https://www.usenix.org/sites/default/files/lisa18_banner_join-me.png" width=180></a><br><font size=-2><i>I am program co-chair for LISA 2018</i></font>
+-->
+
+</ul>
+</div>
+</div>
+
+<hr>
+Last updated: 23-Jan-2025<br>
+
+</body>
+</html>

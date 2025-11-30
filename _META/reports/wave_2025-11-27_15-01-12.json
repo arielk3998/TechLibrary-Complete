@@ -1,0 +1,15 @@
+{
+  "timestamp": "2025-11-27T15:01:12",
+  "domains": [
+    "19_Security"
+  ],
+  "updated_resources": 336,
+  "verified_resources": 336,
+  "reindex": {
+    "failures": 0,
+    "success": 24
+  },
+  "warnings": [
+    "Missing sources for domain '19_Security' at C:\\Users\\Movin\\OneDrive\\Desktop\\TechLibrary\\_META\\sources\\19_Security.json"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "timestamp": "2025-11-26T16:33:16.9758283-07:00",
+  "issues": [
+    "Missing canonical folder: 01_Languages",
+    "Missing canonical folder: 02_Algorithms",
+    "Missing canonical folder: 03_OperatingSystems",
+    "Missing canonical folder: 04_Standards",
+    "Missing canonical folder: 05_Tools",
+    "Missing canonical folder: 06_SystemDesign",
+    "Missing canonical folder: 07_Databases",
+    "Missing canonical folder: 08_DevOps",
+    "Missing canonical folder: 09_Security",
+    "Missing canonical folder: 10_AI-ML",
+    "Missing canonical folder: 11_Desktop",
+    "Missing canonical folder: 12_Networking",
+    "Missing canonical folder: 13_Cloud",
+    "Missing canonical folder: 14_Mobile",
+    "Missing canonical folder: 15_Web",
+    "Missing canonical folder: 16_Testing",
+    "Missing canonical folder: 17_Performance",
+    "Missing canonical folder: 18_Graphics",
+    "Missing canonical folder: 19_DataEngineering",
+    "Missing canonical folder: 20_DistributedSystems",
+    "Missing canonical folder: 21_Cryptography",
+    "Missing canonical folder: 22_Hardware",
+    "Missing canonical folder: 23_Mathematics",
+    "Manifest file missing."
+  ],
+  "summary": {
+    "issueCount": 24,
+    "totalNumbered": 0,
+    "duplicatePrefixes": 0,
+    "missingCanonical": 23
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "timestamp": "2025-11-27T14:59:56",
+  "domains": [
+    "18_Graphics"
+  ],
+  "updated_resources": 330,
+  "verified_resources": 330,
+  "reindex": {
+    "success": 24,
+    "failures": 0
+  },
+  "warnings": [
+    "Missing sources for domain '18_Graphics' at C:\\Users\\Movin\\OneDrive\\Desktop\\TechLibrary\\_META\\sources\\18_Graphics.json"
+  ]
+}

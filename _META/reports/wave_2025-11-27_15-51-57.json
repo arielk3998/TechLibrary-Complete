@@ -1,0 +1,15 @@
+{
+  "timestamp": "2025-11-27T15:51:57",
+  "domains": [
+    "22_SoftwareEngineering"
+  ],
+  "updated_resources": 353,
+  "verified_resources": 353,
+  "reindex": {
+    "success": 24,
+    "failures": 0
+  },
+  "warnings": [
+    "Missing sources for domain '22_SoftwareEngineering' at C:\\Users\\Movin\\OneDrive\\Desktop\\TechLibrary\\_META\\sources\\22_SoftwareEngineering.json"
+  ]
+}

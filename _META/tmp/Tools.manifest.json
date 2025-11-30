@@ -1,0 +1,139 @@
+{
+  "resources": [
+    {
+      "id": "TOOLS-GIT-001",
+      "name": "Pro Git (Chapters 2-3)",
+      "category": "Tools",
+      "url": "https://git-scm.com/book/en/v2",
+      "format": "html",
+      "destination": "05_Tools/Git/Books/pro-git-v2.html",
+      "check_frequency_days": 30,
+      "expected_checksum": null,
+      "tags": [
+        "engineering",
+        "tools",
+        "coverage:baseline",
+        "git",
+        "official-docs",
+        "reference"
+      ],
+      "notes": "Seeded from sources/Tools.json",
+      "mirror_urls": [
+        "https://web.archive.org/web/*/https://git-scm.com/book/en/v2"
+      ],
+      "last_checksum": null,
+      "last_verified": null,
+      "reachable": null,
+      "last_attempt": null,
+      "failure_reason": null
+    },
+    {
+      "id": "TOOLS-GIT-CLI-REF",
+      "name": "Git Reference",
+      "category": "Tools",
+      "url": "https://git-scm.com/docs",
+      "format": "html",
+      "destination": "05_Tools/Git/OfficialDocs/git-reference.html",
+      "check_frequency_days": 30,
+      "expected_checksum": null,
+      "tags": [
+        "engineering",
+        "tools",
+        "coverage:baseline",
+        "git",
+        "official-docs",
+        "reference"
+      ],
+      "notes": "Seeded from sources/Tools.json",
+      "mirror_urls": [
+        "https://web.archive.org/web/*/https://git-scm.com/docs"
+      ],
+      "last_checksum": null,
+      "last_verified": null,
+      "reachable": null,
+      "last_attempt": null,
+      "failure_reason": null
+    },
+    {
+      "id": "TOOLS-CMAKE-REF",
+      "name": "CMake Reference Manual",
+      "category": "Tools",
+      "url": "https://cmake.org/cmake/help/latest/",
+      "format": "html",
+      "destination": "05_Tools/Build/CMake/cmake-help-latest.html",
+      "check_frequency_days": 30,
+      "expected_checksum": null,
+      "tags": [
+        "engineering",
+        "tools",
+        "coverage:baseline",
+        "cmake",
+        "official-docs",
+        "reference"
+      ],
+      "notes": "Seeded from sources/Tools.json",
+      "mirror_urls": [
+        "https://web.archive.org/web/*/https://cmake.org/cmake/help/latest/"
+      ],
+      "last_checksum": null,
+      "last_verified": null,
+      "reachable": null,
+      "last_attempt": null,
+      "failure_reason": null
+    },
+    {
+      "id": "TOOLS-DOCKER-CLI",
+      "name": "Docker CLI Reference",
+      "category": "Tools",
+      "url": "https://docs.docker.com/reference/",
+      "format": "html",
+      "destination": "05_Tools/Containers/Docker/docker-cli-reference.html",
+      "check_frequency_days": 30,
+      "expected_checksum": null,
+      "tags": [
+        "engineering",
+        "tools",
+        "coverage:baseline",
+        "docker",
+        "official-docs",
+        "reference"
+      ],
+      "notes": "Seeded from sources/Tools.json",
+      "mirror_urls": [
+        "https://web.archive.org/web/*/https://docs.docker.com/reference/"
+      ],
+      "last_checksum": null,
+      "last_verified": null,
+      "reachable": null,
+      "last_attempt": null,
+      "failure_reason": null
+    },
+    {
+      "id": "TOOLS-COMPOSE-CLI",
+      "name": "Docker Compose CLI",
+      "category": "Tools",
+      "url": "https://docs.docker.com/compose/",
+      "format": "html",
+      "destination": "05_Tools/Containers/Docker/docker-compose-cli.html",
+      "check_frequency_days": 30,
+      "expected_checksum": null,
+      "tags": [
+        "engineering",
+        "tools",
+        "coverage:baseline",
+        "docker-compose",
+        "official-docs",
+        "reference"
+      ],
+      "notes": "Seeded from sources/Tools.json",
+      "mirror_urls": [
+        "https://web.archive.org/web/*/https://docs.docker.com/compose/"
+      ],
+      "last_checksum": null,
+      "last_verified": null,
+      "reachable": null,
+      "last_attempt": null,
+      "failure_reason": null
+    }
+  ]
+}

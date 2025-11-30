@@ -1,0 +1,12 @@
+[package]
+name = "family_photos_native"
+version = "0.0.1"
+edition = "2021"
+description = "Native performance extensions for FamilyPhotos (future pHash/BK-tree)."
+
+[lib]
+name = "family_photos_native"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# Placeholder: add image crates (image, img_hash) when implementing native path

@@ -1,0 +1,317 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coverage.py &mdash; Coverage.py 7.11.2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/coverage.css?v=b529be7c" />
+      <link rel="stylesheet" type="text/css" href="_static/code-tabs.css?v=1bc26e2f" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=0a1c822d"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/code-tabs.js?v=c983d12e"></script>
+    <script src="_static/js/theme.js"></script>
+    <script src="_static/js/versions.js"></script>
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Installation" href="install.html" /> 
+<script async type="text/javascript" src="/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="coverage" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="#" class="icon icon-home">
+            Coverage.py
+              <img src="_static/sleepy-snake-circle-150.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://tidelift.com/subscription/pkg/pypi-coverage?utm_source=pypi-coverage&amp;utm_medium=referral&amp;utm_campaign=enterprise">For enterprise</a></li>
+<li class="toctree-l1"><a class="reference internal" href="commands/index.html">Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Configuration reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="messages.html">Messages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="source.html">Specifying source files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="excluding.html">Excluding code from coverage.py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="branch.html">Branch coverage measurement</a></li>
+<li class="toctree-l1"><a class="reference internal" href="subprocess.html">Managing processes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contexts.html">Measurement contexts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">Coverage.py API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="howitworks.html">How coverage.py works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugins.html">Plug-ins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">Other resources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing to coverage.py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="trouble.html">Things that cause trouble</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">FAQ and other help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changes.html">Change history</a></li>
+<li class="toctree-l1"><a class="reference internal" href="migrating.html">Migrating between versions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sleepy.html">Sleepy Snake</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">Coverage.py</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Coverage.py</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="coverage-py">
+<h1>Coverage.py<a class="headerlink" href="#coverage-py" title="Link to this heading"></a></h1>
+<p>Coverage.py is a tool for measuring code coverage of Python programs. It
+monitors your program, noting which parts of the code have been executed, then
+analyzes the source to identify code that could have been executed but was not.</p>
+<p>Coverage measurement is typically used to gauge the effectiveness of tests. It
+can show which parts of your code are being exercised by tests, and which are
+not.</p>
+<p>The latest version is coverage.py 7.11.2, released November 8, 2025.  It is
+supported on:</p>
+<ul class="simple">
+<li><p>Python 3.10 through 3.15 alpha, including free-threading.</p></li>
+<li><p>PyPy3 versions 3.10 and 3.11.</p></li>
+</ul>
+<section id="for-enterprise">
+<h2>For Enterprise<a class="headerlink" href="#for-enterprise" title="Link to this heading"></a></h2>
+<a class="reference external image-reference" href="https://tidelift.com/subscription/pkg/pypi-coverage?utm_source=pypi-coverage&amp;utm_medium=referral&amp;utm_campaign=readme"><img alt="Tidelift" class="tideliftlogo align-left" src="_images/Tidelift_Logos_RGB_Tidelift_Shorthand_On-White.png" style="width: 75px;" />
+</a>
+<p><a class="reference external" href="https://tidelift.com/subscription/pkg/pypi-coverage?utm_source=pypi-coverage&amp;utm_medium=referral&amp;utm_campaign=docs">Available as part of the Tidelift Subscription.</a> <br/>
+Coverage and thousands of other packages are working with
+Tidelift to deliver one enterprise subscription that covers all of the open
+source you use.  If you want the flexibility of open source and the confidence
+of commercial-grade software, this is for you. <a class="reference external" href="https://tidelift.com/subscription/pkg/pypi-coverage?utm_source=pypi-coverage&amp;utm_medium=referral&amp;utm_campaign=docs">Learn more.</a></p>
+</section>
+<section id="quick-start">
+<h2>Quick start<a class="headerlink" href="#quick-start" title="Link to this heading"></a></h2>
+<p>Getting started is easy:</p>
+<ol class="arabic">
+<li><p>Install coverage.py:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ python3 -m pip install coverage
+</pre></div>
+</div>
+<p>For more details, see <a class="reference internal" href="install.html#install"><span class="std std-ref">Installation</span></a>.</p>
+</li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">coverage</span> <span class="pre">run</span></code> to run your test suite and gather data. However you
+normally run your test suite, you can use your test runner under coverage.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>If your test runner command starts with “python”, replace the initial
+“python” with “coverage run”.</p>
+<p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">something.py</span></code> becomes <code class="docutils literal notranslate"><span class="pre">coverage</span> <span class="pre">run</span> <span class="pre">something.py</span></code></p>
+<p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">amodule</span></code> becomes <code class="docutils literal notranslate"><span class="pre">coverage</span> <span class="pre">run</span> <span class="pre">-m</span> <span class="pre">amodule</span></code></p>
+</div>
+<p>Other instructions for specific test runners:</p>
+<div class="tabs docutils container" data-tabgroup="">
+<ul class="tabbar">
+<li class="tabbutton selected" data-id="0" onclick="sphinx_code_tabs_onclick(this)">
+pytest</li><li class="tabbutton" data-id="1" onclick="sphinx_code_tabs_onclick(this)">
+unittest</li><li class="tabbutton" data-id="2" onclick="sphinx_code_tabs_onclick(this)">
+nosetest</li></ul><div class="tab texttab selected" data-id="0">
+<div class="docutils container">
+<p>If you usually use:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ pytest arg1 arg2 arg3
+</pre></div>
+</div>
+<p>then you can run your tests under coverage with:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ coverage run -m pytest arg1 arg2 arg3
+</pre></div>
+</div>
+<p>Many people choose to use the <a class="reference external" href="https://pytest-cov.readthedocs.io/">pytest-cov</a> plugin, but for most
+purposes, it is unnecessary.</p>
+</div>
+</div><div class="tab texttab" data-id="1">
+<div class="docutils container">
+<p>Change your python command name to “coverage run”, so this:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ python3 -m unittest discover
+</pre></div>
+</div>
+<p>becomes:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ coverage run -m unittest discover
+</pre></div>
+</div>
+</div>
+</div><div class="tab texttab" data-id="2">
+<div class="docutils container">
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Nose has been <a class="reference external" href="https://github.com/nose-devs/nose/commit/0f40fa995384afad77e191636c89eb7d5b8870ca">unmaintained since at least 2015</a>.
+<em>You should seriously consider using a different test runner.</em></p>
+</div>
+<p>Change this:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ nosetests arg1 arg2
+</pre></div>
+</div>
+<p>to:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ coverage run -m nose arg1 arg2
+</pre></div>
+</div>
+</div>
+</div></div><p>Coverage doesn’t distinguish between tests and the code being tested.
+We <a class="reference external" href="https://nedbatchelder.com/blog/202008/you_should_include_your_tests_in_coverage.html">recommend that you include your tests in coverage measurement</a>.</p>
+<p>To limit coverage measurement to code in the current directory, and also
+find files that weren’t executed at all, add the <code class="docutils literal notranslate"><span class="pre">--source=.</span></code> argument to
+your coverage command line.  You can also <a class="reference internal" href="source.html#source"><span class="std std-ref">specify source files to
+measure</span></a> or <a class="reference internal" href="excluding.html#excluding"><span class="std std-ref">exclude code from measurement</span></a>.</p>
+</li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">coverage</span> <span class="pre">report</span></code> to report on the results:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ coverage report -m
+Name                      Stmts   Miss  Cover   Missing
+-------------------------------------------------------
+my_program.py                20      4    80%   33-35, 39
+my_other_module.py           56      6    89%   17-23
+-------------------------------------------------------
+TOTAL                        76     10    87%
+</pre></div>
+</div>
+</li>
+<li><p>For a nicer presentation, use <code class="docutils literal notranslate"><span class="pre">coverage</span> <span class="pre">html</span></code> to get annotated HTML
+listings detailing missed lines:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ coverage html
+Wrote HTML report to htmlcov/index.html
+</pre></div>
+</div>
+<p>Then open <a class="reference external" href="https://nedbatchelder.com/files/sample_coverage_html/index.html">htmlcov/index.html</a> in your browser
+to see a <a class="reference external" href="https://nedbatchelder.com/files/sample_coverage_html/index.html">report like this</a>.</p>
+</li>
+</ol>
+</section>
+<section id="capabilities">
+<h2>Capabilities<a class="headerlink" href="#capabilities" title="Link to this heading"></a></h2>
+<p>Coverage.py can do a number of things:</p>
+<ul class="simple">
+<li><p>By default it will measure line (statement) coverage.</p></li>
+<li><p>It can also measure <a class="reference internal" href="branch.html#branch"><span class="std std-ref">branch coverage</span></a>.</p></li>
+<li><p>It can tell you <a class="reference internal" href="contexts.html#dynamic-contexts"><span class="std std-ref">what tests ran which lines</span></a>.</p></li>
+<li><p>It can produce reports in a number of formats: <a class="reference internal" href="commands/cmd_report.html#cmd-report"><span class="std std-ref">text</span></a>,
+<a class="reference internal" href="commands/cmd_html.html#cmd-html"><span class="std std-ref">HTML</span></a>, <a class="reference internal" href="commands/cmd_xml.html#cmd-xml"><span class="std std-ref">XML</span></a>, <a class="reference internal" href="commands/cmd_lcov.html#cmd-lcov"><span class="std std-ref">LCOV</span></a>,
+and <a class="reference internal" href="commands/cmd_json.html#cmd-json"><span class="std std-ref">JSON</span></a>.</p></li>
+<li><p>For advanced uses, there’s an <a class="reference internal" href="api.html#api"><span class="std std-ref">API</span></a>, and the result data is
+available in a <a class="reference internal" href="dbschema.html#dbschema"><span class="std std-ref">SQLite database</span></a>.</p></li>
+</ul>
+</section>
+<section id="using-coverage-py">
+<h2>Using coverage.py<a class="headerlink" href="#using-coverage-py" title="Link to this heading"></a></h2>
+<p>There are a few different ways to use coverage.py.  The simplest is the
+<a class="reference internal" href="commands/index.html#cmd"><span class="std std-ref">command line</span></a>, which lets you run your program and see the results.
+If you need more control over how your project is measured, you can use the
+<a class="reference internal" href="api.html#api"><span class="std std-ref">API</span></a>.</p>
+<p>Some test runners provide coverage integration to make it easy to use
+coverage.py while running tests.  For example, <a class="reference external" href="http://doc.pytest.org">pytest</a> has the <a class="reference external" href="https://pytest-cov.readthedocs.io/">pytest-cov</a>
+plugin.</p>
+<p>You can fine-tune coverage.py’s view of your code by directing it to ignore
+parts that you know aren’t interesting.  See <a class="reference internal" href="source.html#source"><span class="std std-ref">Specifying source files</span></a> and <a class="reference internal" href="excluding.html#excluding"><span class="std std-ref">Excluding code from coverage.py</span></a>
+for details.</p>
+</section>
+<section id="getting-help">
+<span id="contact"></span><h2>Getting help<a class="headerlink" href="#getting-help" title="Link to this heading"></a></h2>
+<p>If the <a class="reference internal" href="faq.html#faq"><span class="std std-ref">FAQ</span></a> doesn’t answer your question, you can discuss
+coverage.py or get help using it on the <a class="reference external" href="https://discuss.python.org/">Python discussion forums</a> or in the
+<a class="reference external" href="https://discord.com/channels/267624335836053506/1253355750684753950">Python Discord</a>. If you ping me (<code class="docutils literal notranslate"><span class="pre">&#64;nedbat</span></code>), there’s a higher chance I’ll
+see the post.</p>
+<p>Bug reports are gladly accepted at the <a class="reference external" href="https://github.com/nedbat/coveragepy/issues">GitHub issue tracker</a>.
+GitHub also hosts the <a class="reference external" href="https://github.com/nedbat/coveragepy">code repository</a>.</p>
+<p>Professional support for coverage.py is available as part of the <a class="reference external" href="https://tidelift.com/subscription/pkg/pypi-coverage?utm_source=pypi-coverage&amp;utm_medium=referral&amp;utm_campaign=docs">Tidelift
+Subscription</a>.</p>
+<p><a class="reference external" href="https://nedbatchelder.com/site/aboutned.html">I can be reached</a> in a number of ways. I’m happy to answer questions about
+using coverage.py.</p>
+<p>For news and other chatter, follow the project on Mastodon:
+<a rel="me" href="https://hachyderm.io/@coveragepy">@coveragepy@hachyderm.io</a>.</p></section>
+<section id="more-information">
+<h2>More information<a class="headerlink" href="#more-information" title="Link to this heading"></a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://tidelift.com/subscription/pkg/pypi-coverage?utm_source=pypi-coverage&amp;utm_medium=referral&amp;utm_campaign=enterprise">For enterprise</a></li>
+<li class="toctree-l1"><a class="reference internal" href="commands/index.html">Commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Configuration reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="messages.html">Messages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="source.html">Specifying source files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="excluding.html">Excluding code from coverage.py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="branch.html">Branch coverage measurement</a></li>
+<li class="toctree-l1"><a class="reference internal" href="subprocess.html">Managing processes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contexts.html">Measurement contexts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">Coverage.py API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="howitworks.html">How coverage.py works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugins.html">Plug-ins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">Other resources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing to coverage.py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="trouble.html">Things that cause trouble</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">FAQ and other help</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changes.html">Change history</a></li>
+<li class="toctree-l1"><a class="reference internal" href="migrating.html">Migrating between versions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sleepy.html">Sleepy Snake</a></li>
+</ul>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="install.html" class="btn btn-neutral float-right" title="Installation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2009–2025, Ned Batchelder.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
